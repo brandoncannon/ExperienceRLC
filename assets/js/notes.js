@@ -328,4 +328,31 @@
   });
   const copyBtn = $("[data-copy-notes]");
   if (copyBtn) copyBtn.addEventListener("click", () => copy(compose()).then(() => { status.textContent = "Copied. Paste it into an email, a text or your Notes app."; }));
+
+  // ---- My next step: remembers the choice on this phone, and counts which
+  // steps people tap (shows in GoatCounter as "next-step/...", no names). ----
+  const count = (path, title) => {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+  };
+  const chosen = $("[data-step-chosen]");
+  const showChosen = (title) => {
+    if (!chosen || !title) return;
+    chosen.textContent = "Your step this week: " + title + ". You've got this!";
+    chosen.hidden = false;
+    $$("[data-step]").forEach((a) => a.classList.toggle("picked", a.querySelector("strong").textContent === title));
+  };
+  showChosen(saved.step);
+  $$("[data-step]").forEach((a) => a.addEventListener("click", () => {
+    const title = a.querySelector("strong").textContent;
+    saved.step = title; save(); showChosen(title);
+    count("next-step/" + a.dataset.step, "Next step: " + title + " (" + root.dataset.date + ")");
+  }));
+
+  // ---- Ask a question: copy the message title to paste into the form ----
+  const ask = $("[data-ask]");
+  if (ask) ask.addEventListener("click", () => {
+    const what = 'Question about "' + root.dataset.title + '" (' + root.dataset.date + ")";
+    copy(what).then(() => say("Message title copied. Paste it into your question."), () => {});
+    count("ask-a-question", "Ask a question (" + root.dataset.date + ")");
+  });
 })();
