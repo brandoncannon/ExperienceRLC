@@ -956,3 +956,19 @@ html.lights-down .n-step { background: rgba(255,255,255,.05); color: #fff; }
 html.lights-down .n-step small { color: rgba(255,255,255,.7); }
 html.lights-down .n-step.picked { background: rgba(46,125,79,.25); }
 html.lights-down .n-panel-title { color: #fff; }
+
+/* My Notes (/notes/mine/) */
+.n-mine { padding-bottom: 64px; }
+.n-mine-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 28px 0 8px; }
+.n-mine-tools .n-status { flex-basis: 100%; margin: 0; }
+.n-mine-series { font-size: clamp(1.4rem, 3vw, 1.8rem); color: var(--ink); margin: 36px 0 0; }
+.n-mine-week .n-label { margin-bottom: 4px; }
+.n-mine-points { list-style: none; margin: 8px 0 0; padding: 0; }
+.n-mine-points li { padding: 12px 0; border-top: 1px solid var(--line); }
+.n-mine-point { margin: 0; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.n-mine-note { margin: 6px 0 0; padding: 10px 14px; background: #fffdf6; border-left: 3px solid var(--accent); border-radius: 6px; white-space: pre-wrap; }
+.n-mine-step { margin: 14px 0 0; }
+.n-mine-open { display: inline-block; margin-top: 14px; font-weight: 700; }
+.n-mine-privacy { margin-top: 32px; font-size: .92rem; }
+.n-mine-link { margin: 14px 0 0; font-weight: 600; }
+.n-mine .n-panel { border: 1px solid var(--line); background: #fff; }

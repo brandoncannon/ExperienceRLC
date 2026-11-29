@@ -17,7 +17,16 @@
   saved.blanks = saved.blanks || {};
   saved.notes = saved.notes || {};
   saved.days = saved.days || {};
-  const save = () => store.set(KEY, JSON.stringify(saved));
+  // Each save also keeps the week's title and points (with this person's answers
+  // filled in), so the My Notes page (/notes/mine/) can show every week at once.
+  const snapshot = () => {
+    try {
+      const part = root.querySelector(".n-part");
+      saved.meta = { title: root.dataset.title, series: root.dataset.series, part: part ? part.textContent.trim() : "" };
+      saved.points = $$(".n-point").map((pt) => textOf($(".n-title", pt)));
+    } catch (e) {}
+  };
+  const save = () => { snapshot(); store.set(KEY, JSON.stringify(saved)); };
 
   // Small message that fades away.
   const toast = document.createElement("div");

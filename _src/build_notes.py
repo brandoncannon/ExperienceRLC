@@ -412,6 +412,7 @@ def render(msg, cache, all_msgs):
       <button class="btn btn-dark btn-sm" type="button" data-send-notes>Send my notes</button>
       <button class="btn btn-outline btn-sm" type="button" data-copy-notes>Copy</button>
     </div>
+    <p class="n-mine-link"><a href="/notes/mine/">See all my notes from every week &rarr;</a></p>
     <p class="n-muted n-status" role="status" aria-live="polite"></p>
   </section>
 
@@ -442,6 +443,52 @@ def render(msg, cache, all_msgs):
     return f"<!-- title: {title} -->\n<!-- description: {desc} -->\n<!-- head: {head} -->\n" + body
 
 
+def mine_page(msgs):
+    """/notes/mine/: everything this person has typed, from every week, read from
+    their own phone (assets/js/my-notes.js). The list below gives each week's title
+    and points for weeks saved before notes.js began keeping its own copy."""
+    def blanked(t):
+        t = re.sub(r"^\((v[\w-]+)\)\s*", r"(\1) ", t)
+        return re.sub(r"\*", "", re.sub(r"\[[^\]]+\]", "_____", t))
+    index = [
+        {
+            "date": x["meta"]["date"],
+            "title": plain(x["meta"].get("title", "")),
+            "series": x["meta"].get("series", ""),
+            "part": x["meta"].get("part", ""),
+            "points": [blanked(pt["title"]) for pt in x["points"]],
+        }
+        for x in msgs
+    ]
+    data = json.dumps(index, ensure_ascii=False).replace("</", "<\\/")
+    body = f"""
+<section class="page-hero plain n-mine-hero">
+  <div class="wrap-narrow">
+    <span class="eyebrow">Message Notes</span>
+    <h1>My Notes</h1>
+    <p>Everything you've written in the Message Notes on this phone, from every week, in one place.</p>
+  </div>
+</section>
+<div class="wrap-narrow n-mine" data-my-notes>
+  <div class="n-mine-tools" hidden>
+    <button class="btn btn-dark btn-sm" type="button" data-send-all>Send all my notes</button>
+    <button class="btn btn-outline btn-sm" type="button" data-copy-all>Copy</button>
+    <p class="n-muted n-status" role="status" aria-live="polite"></p>
+  </div>
+  <div data-mine-list></div>
+  <div class="n-panel n-mine-empty" data-mine-empty hidden>
+    <h2 class="n-panel-title">No notes on this phone yet</h2>
+    <p>Open this week's Message Notes and fill in a blank or write in a "My notes" box. It shows up here automatically.</p>
+    <a class="btn btn-dark btn-sm" href="/notes/">Open this week's notes</a>
+  </div>
+  <p class="n-muted n-mine-privacy">Your notes are saved only on this phone, in this app or browser. Nobody else can see them. Clearing your browser history erases them, so use "Send all my notes" to keep a copy.</p>
+</div>
+<script type="application/json" id="notes-index">{data}</script>
+<script src="/assets/js/my-notes.js"></script>
+"""
+    return "<!-- title: My Notes -->\n<!-- description: Everything you've written in the Real Life Church Message Notes, from every week. -->\n" + body
+
+
 def pages():
     """[(slug, page source)] for build.py: /notes/ (newest) and /notes/<date>/ for each."""
     files = sorted(NOTES.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt"), reverse=True)
@@ -465,5 +512,6 @@ def pages():
     page = render(current, cache, msgs)
     head, sep, rest = page.partition("-->\n<div class=\"notes")
     out.insert(0, ("notes", head + "-->\n" + pick + "\n<div class=\"notes" + rest))
+    out.append(("notes/mine", mine_page(msgs)))
     CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return out
