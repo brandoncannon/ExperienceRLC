@@ -392,6 +392,19 @@ def render(msg, cache, all_msgs):
   {extras}
   {questions}
 
+  <section class="n-panel n-nextstep" id="next-step">
+    <p class="n-label">My next step</p>
+    <h2 class="n-panel-title">What's one step you'll take this week?</h2>
+    <p class="n-muted n-step-chosen" data-step-chosen hidden></p>
+    <ul class="n-steps-list"><li><a class="n-step" href="https://experiencerlc.churchcenter.com/people/forms/443983" target="_blank" rel="noopener" data-step="yes"><span><strong>I said yes to Jesus</strong><small>Let us know so we can celebrate and help you take the next step.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="/water-baptism/" data-step="baptism"><span><strong>Get baptized</strong><small>Go public with your faith.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="https://experiencerlc.churchcenter.com/groups" target="_blank" rel="noopener" data-step="group"><span><strong>Join a Life Group</strong><small>Talk this message over with friends.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="/serve/" data-step="serve"><span><strong>Serve on a Dream Team</strong><small>Use your gifts to make a difference.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="/give/" data-step="give"><span><strong>Give</strong><small>Be part of what God is doing through RLC.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="https://www.brandoncannon.com/how-to-share-your-faith/" target="_blank" rel="noopener" data-step="share"><span><strong>Share my faith</strong><small>Invite someone, or learn how to share the Gospel.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li><li><a class="n-step" href="/next-steps/" data-step="unsure"><span><strong>I'm not sure yet</strong><small>Take the 5-minute check-in to find your next step.</small></span><span class="n-step-go" aria-hidden="true">&rarr;</span></a></li></ul>
+  </section>
+
+  <section class="n-panel n-ask" id="ask">
+    <p class="n-label">Ask a question</p>
+    <p>Have a question about this message? Ask Pastor Brandon. We copy the message title for you to paste in.</p>
+    <a class="btn btn-dark btn-sm" href="https://experiencerlc.churchcenter.com/people/forms/608530" target="_blank" rel="noopener" data-ask>Ask a question</a>
+  </section>
+
   <section class="n-panel n-send" id="send">
     <p class="n-label">Keep your notes</p>
     <p>Send your filled-in notes to yourself by email or text, or save them in your Notes app.</p>
