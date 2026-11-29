@@ -378,8 +378,8 @@ def render(msg, cache, all_msgs):
     {progress}
     <span class="n-tool-buttons">
 {reveal}
-      <button type="button" class="n-tool" data-textsize>{ICON['text']}<span>Text size</span></button>
-      <button type="button" class="n-tool" data-lights aria-pressed="false">{ICON['moon']}<span>Dark mode</span></button>
+      <button type="button" class="n-tool" data-textsize aria-label="Text size">{ICON['text']}<span>Size</span></button>
+      <button type="button" class="n-tool" data-lights aria-pressed="false" aria-label="Dark mode">{ICON['moon']}<span>Dark</span></button>
     </span>
   </div>
 </div>
