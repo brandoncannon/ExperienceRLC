@@ -355,6 +355,7 @@ def render(msg, cache, all_msgs):
         theme = f' style="--s-bg:{colors[0]};--s-fg:{colors[1]}"'
 
     # Weeks with no fill-in blanks (e.g. "At the Movies") skip the blank counter and tip.
+    reveal = (f'<button type="button" class="n-tool" data-reveal aria-pressed="false">{ICON["eye"]}<span data-reveal-label>Show answers</span></button>' if blanks else "")
     progress = (f'<span class="n-progress" aria-live="polite"><b data-filled>0</b> of {len(blanks)} blanks filled</span>'
                 if blanks else "")
     hint = ('<p class="n-hint">Tap a blank to fill it in. It turns green when it matches. Everything you type saves on this phone.</p>'
@@ -376,9 +377,9 @@ def render(msg, cache, all_msgs):
   <div class="wrap-narrow">
     {progress}
     <span class="n-tool-buttons">
-      <button type="button" class="n-tool" data-reveal aria-pressed="false">{ICON['eye']}<span>Fill them in</span></button>
+{reveal}
       <button type="button" class="n-tool" data-textsize aria-label="Text size">{ICON['text']}<span>Size</span></button>
-      <button type="button" class="n-tool" data-lights aria-pressed="false">{ICON['moon']}<span>Lights down</span></button>
+      <button type="button" class="n-tool" data-lights aria-pressed="false" aria-label="Dark mode">{ICON['moon']}<span>Dark</span></button>
     </span>
   </div>
 </div>

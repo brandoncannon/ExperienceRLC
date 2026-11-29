@@ -1,5 +1,5 @@
 // Message Notes: fill-in blanks, personal notes, sharing, wallpapers, the weekly
-// challenge and "Lights down". Everything a person types stays on their own device.
+// challenge and "Dark mode". Everything a person types stays on their own device.
 (function () {
   const root = document.querySelector(".notes");
   if (!root) return;
@@ -77,11 +77,13 @@
     });
   });
 
-  // "Fill them in" for anyone who fell behind; press again to take back the ones it filled.
+  // "Show answers" for anyone who fell behind; press again to take back the ones it filled.
   const revealBtn = $("[data-reveal]");
   if (revealBtn) revealBtn.addEventListener("click", () => {
     const on = revealBtn.getAttribute("aria-pressed") !== "true";
     revealBtn.setAttribute("aria-pressed", String(on));
+    const lbl = revealBtn.querySelector("[data-reveal-label]");
+    if (lbl) lbl.textContent = on ? "Hide answers" : "Show answers";
     blanks.forEach((b) => {
       if (on && !isRight(b)) { b.input.value = b.answer; b.span.classList.add("revealed"); }
       else if (!on && b.span.classList.contains("revealed")) { b.input.value = ""; b.span.classList.remove("revealed"); }
@@ -91,7 +93,7 @@
     save();
   });
 
-  // ---- Text size and Lights down (remembered for every message) ----
+  // ---- Text size and Dark mode (remembered for every message) ----
   const sizes = ["", "n-size-lg", "n-size-xl"];
   let size = Math.max(0, sizes.indexOf(store.get("rlc-notes-size") || ""));
   const applySize = () => { sizes.forEach((c) => c && root.classList.remove(c)); if (sizes[size]) root.classList.add(sizes[size]); };
