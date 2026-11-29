@@ -972,13 +972,10 @@ html.lights-down .n-panel-title { color: #fff; }
 .n-mine-privacy { margin-top: 32px; font-size: .92rem; }
 .n-mine-link { margin: 14px 0 0; font-weight: 600; }
 .n-mine .n-panel { border: 1px solid var(--line); background: #fff; }
-/* This Week's challenge: the value it practices */
-.n-value { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; }
-.n-value-name { font-weight: 800; font-size: 1.15rem; color: var(--ink); }
-.n-value-mission { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-deep); background: rgba(255,255,255,.7); padding: 3px 9px; border-radius: 999px; }
-.n-value-desc { margin: 0 0 12px; font-size: .95rem; color: var(--muted); font-style: italic; }
-html.lights-down .n-value-name { color: #fff; }
-html.lights-down .n-value-mission { background: rgba(255,255,255,.12); color: var(--accent); }
+/* This Week's challenge: one line naming the value ("We see people: notice someone...") */
+.n-value { margin: 0 0 10px; font-size: 1rem; color: var(--ink); }
+.n-value strong { font-weight: 800; }
+html.lights-down .n-value { color: #fff; }
 /* Phones: blanks never run past the edge, punctuation stays with its blank,
    and point titles are a size that fits. The blank's width (from the answer's
    length) is set on the outer span so it can be capped at the line width. */

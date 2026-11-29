@@ -216,6 +216,7 @@ LAYOUT = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="date=no">
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
@@ -286,6 +287,25 @@ LAYOUT = """<!doctype html>
 </body>
 </html>
 """
+
+
+_VERSIONS = {}
+
+
+def version_assets(html):
+    """Adds ?v=<content hash> to the site's own CSS and JS links, so phones and the
+    RLC app load a fresh copy whenever the file changes instead of an old saved one."""
+    import hashlib
+
+    def tag(m):
+        path = m.group(1)
+        if path not in _VERSIONS:
+            f = ROOT / path.lstrip("/")
+            _VERSIONS[path] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
+        v = _VERSIONS[path]
+        return f'"{path}?v={v}"' if v else m.group(0)
+
+    return re.sub(r'"(/assets/(?:css|js)/[\w.-]+\.(?:css|js))"', tag, html)
 
 
 def relativize(html, depth):
@@ -390,6 +410,7 @@ def build():
             html = re.sub(r'<header class="site-header">.*?</header>\n', "", html, flags=re.S)
             html = re.sub(r'<footer class="site-footer">.*?</footer>\n', "", html, flags=re.S)
             html = html.replace("<body>", '<body class="bare">', 1)
+        html = version_assets(html)
         if slug != "404":
             html = relativize(html, len(out.relative_to(ROOT).parts) - 1)
         out.parent.mkdir(parents=True, exist_ok=True)
