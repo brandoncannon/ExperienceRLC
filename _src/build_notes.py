@@ -535,8 +535,11 @@ def pages():
         "if(n!==c)location.replace('./'+n+'/'+location.search+location.hash)})();</script>"
     ) % (json.dumps(dates), current["meta"]["date"])
     page = render(current, cache, msgs)
-    head, sep, rest = page.partition("-->\n<div class=\"notes")
-    out.insert(0, ("notes", head + "-->\n" + pick + "\n<div class=\"notes" + rest))
+    # Put the script right after the page's settings comments at the top
+    # (<!-- title -->, <!-- description -->, <!-- head -->), whatever follows them.
+    front = re.match(r"(?:\s*<!--.*?-->)+", page, re.S)
+    cut = front.end() if front else 0
+    out.insert(0, ("notes", page[:cut] + "\n" + pick + page[cut:]))
     out.append(("notes/mine", mine_page(msgs)))
     CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return out
