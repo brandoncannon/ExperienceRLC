@@ -27,6 +27,7 @@ It reads the way a printed handout does:
     - A Life Group question
 
     ## This Week
+    Value: We see people              (one of the five values; shown on the challenge)
     The weekly challenge.
 
     ## Go Deeper                     (any other ## heading makes its own box)
@@ -169,6 +170,8 @@ def parse(path):
             if not url.strip():
                 label, url = "Open link", label
             target.append(("link", (label.strip(), url.strip())))
+        elif low.startswith("value:"):
+            msg["value"] = s.split(":", 1)[1].strip()
         elif section == "talk":
             target.append(s.lstrip("- ").strip())
         elif low.startswith("scripture:"):
@@ -197,6 +200,17 @@ ICON = {
     "text": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 19 8 5h2l5 14h-2.2l-1.3-3.8H6.5L5.2 19H3zm4.2-5.8h3.6L9 7.9l-1.8 5.3zM16 19l3-8h1.6l3 8H22l-.7-2h-3l-.7 2H16zm2.1-3.4h2.2l-1.1-3.1-1.1 3.1z"/></svg>',
     "eye": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
     "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>',
+}
+
+
+# The five values (from the Next Steps page) and the part of the mission statement
+# ("know God, grow in freedom, and share Christ in everyday life") each one lives out.
+VALUES = {
+    "we love god": ("We love God", "Know God", "Daily time in the Word and prayer, and a public yes to Jesus in baptism."),
+    "we see people": ("We see people", "Share Christ", "Real community in a Life Group, and noticing the people around you who need Jesus and a friend."),
+    "we make it better": ("We make it better", "Grow in freedom", "Using your gifts to serve, and getting equipped so what you do keeps improving."),
+    "we choose joy": ("We choose joy", "Grow in freedom", "Regular gratitude, rest, and celebration, even when circumstances are hard."),
+    "we live to give": ("We live to give", "Share Christ", "Generous giving of your money, your time, and your life so others can follow Jesus."),
 }
 
 
@@ -311,9 +325,17 @@ def render(msg, cache, all_msgs):
                 f'<label class="n-day"><input type="checkbox" data-day="{d.isoformat()}"><span><b>{d:%a}</b>{d.day}</span></label>'
             )
         text = render_items(msg["challenge"], blanks, cache, None)
+        value = ""
+        v = VALUES.get(msg.get("value", "").lower().rstrip("."))
+        if v:
+            value = (
+                f'<p class="n-value"><span class="n-value-name">{html.escape(v[0])}</span>'
+                f'<span class="n-value-mission">{html.escape(v[1])}</span></p>'
+                f'<p class="n-value-desc">{html.escape(v[2])}</p>'
+            )
         challenge = (
-            '<section class="n-panel n-challenge" id="this-week"><p class="n-label">This week</p>'
-            f'{text}<div class="n-days" role="group" aria-label="Days you did it">{"".join(days)}</div>'
+            '<section class="n-panel n-challenge" id="this-week"><p class="n-label">This week\u2019s challenge</p>'
+            f'{value}{text}<div class="n-days" role="group" aria-label="Days you did it">{"".join(days)}</div>'
             '<p class="n-muted n-streak" aria-live="polite"></p></section>'
         )
 
