@@ -110,11 +110,14 @@ def inline(text, blanks):
         blanks.append(m.group(1))
         ans = html.escape(m.group(1))
         return (
-            f'<span class="blank" data-answer="{ans}"><input type="text" class="blank-input" style="--len:{max(len(m.group(1)), 5)}" '
+            f'<span class="blank" data-answer="{ans}" style="--len:{max(len(m.group(1)), 5)}"><input type="text" class="blank-input" '
             'aria-label="Fill in the blank" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span>'
         )
 
     out = re.sub(r"\[([^\]]+)\]", blank, out)
+    # Keep punctuation right after a blank on the same line as the blank
+    # (otherwise a lone period or comma can wrap onto its own line on phones).
+    out = re.sub(r'(<span class="blank"[^>]*><input[^>]*></span>)([.,;:!?\u201d\u2019)]+)', r'<span class="n-nowrap">\1\2</span>', out)
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", out)
 
 
