@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/style.css?v=1bb2d3fa">
+<link rel="stylesheet" href="../../assets/css/style.css?v=467aecd3">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -111,7 +111,7 @@
     <span class="eyebrow">Part 1</span>
     <h2>Why it matters</h2>
     <p class="lead">Church membership starts with something bigger than a church. Before you can belong to a church family, you first need to belong to Jesus.</p>
-    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DTbjQmeGxSI?rel=0" title="Membership Part 1 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DTbjQmeGxSI?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 1 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <h3 class="mb-h3">The Gospel: the good news about Jesus</h3>
     <ol class="mb-gospel">
@@ -147,7 +147,7 @@
     <span class="eyebrow">Part 2</span>
     <h2>Our vision, our values, and where you fit</h2>
     <p class="lead">Members don't just join a church. They join a mission.</p>
-    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DnnsS10PZP0?rel=0" title="Membership Part 2 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DnnsS10PZP0?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 2 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <div class="mb-points mb-points-2">
       <div><h4>Our purpose</h4><p><strong>Everyone matters to God.</strong> We believe life is simply better when we live it on mission with Jesus Christ.</p></div>
@@ -182,7 +182,7 @@
       <span class="eyebrow">Part 3</span>
       <h2>What it means to be a member</h2>
       <p class="lead">Being a member means you are saying, "With God's help, I will..."</p>
-      <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DJgXas-76qc?rel=0" title="Membership Part 3 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DJgXas-76qc?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 3 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </div>
 
     <div class="grid grid-2 mb-commit">
@@ -245,7 +245,7 @@
     <span class="eyebrow">Part 4</span>
     <h2>Your next step: becoming a member</h2>
     <p class="lead">You know why it matters, who we are, and what members commit to. Here is what we believe, how we're led, what you can expect from us, and how to join.</p>
-    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/xusFTJuFSOg?rel=0" title="Membership Part 4 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/xusFTJuFSOg?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 4 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <div class="accordion mb-acc">
       <details open>
@@ -340,6 +340,52 @@
     </div>
   </div>
 </section>
+
+<script>
+/* When a course video ends, cover YouTube's suggested videos with our own end screen. */
+(function () {
+  var frames = document.querySelectorAll('.mb-video iframe');
+  if (!frames.length) return;
+  var next = {
+    1: { href: '#part-2', label: 'Continue to Part 2' },
+    2: { href: '#part-3', label: 'Continue to Part 3' },
+    3: { href: '#part-4', label: 'Continue to Part 4' },
+    4: { href: 'https://experiencerlc.churchcenter.com/people/forms/1377966', label: 'Fill out the membership form', ext: true }
+  };
+  function endScreen(box, player, n) {
+    var nx = next[n];
+    var el = document.createElement('div');
+    el.className = 'mb-video-end';
+    el.hidden = true;
+    el.innerHTML = '<p>Part ' + n + ' complete</p><div class="btn-row">' +
+      '<a class="btn btn-accent" href="' + nx.href + '"' + (nx.ext ? ' target="_blank" rel="noopener"' : '') + '>' + nx.label + '</a>' +
+      '<button type="button" class="btn btn-outline-light">Watch again</button></div>';
+    el.querySelector('button').addEventListener('click', function () {
+      el.hidden = true; player.seekTo(0); player.playVideo();
+    });
+    box.appendChild(el);
+    return el;
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    frames.forEach(function (f) {
+      var box = f.parentNode;
+      var n = (box.closest('.mb-part').id || '').replace('part-', '');
+      var end;
+      var player = new YT.Player(f, {
+        events: {
+          onStateChange: function (e) {
+            if (!end) end = endScreen(box, player, n);
+            end.hidden = e.data !== YT.PlayerState.ENDED;
+          }
+        }
+      });
+    });
+  };
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

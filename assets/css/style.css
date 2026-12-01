@@ -989,3 +989,9 @@ html.lights-down .n-value { color: #fff; }
   .blank { width: calc(var(--len, 6) * .55em + 1.2em); }
   .n-big { font-size: 1.35em; }
 }
+.mb-video-end { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 16px; background: var(--ink); color: #fff; text-align: center; }
+.mb-video-end[hidden] { display: none; }
+.mb-video-end p { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; }
+.mb-video-end .btn-row { justify-content: center; }
+.mb-video-end button.btn-outline-light { background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.mb-video-end button.btn-outline-light:hover { background: #fff; color: var(--ink); }
