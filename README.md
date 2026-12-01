@@ -54,7 +54,7 @@ Page addresses match the old WordPress site (`/new-here/`, `/leadership/`, `/kid
 
 A four-part membership course: (1) the Gospel and why membership matters, (2) vision and values, (3) the four commitments, (4) beliefs, leadership, and how to join. Page content is in `_src/pages/membership.html`; video scripts are in `docs/Membership Video Scripts.md`.
 
-- **Videos:** each part has a placeholder marked `<!-- VIDEO: ... -->`. Replace the `<div class="mb-video-ph">…</div>` inside it with a YouTube embed:
+- **Videos:** each part has a `<div class="mb-video">` holding its YouTube embed. To swap a video, change the video ID in the `src`:
   ```html
   <div class="mb-video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Membership Part 1" allowfullscreen></iframe></div>
   ```
