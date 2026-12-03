@@ -59,3 +59,10 @@ A four-part membership course: (1) the Gospel and why membership matters, (2) vi
   <div class="mb-video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Membership Part 1" allowfullscreen></iframe></div>
   ```
 - **Form:** the "Fill out the membership form" button uses `membership_form` in `_src/build.py`. It points to the Church Center membership form.
+
+## Reconstructing a Biblical Worldview (`/worldview/`)
+
+A free six-part course: (1) laying the foundation, (2–3) Geisler's 12 points that show Christianity is true, (4) the reliability and inerrancy of the Bible, (5) a game plan for filtering hard topics, (6) building a resilient faith. Page content is in `_src/pages/worldview.html` and uses the membership course styles.
+
+- **Videos:** each lesson embeds its YouTube video (`youtube-nocookie.com/embed/VIDEO_ID`). Swap the ID to change one.
+- **Discussion guides & quizzes:** stay in the Teachable course; every "discussion guide & quiz" link uses `worldview_course` in `_src/build.py`.

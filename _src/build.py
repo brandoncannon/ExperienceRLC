@@ -30,6 +30,9 @@ LINKS = {
     "connect_card": "https://experiencerlc.churchcenter.com/people/forms/443983",
     # Membership course (/membership/) sign-up form in Church Center.
     "membership_form": "https://experiencerlc.churchcenter.com/people/forms/1377966",
+    # Reconstructing a Biblical Worldview (/worldview/): the free Teachable course,
+    # which has each lesson's discussion guide (PDF) and quiz.
+    "worldview_course": "https://the-bible-breakdown.teachable.com/p/reconstructing-a-biblical-worldview",
     "facebook": "https://www.facebook.com/reallifechurchbg/",
     "facebook_live": "https://www.facebook.com/experiencerlc",
     "instagram": "https://instagram.com/experience_rlc",
@@ -61,6 +64,7 @@ NAV = [
         ("Membership", "/membership/"),
         ("Daily Reading & SOAP", "/daily/"),
         ("The Bible", "/the-bible/"),
+        ("Biblical Worldview Course", "/worldview/"),
         ("Life Groups", "/life-groups/"),
         ("RLC Connect", "/rlcconnect/"),
         ("Serve", "/serve/"),
