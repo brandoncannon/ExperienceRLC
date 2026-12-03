@@ -941,48 +941,57 @@ html.lights-down .n-link { background: rgba(255,255,255,.08); color: #fff; }
   .mb-parts em { display: none; }
 }
 
-/* Reconstructing a Biblical Worldview (/worldview/): a course list like the
-   online course; each lesson opens to its video and notes (membership styles inside). */
+/* Reconstructing a Biblical Worldview: course list (/worldview/) and lesson pages
+   (/worldview/lesson-N/). Lesson content uses the membership course styles. */
 .wv-ctitle { text-align: center; margin: 0 0 6px; }
 .wv-csub { text-align: center; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
 .wv-cintro { text-align: center; max-width: 60ch; margin: 0 auto 32px; color: var(--muted); }
-.wv-lesson { margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+.wv-lesson { margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); }
 .wv-lhead { margin: 0; padding: 18px 22px; background: #eef0f2; color: var(--ink); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.35; }
-.wv-row { display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: #fafbfc; border-top: 1px solid #eceef1; color: var(--text); text-decoration: none; cursor: pointer; list-style: none; }
-.wv-row::-webkit-details-marker { display: none; }
+.wv-row { display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: #fafbfc; border-top: 1px solid #eceef1; color: var(--text); text-decoration: none; }
 .wv-row:hover { background: #f0f2f5; color: var(--text); }
+.wv-row:hover .wv-pill { background: var(--accent-deep); }
 .wv-ic { flex: none; width: 22px; height: 22px; color: var(--accent-deep); }
 .wv-t { flex: 1; min-width: 0; font-size: 1.05rem; line-height: 1.35; }
+.wv-t em { display: block; font-style: normal; font-size: .92rem; color: var(--muted); margin-top: 4px; }
 .wv-pill { flex: none; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
-.wv-pill-soft { background: var(--accent-pale); color: var(--ink); }
-.wv-close, details[open] > summary .wv-open { display: none; }
-details[open] > summary .wv-close { display: inline; }
-details[open] > summary { background: var(--ink); color: #fff; }
-details[open] > summary .wv-ic { color: var(--accent); }
-details[open] > summary .wv-pill { background: var(--accent); color: var(--ink); }
-.wv-body { padding: 8px 22px 32px; background: #fff; border-top: 1px solid var(--line); }
-.wv-body > .lead { margin-top: 20px; }
-.wv-body .mb-video { margin: 20px 0 32px; }
-.wv-body > cite { margin: -8px 0 1em; }
-.wv-body .mb-points > div { background: var(--bg-soft); }
-.wv-body .wv-hills > li > div { background: var(--bg-soft); border-color: transparent; }
-.wv-body .mb-commit .tile { padding: 24px; }
+
+.wv-lhero { background: var(--ink); color: #d6e3ec; padding: clamp(28px, 5vw, 56px) 0 clamp(24px, 4vw, 40px); }
+.wv-lhero h1 { color: #fff; font-size: clamp(1.8rem, 4.4vw, 2.8rem); margin: 4px 0 20px; }
+.wv-lhero .eyebrow { color: var(--accent); }
+.wv-back { display: inline-block; margin-bottom: 14px; color: #d6e3ec; font-weight: 600; font-size: .95rem; text-decoration: none; }
+.wv-back:hover { color: #fff; text-decoration: underline; }
+.wv-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.wv-steps a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); color: #fff; font-weight: 800; text-decoration: none; }
+.wv-steps a:hover { border-color: var(--accent); }
+.wv-steps a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.wv-lesson-page .mb-video { margin: 24px 0 36px; }
+.wv-lesson-page .wrap-narrow > cite { margin: -8px 0 1em; }
+.wv-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; }
+.wv-pn { display: block; padding: 18px 20px; border-radius: var(--radius-sm); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.wv-pn:hover { border-color: var(--accent); background: var(--bg-soft); color: var(--ink); }
+.wv-pn span { display: block; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-deep); }
+.wv-pn strong { display: block; margin-top: 4px; line-height: 1.3; }
+.wv-next { text-align: right; background: var(--ink); border-color: var(--ink); color: #fff; }
+.wv-next span { color: var(--accent); }
+.wv-next:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+
 .wv-list { padding-left: 1.2em; }
 .wv-list li { margin-bottom: 6px; }
 .wv-chain { columns: 2; column-gap: 32px; padding-left: 1.6em; margin: 0; }
 .wv-chain li { margin-bottom: 6px; break-inside: avoid; color: var(--ink); font-weight: 600; }
 .wv-chain li:nth-child(3n) { color: var(--accent-deep); }
-.wv-hills > li > div { height: 100%; padding: 18px 20px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.wv-hills > li > div { height: 100%; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--bg-soft); color: var(--muted); }
 .wv-hills strong { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: 4px; }
 .wv-hills span { display: block; font-size: .98rem; }
 .mb-commit .tile p a { font-weight: 700; }
 @media (max-width: 680px) {
   .wv-row, .wv-lhead { padding-left: 16px; padding-right: 16px; }
-  .wv-body { padding: 4px 16px 24px; }
   .wv-t { font-size: 1rem; }
   .wv-pill { padding: 7px 12px; font-size: .78rem; }
   .wv-chain { columns: 1; }
-  .wv-body .mb-commit { grid-template-columns: 1fr; }
+  .wv-pager { grid-template-columns: 1fr; }
+  .wv-next { order: -1; text-align: left; }
 }
 
 /* Message Notes: My next step + Ask a question */

@@ -62,8 +62,8 @@ A four-part membership course: (1) the Gospel and why membership matters, (2) vi
 
 ## Reconstructing a Biblical Worldview (`/worldview/`)
 
-A free six-part course: (1) laying the foundation, (2–3) Geisler's 12 points that show Christianity is true, (4) the reliability and inerrancy of the Bible, (5) a game plan for filtering hard topics, (6) building a resilient faith. Page content is in `_src/pages/worldview.html` and uses the membership course styles.
+A free six-part course: (1) laying the foundation, (2–3) Geisler's 12 points that show Christianity is true, (4) the reliability and inerrancy of the Bible, (5) a game plan for filtering hard topics, (6) building a resilient faith. It uses the membership course styles.
 
-- **Layout:** the page opens on a course list like the online course. Tapping a lesson's video row opens its video and notes underneath (only one open at a time); `/worldview/#lesson-3` opens Lesson 3 directly.
+- **Course page:** `_src/pages/worldview.html`, a list of the six lessons.
+- **Lessons:** one page each, `_src/pages/worldview/lesson-1.html` through `lesson-6.html` (served at `/worldview/lesson-1/` and so on). Each has its video, a summary, a "Before moving on" question, and previous/next links.
 - **Videos:** each lesson embeds its YouTube video (`youtube-nocookie.com/embed/VIDEO_ID`). Swap the ID to change one.
-- **Discussion guides & quizzes:** stay in the Teachable course; every "discussion guide & quiz" link uses `worldview_course` in `_src/build.py`.
