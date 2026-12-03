@@ -1075,3 +1075,17 @@ html.lights-down .n-value { color: #fff; }
 .mb-video-end .btn-row { justify-content: center; }
 .mb-video-end button.btn-outline-light { background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .mb-video-end button.btn-outline-light:hover { background: #fff; color: var(--ink); }
+
+/* Banner for the free worldview course, on Home, The Bible, Daily and New Here ({{worldview_promo}}) */
+.wv-promo { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: var(--radius); background: var(--ink); color: #d6e3ec; }
+.wv-promo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(21,60,93,.97) 35%, rgba(21,60,93,.82)), url("../img/bible.jpg") center / cover; }
+.wv-promo .eyebrow { color: var(--accent); }
+.wv-promo h2 { color: #fff; margin: 6px 0 12px; }
+.wv-promo p { margin: 0 0 24px; }
+.wv-promo-list { list-style: none; counter-reset: w; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wv-promo-list li { counter-increment: w; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(255,255,255,.08); color: #fff; font-weight: 600; line-height: 1.3; }
+.wv-promo-list li::before { content: counter(w); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--ink); font-weight: 800; font-size: .9rem; }
+@media (max-width: 860px) {
+  .wv-promo { grid-template-columns: 1fr; }
+  .wv-promo-list { display: none; }
+}

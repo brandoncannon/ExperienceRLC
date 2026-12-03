@@ -354,6 +354,35 @@ def worship_guide_parts():
     return out
 
 
+def worldview_promo(kind=None):
+    """Banner for the free Reconstructing a Biblical Worldview course (/worldview/).
+    Put {{worldview_promo}} in a page, or {{worldview_promo:seeker}} for people new to faith."""
+    if kind == "seeker":
+        eyebrow, title = "Have questions about faith?", "Start with a free course."
+        text = ("Reconstructing a Biblical Worldview is six short video lessons for honest seekers "
+                "and curious skeptics. Look at the big questions through logic and Scripture, at your own pace.")
+    else:
+        eyebrow, title = "Free online course", "Reconstructing a Biblical Worldview"
+        text = ("Six short video lessons for honest seekers, curious skeptics, and believers who aren't sure "
+                "what they believe anymore. Is truth knowable? Can I trust the Bible? How do I handle the hard questions?")
+    return (
+        '<div class="wv-promo reveal">'
+        '<div class="wv-promo-text">'
+        f'<span class="eyebrow">{eyebrow}</span>'
+        f'<h2>{title}</h2>'
+        f'<p>{text}</p>'
+        '<div class="btn-row"><a class="btn btn-accent" href="/worldview/">Start the course</a>'
+        '<a class="btn btn-outline-light" href="/worldview/lesson-1/">Watch Lesson 1</a></div>'
+        '</div>'
+        '<ol class="wv-promo-list" aria-label="The six lessons">'
+        '<li>Laying the Foundation</li><li>12 Points That Show Christianity Is True, Part One</li>'
+        '<li>12 Points That Show Christianity Is True, Part Two</li><li>The Reliability of the Bible</li>'
+        '<li>Filtering Hard Topics</li><li>Building a Resilient Faith</li>'
+        '</ol>'
+        '</div>'
+    )
+
+
 def html_escape(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
@@ -371,6 +400,7 @@ def build():
         body = re.sub(r"\{\{link:(\w+)\}\}", lambda m: LINKS[m.group(1)], body)
         body = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], body)
         body = body.replace("{{socials}}", socials())
+        body = re.sub(r"\{\{worldview_promo(?::(\w+))?\}\}", lambda m: worldview_promo(m.group(1)), body)
         body = body.replace("{{share_icon}}", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
         if "{{announcements}}" in body:
             for k, v in worship_guide_parts().items():
