@@ -941,9 +941,32 @@ html.lights-down .n-link { background: rgba(255,255,255,.08); color: #fff; }
   .mb-parts em { display: none; }
 }
 
-/* Reconstructing a Biblical Worldview (/worldview/): reuses the membership course styles */
-.mb-parts-6 .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mb-part > .wrap-narrow > cite { margin: -8px 0 1em; }
+/* Reconstructing a Biblical Worldview (/worldview/): a course list like the
+   online course; each lesson opens to its video and notes (membership styles inside). */
+.wv-ctitle { text-align: center; margin: 0 0 6px; }
+.wv-csub { text-align: center; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+.wv-cintro { text-align: center; max-width: 60ch; margin: 0 auto 32px; color: var(--muted); }
+.wv-lesson { margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+.wv-lhead { margin: 0; padding: 18px 22px; background: #eef0f2; color: var(--ink); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.35; }
+.wv-row { display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: #fafbfc; border-top: 1px solid #eceef1; color: var(--text); text-decoration: none; cursor: pointer; list-style: none; }
+.wv-row::-webkit-details-marker { display: none; }
+.wv-row:hover { background: #f0f2f5; color: var(--text); }
+.wv-ic { flex: none; width: 22px; height: 22px; color: var(--accent-deep); }
+.wv-t { flex: 1; min-width: 0; font-size: 1.05rem; line-height: 1.35; }
+.wv-pill { flex: none; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.wv-pill-soft { background: var(--accent-pale); color: var(--ink); }
+.wv-close, details[open] > summary .wv-open { display: none; }
+details[open] > summary .wv-close { display: inline; }
+details[open] > summary { background: var(--ink); color: #fff; }
+details[open] > summary .wv-ic { color: var(--accent); }
+details[open] > summary .wv-pill { background: var(--accent); color: var(--ink); }
+.wv-body { padding: 8px 22px 32px; background: #fff; border-top: 1px solid var(--line); }
+.wv-body > .lead { margin-top: 20px; }
+.wv-body .mb-video { margin: 20px 0 32px; }
+.wv-body > cite { margin: -8px 0 1em; }
+.wv-body .mb-points > div { background: var(--bg-soft); }
+.wv-body .wv-hills > li > div { background: var(--bg-soft); border-color: transparent; }
+.wv-body .mb-commit .tile { padding: 24px; }
 .wv-list { padding-left: 1.2em; }
 .wv-list li { margin-bottom: 6px; }
 .wv-chain { columns: 2; column-gap: 32px; padding-left: 1.6em; margin: 0; }
@@ -952,12 +975,14 @@ html.lights-down .n-link { background: rgba(255,255,255,.08); color: #fff; }
 .wv-hills > li > div { height: 100%; padding: 18px 20px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); color: var(--muted); }
 .wv-hills strong { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: 4px; }
 .wv-hills span { display: block; font-size: .98rem; }
-.wv-more { margin: 16px 0 0; font-weight: 700; }
 .mb-commit .tile p a { font-weight: 700; }
-@media (max-width: 960px) { .mb-parts-6 .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) {
-  .mb-parts-6 .wrap { grid-template-columns: 1fr 1fr; }
+  .wv-row, .wv-lhead { padding-left: 16px; padding-right: 16px; }
+  .wv-body { padding: 4px 16px 24px; }
+  .wv-t { font-size: 1rem; }
+  .wv-pill { padding: 7px 12px; font-size: .78rem; }
   .wv-chain { columns: 1; }
+  .wv-body .mb-commit { grid-template-columns: 1fr; }
 }
 
 /* Message Notes: My next step + Ask a question */
