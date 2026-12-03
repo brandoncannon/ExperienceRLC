@@ -59,3 +59,12 @@ A four-part membership course: (1) the Gospel and why membership matters, (2) vi
   <div class="mb-video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Membership Part 1" allowfullscreen></iframe></div>
   ```
 - **Form:** the "Fill out the membership form" button uses `membership_form` in `_src/build.py`. It points to the Church Center membership form.
+
+## Reconstructing a Biblical Worldview (`/worldview/`)
+
+A free six-part course: (1) laying the foundation, (2–3) Geisler's 12 points that show Christianity is true, (4) the reliability and inerrancy of the Bible, (5) a game plan for filtering hard topics, (6) building a resilient faith. It uses the membership course styles.
+
+- **Course page:** `_src/pages/worldview.html`, a list of the six lessons.
+- **Lessons:** one page each, `_src/pages/worldview/lesson-1.html` through `lesson-6.html` (served at `/worldview/lesson-1/` and so on). Each has its video, a summary, a "Before moving on" question, and previous/next links.
+- **Videos:** each lesson embeds its YouTube video (`youtube-nocookie.com/embed/VIDEO_ID`). Swap the ID to change one.
+- **Sign-ups and lesson emails:** the sign-up box (course page) and the "I finished this lesson" box (each lesson) send to a Google Sheet that records progress and emails the person from Gmail. The sheet's web address goes in `assets/js/worldview-config.js`. Setup and how to edit the emails: `docs/Worldview Course Setup.md`; the Google script is `docs/worldview-course-apps-script.gs`.

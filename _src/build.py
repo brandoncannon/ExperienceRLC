@@ -61,6 +61,7 @@ NAV = [
         ("Membership", "/membership/"),
         ("Daily Reading & SOAP", "/daily/"),
         ("The Bible", "/the-bible/"),
+        ("Biblical Worldview Course", "/worldview/"),
         ("Life Groups", "/life-groups/"),
         ("RLC Connect", "/rlcconnect/"),
         ("Serve", "/serve/"),
