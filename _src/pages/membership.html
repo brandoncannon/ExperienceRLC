@@ -29,9 +29,7 @@
     <span class="eyebrow">Part 1</span>
     <h2>Why it matters</h2>
     <p class="lead">Church membership starts with something bigger than a church. Before you can belong to a church family, you first need to belong to Jesus.</p>
-
-    <!-- VIDEO: replace this placeholder with the YouTube embed for Part 1 (see README, "Membership course"). -->
-    <div class="mb-video"><div class="mb-video-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><span>Part 1 video coming soon</span></div></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DTbjQmeGxSI?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 1 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <h3 class="mb-h3">The Gospel: the good news about Jesus</h3>
     <ol class="mb-gospel">
@@ -67,9 +65,7 @@
     <span class="eyebrow">Part 2</span>
     <h2>Our vision, our values, and where you fit</h2>
     <p class="lead">Members don't just join a church. They join a mission.</p>
-
-    <!-- VIDEO: replace this placeholder with the YouTube embed for Part 2. -->
-    <div class="mb-video"><div class="mb-video-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><span>Part 2 video coming soon</span></div></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DnnsS10PZP0?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 2 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <div class="mb-points mb-points-2">
       <div><h4>Our purpose</h4><p><strong>Everyone matters to God.</strong> We believe life is simply better when we live it on mission with Jesus Christ.</p></div>
@@ -104,9 +100,7 @@
       <span class="eyebrow">Part 3</span>
       <h2>What it means to be a member</h2>
       <p class="lead">Being a member means you are saying, "With God's help, I will..."</p>
-
-      <!-- VIDEO: replace this placeholder with the YouTube embed for Part 3. -->
-      <div class="mb-video"><div class="mb-video-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><span>Part 3 video coming soon</span></div></div>
+      <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/DJgXas-76qc?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 3 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </div>
 
     <div class="grid grid-2 mb-commit">
@@ -169,9 +163,7 @@
     <span class="eyebrow">Part 4</span>
     <h2>Your next step: becoming a member</h2>
     <p class="lead">You know why it matters, who we are, and what members commit to. Here is what we believe, how we're led, what you can expect from us, and how to join.</p>
-
-    <!-- VIDEO: replace this placeholder with the YouTube embed for Part 4. It should end with the invitation to fill out the form below. -->
-    <div class="mb-video"><div class="mb-video-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><span>Part 4 video coming soon</span></div></div>
+    <div class="mb-video"><iframe src="https://www.youtube-nocookie.com/embed/xusFTJuFSOg?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Membership Part 4 video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
     <div class="accordion mb-acc">
       <details open>
@@ -235,7 +227,7 @@
           <p>Membership isn't the finish line. It's a starting line. Your next steps:</p>
           <ul>
             <li><a href="/life-groups/">Join a Life Group</a></li>
-            <li>Take the Connecting the Dots assessments</li>
+            <li><a href="https://www.brandoncannon.com/next-steps/" target="_blank" rel="noopener">Take your next step of spiritual growth</a></li>
             <li><a href="/serve/">Serve on a Dream Team</a></li>
             <li><a href="/give/">Give regularly</a></li>
             <li>Invite one person to a service or Life Group</li>
@@ -266,3 +258,49 @@
     </div>
   </div>
 </section>
+
+<script>
+/* When a course video ends, cover YouTube's suggested videos with our own end screen. */
+(function () {
+  var frames = document.querySelectorAll('.mb-video iframe');
+  if (!frames.length) return;
+  var next = {
+    1: { href: '#part-2', label: 'Continue to Part 2' },
+    2: { href: '#part-3', label: 'Continue to Part 3' },
+    3: { href: '#part-4', label: 'Continue to Part 4' },
+    4: { href: '{{link:membership_form}}', label: 'Fill out the membership form', ext: true }
+  };
+  function endScreen(box, player, n) {
+    var nx = next[n];
+    var el = document.createElement('div');
+    el.className = 'mb-video-end';
+    el.hidden = true;
+    el.innerHTML = '<p>Part ' + n + ' complete</p><div class="btn-row">' +
+      '<a class="btn btn-accent" href="' + nx.href + '"' + (nx.ext ? ' target="_blank" rel="noopener"' : '') + '>' + nx.label + '</a>' +
+      '<button type="button" class="btn btn-outline-light">Watch again</button></div>';
+    el.querySelector('button').addEventListener('click', function () {
+      el.hidden = true; player.seekTo(0); player.playVideo();
+    });
+    box.appendChild(el);
+    return el;
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    frames.forEach(function (f) {
+      var box = f.parentNode;
+      var n = (box.closest('.mb-part').id || '').replace('part-', '');
+      var end;
+      var player = new YT.Player(f, {
+        events: {
+          onStateChange: function (e) {
+            if (!end) end = endScreen(box, player, n);
+            end.hidden = e.data !== YT.PlayerState.ENDED;
+          }
+        }
+      });
+    });
+  };
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+})();
+</script>

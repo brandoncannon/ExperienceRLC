@@ -133,7 +133,7 @@ Give the short version: the Bible is our final authority; one God as Father, Son
 Matthew 18:15: go to the person directly, with restoration as the goal. "And if God ever moves you somewhere else, talk to us. We'd love to bless you and send you well."
 
 **After you join (30 sec)**
-"Membership is a starting line, not a finish line." Join a Life Group, discover your gifts, serve, give, and invite one person.
+"Membership is a starting line, not a finish line." Join a Life Group, take your next step of spiritual growth, serve, give, and invite one person.
 
 **The invitation (1 min). End the video on this.**
 "Here's how to join:
