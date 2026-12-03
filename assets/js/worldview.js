@@ -49,7 +49,8 @@
       var pill = $(".wv-pill", el);
       if (pill) pill.textContent = done ? "Rewatch" : "Watch";
     });
-    var signup = $("#wv-signup");
+    // The sign-up and "I finished" boxes stay hidden until the Google Sheet is connected.
+    var signup = endpoint && $("#wv-signup");
     if (signup) {
       signup.hidden = false;
       if (state.id) {
@@ -72,7 +73,7 @@
         show(signup, "new");
       }
     }
-    var fin = $("#wv-finish");
+    var fin = endpoint && $("#wv-finish");
     if (fin) {
       fin.hidden = false;
       var n = +fin.getAttribute("data-lesson");
@@ -146,6 +147,7 @@
     });
   }
 
+  if (endpoint) $$("[data-wv-if-signup]").forEach(function (el) { el.hidden = false; });
   paint();
 
   // Bring progress up to date (finished on another device, or just arrived from an email link).
