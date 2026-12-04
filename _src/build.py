@@ -184,6 +184,59 @@ def page_section(path):
     return None
 
 
+# Reconstructing a Biblical Worldview (/worldview/): course details for search engines.
+WORLDVIEW_LESSONS = [
+    ("Laying the Foundation", "Why every belief system begins with shared meaning: how we think, the three kinds of doubt, and the laws of logic.", "BvVi-7COnCA"),
+    ("12 Points That Show Christianity Is True (Part One)", "Truth is knowable, opposites can't both be true, God exists, miracles are possible, and the New Testament is reliable.", "DwEeNjV4_GQ"),
+    ("12 Points That Show Christianity Is True (Part Two)", "Jesus claimed to be God and proved it, His authority, and why the Bible is God's Word.", "sho53Tu5Io0"),
+    ("The Reliability and Inerrancy of the Bible", "Seven reasons the Bible can be trusted: manuscripts, archaeology, prophecy, unity, Jesus' own word, and more.", "tVwTrVH1VpM"),
+    ("A Game Plan for Filtering Hard Topics", "A seven-step process for thinking through hard questions, cultural issues and doubts biblically.", "LieDOCnpQ0w"),
+    ("Building a Resilient Faith", "Eight habits that keep your faith strong for the long run.", "jrYX0GVbGJE"),
+]
+WORLDVIEW_DESC = ("A free six-lesson online video course for anyone deconstructing their faith, doubting, or asking "
+                  "honest questions: is truth knowable, does God exist, is Christianity true, and can I trust the Bible?")
+
+
+def worldview_ld(path):
+    course_id = SITE_URL + "/worldview/#course"
+    if path == "/worldview/":
+        return [{
+            "@type": "Course",
+            "@id": course_id,
+            "name": "Reconstructing a Biblical Worldview",
+            "description": WORLDVIEW_DESC,
+            "url": SITE_URL + "/worldview/",
+            "provider": {"@id": SITE_URL + "/#church"},
+            "inLanguage": "en",
+            "isAccessibleForFree": True,
+            "educationalLevel": "Beginner",
+            "teaches": ["Christian apologetics", "Biblical worldview", "Reliability of the Bible", "Dealing with doubt"],
+            "about": ["Faith deconstruction", "Christian apologetics", "Biblical worldview"],
+            "numberOfLessons": len(WORLDVIEW_LESSONS),
+            "image": SITE_URL + "/assets/img/og/worldview.jpg",
+            "offers": [{"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "USD"}],
+            "hasCourseInstance": [{"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT2H"}],
+            "syllabusSections": [
+                {"@type": "Syllabus", "name": f"Lesson {i}: {t}", "description": d}
+                for i, (t, d, _) in enumerate(WORLDVIEW_LESSONS, 1)
+            ],
+        }]
+    for i, (t, d, vid) in enumerate(WORLDVIEW_LESSONS, 1):
+        if path == f"/worldview/lesson-{i}/":
+            return [{
+                "@type": "LearningResource",
+                "name": f"Lesson {i}: {t}",
+                "description": d,
+                "url": SITE_URL + path,
+                "isPartOf": {"@id": course_id},
+                "isAccessibleForFree": True,
+                "learningResourceType": "Video lesson",
+                "image": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                "position": i,
+            }]
+    return []
+
+
 def structured_data(path, title):
     graph = [CHURCH_LD]
     if path == "/":
@@ -197,6 +250,10 @@ def structured_data(path, title):
         })
     else:
         crumbs = [("Home", "/")]
+        if path.startswith("/worldview/"):
+            graph.extend(worldview_ld(path))
+            if path != "/worldview/":
+                crumbs.append(("Reconstructing a Biblical Worldview", "/worldview/"))
         sec = page_section(path)
         if sec and sec[1] and sec[1] != path:
             crumbs.append(sec)
@@ -394,7 +451,7 @@ def build():
         for pg in sorted((SRC / "pages").rglob("*.html"))
     ] + build_notes.pages()
     for slug, raw in entries:
-        meta = dict(re.findall(r"<!--\s*(\w+):\s*(.*?)\s*-->", raw[:600]))
+        meta = dict(re.findall(r"<!--\s*(\w+):\s*(.*?)\s*-->", raw[:2000]))
         body = re.sub(r"\A(\s*<!--.*?-->\s*)+", "", raw, flags=re.S)
         # {{link:key}} and {{icon:key}} shortcuts
         body = re.sub(r"\{\{link:(\w+)\}\}", lambda m: LINKS[m.group(1)], body)
@@ -408,8 +465,14 @@ def build():
         path = "/" if slug == "index" else f"/{slug}/"
         title = meta.get("title", SITE_NAME)
         full_title = SITE_NAME + " | Bowling Green, KY" if slug == "index" else f"{title} | {SITE_NAME}"
+        # "<!-- seotitle: ... -->": the exact title for search results and shares (no site name added).
+        if meta.get("seotitle"):
+            full_title = meta["seotitle"]
         hero = re.search(r'class="hero-media"><img src="/(assets/img/[^"]+)"', body)
         og_image = f"{SITE_URL}/{hero.group(1) if hero else 'assets/img/baptism.jpg'}"
+        # "<!-- image: /assets/img/... -->": the picture shown when the page is shared.
+        if meta.get("image"):
+            og_image = SITE_URL + meta["image"]
         html = LAYOUT.format(
             title=full_title,
             description=meta.get("description", ""),
