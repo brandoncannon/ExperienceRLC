@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/style.css?v=d3237335">
+<link rel="stylesheet" href="../../assets/css/style.css?v=69bc8a68">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -282,6 +282,8 @@
 
     <div style="text-align:center; margin-top:8px;">
       <div id="send-status" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:14px;"></div>
+      <button class="primary" type="button" onclick="location.href='/next-steps/make-a-difference/'">See how you can make a difference &rarr;</button>
+      <div style="height:12px"></div>
       <button class="ghost" onclick="restart()">Retake assessment</button>
     </div>
     <footer class="note">This is a self-report reflection tool, not a formal theological or psychological instrument. Every believer is gifted by the Spirit (1 Corinthians 12:7) — this is meant to help you find where to serve, not to rank you against others.</footer>
@@ -850,6 +852,7 @@ function computeResults(){
 
   show('screen-results');
   sendToWebhook(lastResult);
+  try { localStorage.setItem('rlc_gifts_v1', JSON.stringify({ name, email, date: Date.now(), top: topDetails.map(d => ({ key: d.key, name: d.name, pct: d.pct })) })); } catch (e) {}
   if (window.rlcPCO) window.rlcPCO({
     tool: 'gifts', name, email,
     topGifts: topDetails.map(d => d.name + ' (' + d.pct + '%)')

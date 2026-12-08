@@ -5,6 +5,7 @@
  *   - Next Step Check-In      (/next-steps/check-in/)
  *   - DISC Personality        (/next-steps/disc/)
  *   - Spiritual Gifts         (/next-steps/spiritual-gifts/)
+ *   - How You Can Make A Difference (/next-steps/make-a-difference/)
  * and, for each result:
  *   1. finds the person in Planning Center People by email (or adds them),
  *   2. adds them to the Workflow you chose for their result, with a note,
@@ -55,6 +56,25 @@ const ROUTES = {
   // ---- Assessments ----
   disc:  { workflow: '', email: '' }, // finished the DISC Personality Assessment
   gifts: { workflow: '', email: '' }, // finished the Spiritual Gift Assessment
+
+  // ---- How You Can Make A Difference: "Have a Dream Team leader contact me" ----
+  difference: { workflow: '', email: '' }, // any team (fires once, listing every team they checked)
+  // One route per team, so each team's leader hears about their own people.
+  // These fire IN ADDITION to "difference" for every team the person checked.
+  team_first_responders:  { workflow: '', email: '' }, // First Responders
+  team_greeters:          { workflow: '', email: '' }, // Greeters
+  team_hospitality:       { workflow: '', email: '' }, // Hospitality
+  team_hope_cafe:         { workflow: '', email: '' }, // Hope Cafe
+  team_rlc_connect:       { workflow: '', email: '' }, // RLC Connect Team
+  team_kids_life:         { workflow: '', email: '' }, // Kids Life
+  team_worship:           { workflow: '', email: '' }, // RLC Worship
+  team_kids_checkin:      { workflow: '', email: '' }, // Kids Check-In
+  team_facilities:        { workflow: '', email: '' }, // Facilities Team
+  team_parking:           { workflow: '', email: '' }, // Parking Team
+  team_life_group_leader: { workflow: '', email: '' }, // Life Group Leader
+  team_students:          { workflow: '', email: '' }, // Student Ministries
+  team_security:          { workflow: '', email: '' }, // Security Team
+  team_reset:             { workflow: '', email: '' }, // Reset Team
 };
 
 /* =========================== 2. OTHER SETTINGS ============================ */
@@ -132,6 +152,9 @@ function routeKeys_(d) {
   if (d.tool === 'membership') return ['membershipRequest'];
   if (d.tool === 'disc') return ['disc'];
   if (d.tool === 'gifts') return ['gifts'];
+  if (d.tool === 'difference') {
+    return ['difference'].concat((d.teams || []).map(t => 'team_' + String(t).replace(/[^a-z_]/g, '')).filter(k => ROUTES[k]));
+  }
   return [];
 }
 
@@ -185,6 +208,7 @@ function subject_(d, key) {
   if (key === 'membershipRequest') return 'Membership info request: ' + d.name;
   if (key === 'disc') return 'DISC result: ' + d.name;
   if (key === 'gifts') return 'Spiritual gifts result: ' + d.name;
+  if (key === 'difference' || key.indexOf('team_') === 0) return 'Wants to try a Dream Team: ' + d.name + ' (' + (d.teamNames || []).join(', ') + ')';
   return 'Next step "' + (STEP_TITLES[key] || key) + '": ' + d.name;
 }
 
@@ -211,6 +235,12 @@ function summary_(d) {
   } else if (d.tool === 'gifts') {
     lines.push('', 'SPIRITUAL GIFT ASSESSMENT');
     lines.push('Top gifts: ' + ((d.topGifts || []).join(', ') || '-'));
+  } else if (d.tool === 'difference') {
+    lines.push('', 'HOW YOU CAN MAKE A DIFFERENCE: wants to try serving');
+    lines.push('Teams they checked: ' + ((d.teamNames || []).join(', ') || '-'));
+    lines.push('Spiritual gifts: ' + ((d.gifts || []).join(', ') || '-'));
+    lines.push('Personality (DISC): ' + (d.disc || '-'));
+    lines.push('Passions: ' + ((d.passions || []).join(', ') || '-'));
   }
   lines.push('', 'Submitted ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'EEE, MMM d, yyyy h:mm a'));
   return lines.join('\n');
@@ -325,7 +355,8 @@ function log_(d, keys, outcome) {
     const result = d.tool === 'checkin' ? (d.nextStepTitle || d.nextStep || '') :
       d.tool === 'disc' ? (d.blend || d.primary || '') :
       d.tool === 'gifts' ? (d.topGifts || []).join(', ') :
-      d.tool === 'membership' ? 'Asked about membership' : '';
+      d.tool === 'membership' ? 'Asked about membership' :
+      d.tool === 'difference' ? 'Wants to try: ' + (d.teamNames || []).join(', ') : '';
     sh.appendRow([new Date(), d.tool, d.name, d.email, d.phone || '', result, keys.join(', '), outcome]);
   } catch (err) {
     console.warn('Log failed: ' + err.message);
