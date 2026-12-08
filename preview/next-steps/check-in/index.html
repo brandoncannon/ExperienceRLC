@@ -1035,6 +1035,35 @@ var RLC_CORE = (function () {
       "&dates=" + f(d) + "/" + f(e) + "&details=" + encodeURIComponent("Take the check-in again and get your next step: " + page);
   }
 
+  /* "Connect with a team member": opens an email to the right RLC team, with the
+     person's details filled in, so it works even if automatic notifications don't. */
+  function connectHtml(r) {
+    if (!window.RLC_CONNECT_TO) return "";
+    var step = r.next || {};
+    var gate = C.GATE_OPTIONS.filter(function (g) { return g.v === r.gate; })[0];
+    var body = [
+      "Hi! I just took the Next Step Check-In on the RLC website. I'd like to talk with someone about how you can help me take my next step.",
+      "",
+      "Name: " + state.name,
+      "Email: " + state.email,
+      "Phone: " + (state.phone || ""),
+      "",
+      "My next step: " + (step.title || ""),
+      "My stage: " + r.stage + " (" + (r.stageInfo ? r.stageInfo.name : "") + ")",
+      "Where I am with Jesus: " + (gate ? gate.t : ""),
+      (r.onDeck && r.onDeck.length ? "Coming up after that: " + r.onDeck.map(function (x) { return x.title; }).join(", ") : ""),
+      "",
+      "The best way and time to reach me: "
+    ].join("\n");
+    var href = "mailto:" + window.RLC_CONNECT_TO(step.id) +
+      "?subject=" + encodeURIComponent("My next step: " + (step.title || "") + " (" + state.name + ")") +
+      "&body=" + encodeURIComponent(body);
+    return '<section class="gp-return gp-connect"><h2>Want help taking this step?</h2>' +
+      '<p>Connect with a team member to discuss how we can help you take these next steps.</p>' +
+      '<div class="gp-actions"><a class="gp-btn" href="' + h(href) + '">Connect with a team member</a></div>' +
+      '<p class="gp-small gp-muted" style="margin-top:.6rem">This opens an email with your results already filled in. Add anything you\'d like, then press send.</p></section>';
+  }
+
   function resultHtml(r) {
     var first = C.firstName(state.name);
     var greet = r.saved ? first + ", here's your next step." : first + ", thanks for being honest. Here's your next step.";
@@ -1043,6 +1072,7 @@ var RLC_CORE = (function () {
       '<p class="gp-status" id="gp-status" role="status"></p>' +
       pathStripHtml(r) + stageCardHtml(r) + heroHtml(r) +
       (r.saved ? trailHtml(r) : "") + selfNoteHtml(r) + deckHtml(r) +
+      connectHtml(r) +
       '<section class="gp-return"><h2>Take this step, then come back</h2><p>Give it about a month. Then come back and take the check-in again. Your new answers will move you forward and show you what\'s next.</p>' +
       '<div class="gp-actions"><a class="gp-btn" href="' + h(calendarLink()) + '" target="_blank" rel="noopener">Add a reminder to my calendar</a><button type="button" class="gp-btn gp-ghost" data-action="restart">Take it again</button><button type="button" class="gp-btn gp-ghost gp-noprint" data-action="print">Print my plan</button></div></section>' +
       fullPathHtml(r) + valuesHtml(r) +
@@ -1283,7 +1313,7 @@ var RLC_CORE = (function () {
 
 </section>
 
-<script src="../../../assets/js/next-steps-config.js?v=6a19adee"></script>
+<script src="../../../assets/js/next-steps-config.js?v=c432af7f"></script>
 <script src="../../../assets/js/pco-bridge.js?v=0d5a4aa0"></script>
 </main>
 <footer class="site-footer">

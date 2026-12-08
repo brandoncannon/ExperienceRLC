@@ -27,19 +27,30 @@
  *   email:    who gets an email. One address, or several separated by commas.
  * Leave either one blank ('') to skip it. A result with both blank does nothing.
  */
+// Who gets what (set up Dec 2026). Planning Center workflow IDs:
+//   811207 Next Steps: Salvation      811191 Next Step: Baptism
+//   811195 Next Step: LifeGroup       811196 Next Step: Membership
+//   811200 Next Step: Dream Team Request
+//   811205 Next Steps: Reach Out
+const BRANDON = 'brandoncannonrlc@gmail.com';
+const WHITNEY = 'whitneysloanrlc@gmail.com';
+const AUTUMN = 'autumncannonrlc@gmail.com';
+const BRITTONY = 'brittonytodd518@gmail.com';
+const TEAM = [BRANDON, WHITNEY, AUTUMN].join(',');
+
 const ROUTES = {
   // ---- Next Step Check-In: the person's ONE next step ----
-  trust:     { workflow: '', email: '' }, // Put your trust in Jesus
-  baptism:   { workflow: '', email: '' }, // Get baptized
+  trust:     { workflow: '811207', email: TEAM },                                    // Put your trust in Jesus -> Salvation
+  baptism:   { workflow: '811191', email: [WHITNEY, AUTUMN].join(',') },            // Get baptized -> Baptism
   bible:     { workflow: '', email: '' }, // Read the Bible every day
   prayer:    { workflow: '', email: '' }, // Pray every day
   basics:    { workflow: '', email: '' }, // Learn the basics of your faith
-  lifegroup: { workflow: '', email: '' }, // Join a LifeGroup
-  church:    { workflow: '', email: '' }, // Become a member of RLC
-  wired:     { workflow: '', email: '' }, // Find out how God wired you
+  lifegroup: { workflow: '811195', email: [WHITNEY, AUTUMN, BRITTONY].join(',') },  // Join a LifeGroup -> LifeGroup
+  church:    { workflow: '811196', email: TEAM },                                    // Become a member -> Membership
+  wired:     { workflow: '811200', email: TEAM },                                    // Find out how God wired you -> Dream Team Request
   joy:       { workflow: '', email: '' }, // Make room for joy
   fasting:   { workflow: '', email: '' }, // Add fasting to your walk with God
-  serve:     { workflow: '', email: '' }, // Serve on a team
+  serve:     { workflow: '811200', email: TEAM },                                    // Serve on a team -> Dream Team Request
   give:      { workflow: '', email: '' }, // Give regularly
   share:     { workflow: '', email: '' }, // Share your faith
   equipped:  { workflow: '', email: '' }, // Get trained for ministry
@@ -48,39 +59,38 @@ const ROUTES = {
   multiply:  { workflow: '', email: '' }, // Help them disciple someone else
   deeper:    { workflow: '', email: '' }, // Go deeper in God's Word (finished the whole path)
 
-  // ---- Check-In: extra alerts (sent IN ADDITION to the next-step route) ----
-  wantsContact: { workflow: '', email: '' }, // ticked "I'd like someone from RLC to reach out to me"
-  drifted:      { workflow: '', email: '' }, // answered "I trusted Jesus at one point, but I've drifted away"
-  membershipRequest: { workflow: '', email: 'brandoncannonrlc@gmail.com' }, // tapped "Ask about membership" (this address got these before)
+  // ---- Check-In: extra alerts (IN ADDITION to the next-step route) ----
+  wantsContact:      { workflow: '811205', email: TEAM }, // ticked "I'd like someone from RLC to reach out to me" -> Reach Out
+  drifted:           { workflow: '811205', email: TEAM }, // "I trusted Jesus at one point, but I've drifted away" -> Reach Out
+  membershipRequest: { workflow: '811196', email: TEAM }, // tapped "Ask about membership" -> Membership
 
-  // ---- Assessments ----
-  disc:  { workflow: '', email: '' }, // finished the DISC Personality Assessment
-  gifts: { workflow: '', email: '' }, // finished the Spiritual Gift Assessment
+  // ---- Assessments: not connected ----
+  disc:  { workflow: '', email: '' },
+  gifts: { workflow: '', email: '' },
 
   // ---- How You Can Make A Difference: "Have a Dream Team leader contact me" ----
-  difference: { workflow: '', email: '' }, // any team (fires once, listing every team they checked)
-  // One route per team, so each team's leader hears about their own people.
-  // These fire IN ADDITION to "difference" for every team the person checked.
-  team_first_responders:  { workflow: '', email: '' }, // First Responders
-  team_greeters:          { workflow: '', email: '' }, // Greeters
-  team_hospitality:       { workflow: '', email: '' }, // Hospitality
-  team_hope_cafe:         { workflow: '', email: '' }, // Hope Cafe
-  team_rlc_connect:       { workflow: '', email: '' }, // RLC Connect Team
-  team_kids_life:         { workflow: '', email: '' }, // Kids Life
-  team_worship:           { workflow: '', email: '' }, // RLC Worship
-  team_kids_checkin:      { workflow: '', email: '' }, // Kids Check-In
-  team_facilities:        { workflow: '', email: '' }, // Facilities Team
-  team_parking:           { workflow: '', email: '' }, // Parking Team
-  team_life_group_leader: { workflow: '', email: '' }, // Life Group Leader
-  team_students:          { workflow: '', email: '' }, // Student Ministries
-  team_security:          { workflow: '', email: '' }, // Security Team
-  team_reset:             { workflow: '', email: '' }, // Reset Team
+  difference: { workflow: '811200', email: TEAM }, // -> Dream Team Request (lists every team they checked)
+  // Optional, one per team (not connected): fire IN ADDITION to "difference".
+  team_first_responders:  { workflow: '', email: '' },
+  team_greeters:          { workflow: '', email: '' },
+  team_hospitality:       { workflow: '', email: '' },
+  team_hope_cafe:         { workflow: '', email: '' },
+  team_rlc_connect:       { workflow: '', email: '' },
+  team_kids_life:         { workflow: '', email: '' },
+  team_worship:           { workflow: '', email: '' },
+  team_kids_checkin:      { workflow: '', email: '' },
+  team_facilities:        { workflow: '', email: '' },
+  team_parking:           { workflow: '', email: '' },
+  team_life_group_leader: { workflow: '', email: '' },
+  team_students:          { workflow: '', email: '' },
+  team_security:          { workflow: '', email: '' },
+  team_reset:             { workflow: '', email: '' },
 };
 
 /* =========================== 2. OTHER SETTINGS ============================ */
 // If Planning Center can't be reached (or isn't set up yet), copy the alert here
 // so nothing is lost. Leave blank to skip.
-const FALLBACK_EMAIL = '';
+const FALLBACK_EMAIL = BRANDON;
 // Name shown as the sender of alert emails.
 const SENDER_NAME = 'RLC Next Steps';
 // Ignore a repeat of the same result from the same person within this many minutes.
@@ -166,38 +176,61 @@ function handle_(d, keys) {
   const text = summary_(d);
   const outcomes = [];
   let person = null;
-  const needsPco = routes.some(r => r.workflow);
-  if (needsPco) {
-    try {
-      person = findOrCreatePerson_(d);
-    } catch (err) {
-      outcomes.push('Planning Center person lookup failed: ' + err.message);
-    }
+  if (routes.some(r => r.workflow)) {
+    try { person = findOrCreatePerson_(d); }
+    catch (err) { outcomes.push('Planning Center person lookup failed: ' + err.message); }
   }
-  const seenWorkflows = {};
+
+  // 1. Planning Center: one card per workflow, unless they already have an open one there.
+  const done = {};
+  let pcoFailed = false;
   routes.forEach(r => {
-    if (r.workflow && person && !seenWorkflows[r.workflow]) {
-      seenWorkflows[r.workflow] = true;
-      try {
+    if (!r.workflow || done[r.workflow]) return;
+    done[r.workflow] = true;
+    if (!person) { pcoFailed = true; return; }
+    try {
+      const open = openCardIn_(person.id, String(r.workflow));
+      if (open) {
+        addCardNote_(person.id, String(r.workflow), open, 'New website result:\n\n' + text);
+        outcomes.push(r.key + ' -> already in workflow ' + r.workflow + ' (note added)');
+      } else {
         const card = addToWorkflow_(person.id, String(r.workflow));
         try { addCardNote_(person.id, String(r.workflow), card, text); }
         catch (err) { outcomes.push('note not added: ' + err.message); }
         outcomes.push(r.key + ' -> workflow ' + r.workflow);
-      } catch (err) {
-        outcomes.push(r.key + ' -> workflow ' + r.workflow + ' FAILED: ' + err.message);
-        if (!r.email) safeMail_(FALLBACK_EMAIL, 'Next Steps alert (Planning Center failed): ' + d.name, text + '\n\nPlanning Center error: ' + err.message);
       }
-    } else if (r.workflow && !person) {
-      if (!r.email) safeMail_(FALLBACK_EMAIL, 'Next Steps alert (Planning Center failed): ' + d.name, text);
-    }
-    if (r.email) {
-      const link = person ? '\n\nPlanning Center: https://people.planningcenteronline.com/people/AC' + person.id : '';
-      safeMail_(r.email, subject_(d, r.key), text + link, d.email);
-      outcomes.push(r.key + ' -> email ' + r.email);
+    } catch (err) {
+      pcoFailed = true;
+      outcomes.push(r.key + ' -> workflow ' + r.workflow + ' FAILED: ' + err.message);
     }
   });
+
+  // 2. Email: one message per person, listing every reason they're hearing about it.
+  const byAddress = {};
+  routes.forEach(r => String(r.email || '').split(',').map(x => x.trim()).filter(Boolean).forEach(a => {
+    (byAddress[a.toLowerCase()] = byAddress[a.toLowerCase()] || []).push(r.key);
+  }));
+  const link = person ? '\n\nPlanning Center: https://people.planningcenteronline.com/people/AC' + person.id : '';
+  const warn = pcoFailed ? '\n\nNOTE: this could not be added to Planning Center. Please follow up from this email.' : '';
+  Object.keys(byAddress).forEach(a => {
+    const ks = byAddress[a];
+    safeMail_(a, subject_(d, ks[0]) + (ks.length > 1 ? ' (+' + (ks.length - 1) + ' more)' : ''), text + link + warn, d.email);
+    outcomes.push('email ' + a);
+  });
+  if (pcoFailed && !Object.keys(byAddress).length) safeMail_(FALLBACK_EMAIL, 'Next Steps alert (Planning Center failed): ' + d.name, text);
+
   log_(d, keys, (person ? (person.created ? 'New person ' : 'Person ') + person.id + '; ' : '') + outcomes.join('; '));
   return outcomes;
+}
+
+/** ID of the person's open (not completed or removed) card in this workflow, or null. */
+function openCardIn_(personId, workflowId) {
+  const res = pco_('get', '/people/v2/people/' + personId + '/workflow_cards?per_page=100');
+  const card = (res.data || []).find(c =>
+    c.relationships && c.relationships.workflow && c.relationships.workflow.data &&
+    String(c.relationships.workflow.data.id) === workflowId &&
+    !c.attributes.completed_at && !c.attributes.removed_at);
+  return card ? card.id : null;
 }
 
 /* ----------------------------- Messages ---------------------------------- */
@@ -286,12 +319,15 @@ function pco_(method, path, body) {
 
 /** Finds the person with this email in Planning Center People, or adds them. */
 function findOrCreatePerson_(d) {
-  const found = pco_('get', '/people/v2/people?where[search_name_or_email]=' + encodeURIComponent(d.email) + '&include=emails&per_page=25');
-  const match = (found.data || []).find(p => {
+  const found = pco_('get', '/people/v2/people?where%5Bsearch_name_or_email%5D=' + encodeURIComponent(d.email) + '&include=emails&per_page=25');
+  const withEmail = (found.data || []).filter(p => {
     const emailIds = ((p.relationships && p.relationships.emails && p.relationships.emails.data) || []).map(x => x.id);
     return (found.included || []).some(inc => inc.type === 'Email' && emailIds.indexOf(inc.id) !== -1 &&
       String(inc.attributes.address || '').toLowerCase() === d.email);
   });
+  // Families often share one email: prefer the person whose first name matches.
+  const firstWord = d.name.split(/\s+/)[0].toLowerCase();
+  const match = withEmail.find(p => String(p.attributes.first_name || p.attributes.name || '').toLowerCase().indexOf(firstWord) === 0) || withEmail[0];
   if (match) return { id: match.id, created: false };
 
   const parts = d.name.split(/\s+/);
@@ -390,8 +426,8 @@ function listWorkflows() {
  * It adds a "Test Person" to that step's workflow; remove the card afterwards.
  */
 function testSubmission() {
-  const TEST_EMAIL = 'your-email@example.com';
-  const TEST_STEP = 'lifegroup';
+  const TEST_EMAIL = BRANDON; // the test sends to the real routes: Brandon, Whitney and Autumn get an email
+  const TEST_STEP = 'church'; // Membership
   CacheService.getScriptCache().remove('r:' + TEST_EMAIL + ':' + TEST_STEP + ',wantsContact');
   const data = {
     tool: 'checkin', name: 'Test Person', email: TEST_EMAIL, phone: '', wantsContact: true,

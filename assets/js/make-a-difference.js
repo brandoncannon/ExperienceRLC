@@ -219,11 +219,38 @@
         '<input name="website" tabindex="-1" autocomplete="off" class="md-hp" aria-hidden="true"></div>' +
         '<button class="btn btn-dark" type="submit">Have a Dream Team leader contact me</button><p class="md-small" data-md="formmsg" aria-live="polite"></p></form>'
         :
-        '<div class="md-form"><h3>Want to try serving?</h3><p>Come to <a href="/rlcconnect/">RLC Connect</a>, or fill out a <a href="' + CONNECT_CARD + '" target="_blank" rel="noopener">Connect Card</a> and tell us which team you\'d like to try.</p></div>') +
+        '<div class="md-form"><h3>Want to try serving?</h3><p>Connect with a team member to discuss how we can help you take these next steps.</p>' +
+        '<a class="btn btn-dark" data-md="mailto" href="#">Connect with a team member</a>' +
+        '<p class="md-small">This opens an email with your results already filled in. Add anything you\'d like, then press send. You can also come to <a href="/rlcconnect/">RLC Connect</a>.</p></div>') +
+      (hasEndpoint ? '<p class="md-small md-note">Prefer email? <a data-md="mailto" href="#">Connect with a team member</a> and your results will be filled in for you.</p>' : "") +
       '<p class="md-small md-note">These are suggestions, not rules. Every team needs every kind of person, and sometimes the best way to find your sweet spot is to try something.</p>';
     el.hidden = false;
     el.focus({ preventScroll: true });
     el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function mailtoHref() {
+    var teams = Array.prototype.map.call(app.querySelectorAll('input[name="md-team"]:checked'), function (c) {
+      return TEAMS.filter(function (t) { return t.key === c.value; })[0].name;
+    });
+    var top = match().map(function (r) { return r.team.name; });
+    var body = [
+      "Hi! I used How You Can Make A Difference on the RLC website. I'd like to talk with someone about how I can serve.",
+      "",
+      "Name: " + (state.name || ""),
+      "Email: " + (state.email || ""),
+      "Phone: ",
+      "",
+      "Teams I'd like to try: " + (teams.length ? teams : top.slice(0, 1)).join(", "),
+      "Teams that fit me best: " + top.join(", "),
+      "My spiritual gifts: " + state.gifts.map(function (k) { return GIFTS[k]; }).join(", "),
+      "My personality (DISC): " + (state.disc ? state.disc + " (" + (state.blend || DISC[state.disc].name) + ")" : ""),
+      "My passions: " + state.passions.map(function (k) { return PASSIONS[k]; }).join(", "),
+      "",
+      "The best way and time to reach me: "
+    ].join("\n");
+    var to = window.RLC_CONNECT_TO ? window.RLC_CONNECT_TO("difference") : "";
+    return "mailto:" + to + "?subject=" + encodeURIComponent("I'd like to serve" + (state.name ? " (" + state.name + ")" : "")) + "&body=" + encodeURIComponent(body);
   }
 
   function submitForm(form) {
@@ -262,6 +289,7 @@
     var a = ev.target.closest("[data-md]");
     if (!a) return;
     var act = a.getAttribute("data-md");
+    if (act === "mailto") { a.setAttribute("href", mailtoHref()); return; } // builds the email as it's tapped, with the teams checked right now
     if (act === "edit-gifts") { state.editGifts = true; renderGifts(); }
     else if (act === "done-gifts") { state.editGifts = false; renderGifts(); }
     else if (act === "edit-disc") { state.editDisc = true; renderDisc(); }
