@@ -27,6 +27,8 @@ Until the bridge is set up, nothing goes to Planning Center and the tools work e
 | `membershipRequest` | They tapped "Ask about membership" on their result. Already set to brandoncannonrlc@gmail.com, which got these before |
 | `disc` | Finished the DISC assessment |
 | `gifts` | Finished the spiritual gift assessment |
+| `difference` | On How You Can Make A Difference, they asked a Dream Team leader to contact them (lists every team they checked) |
+| `team_greeters`, `team_kids_life`, … | The same request, once for each team they checked, so each team's leader can get their own people (14 teams, listed in the script) |
 
 Each route can add them to a **workflow**, **email** someone, or both. Several routes can share one workflow.
 

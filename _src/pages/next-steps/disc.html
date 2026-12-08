@@ -352,6 +352,8 @@
 
     <div style="text-align:center; margin-top:8px;">
       <div id="send-status" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:14px;"></div>
+      <button class="primary" type="button" onclick="location.href='/next-steps/make-a-difference/'">See how you can make a difference &rarr;</button>
+      <div style="height:12px"></div>
       <button class="ghost" onclick="restart()">Retake assessment</button>
     </div>
     <footer class="note">This is a self-report reflection tool based on the classic four-factor behavioral model (Marston, 1928). It's meant to build self-awareness and improve how people work together — not to diagnose, rank, or gatekeep.</footer>
@@ -983,6 +985,7 @@ function computeResults(){
 
   show('screen-results');
   sendToWebhook(lastResult);
+  try { localStorage.setItem('rlc_disc_v1', JSON.stringify({ name, email, date: Date.now(), primary, secondary: isBlend ? secondary : '', blend: blendDetail ? blendDetail.title : '' })); } catch (e) {}
   if (window.rlcPCO) window.rlcPCO({
     tool: 'disc', name, email,
     primary: primary + ' (' + STYLE_META[primary].name + ')',
