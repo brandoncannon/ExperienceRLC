@@ -4,7 +4,7 @@
 // See "docs/Planning Center Workflows Setup.md". Leave it blank and the tools still
 // work exactly as before (results emailed and saved to their Google Sheets);
 // nothing goes to Planning Center.
-window.RLC_PCO_ENDPOINT = "";
+window.RLC_PCO_ENDPOINT = "https://script.google.com/macros/s/AKfycbxQKci-Mya_3QLMj-GRTXz1_7Hq7wvPiHbT2kshmSPZtIUK7upUpo9moj4Bg4gwM_EBGQ/exec";
 
 // "Connect with a team member" on the results: who the pre-filled email goes to.
 // It opens the person's own email app, so it works even if the automatic
