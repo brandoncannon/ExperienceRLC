@@ -32,10 +32,10 @@
 //   811195 Next Step: LifeGroup       811196 Next Step: Membership
 //   811200 Next Step: Dream Team Request
 //   811205 Next Steps: Reach Out
-const BRANDON = 'brandoncannonrlc@gmail.com';
-const WHITNEY = 'whitneysloanrlc@gmail.com';
-const AUTUMN = 'autumncannonrlc@gmail.com';
-const BRITTONY = 'brittonytodd518@gmail.com';
+const BRANDON = 'BRANDON_EMAIL';   // the filled-in copy is in Brandon's Google Drive
+const WHITNEY = 'WHITNEY_EMAIL';
+const AUTUMN = 'AUTUMN_EMAIL';
+const BRITTONY = 'BRITTONY_EMAIL';
 const TEAM = [BRANDON, WHITNEY, AUTUMN].join(',');
 
 const ROUTES = {
