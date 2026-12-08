@@ -1,0 +1,4 @@
+301:
+  ^/next-steps/?$: https://www.experiencerlc.com/next-steps/check-in/
+  ^/spiritual-gift-assessment/?$: https://www.experiencerlc.com/next-steps/spiritual-gifts/
+  ^/disc-personality-assessment/?$: https://www.experiencerlc.com/next-steps/disc/
