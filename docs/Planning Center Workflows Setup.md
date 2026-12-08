@@ -17,6 +17,25 @@ Each tool still sends to the same Google Apps Script it always did, so people ke
 
 Until the bridge is set up, nothing goes to Planning Center and the tools work exactly as before.
 
+## Current setup (December 2026)
+
+Done:
+- Six workflows in Planning Center, each with a "Reach out within 2 days" step: **Next Steps: Salvation** (811207, Brandon), **Next Step: Membership** (811196, Brandon), **Next Step: Dream Team Request** (811200, Brandon), **Next Steps: Reach Out** (811205, Brandon), **Next Step: Baptism** (811191) and **Next Step: LifeGroup** (811195).
+- Baptism and LifeGroup still have no assignee: share each workflow with Whitney Sloan (and Brittony Todd for LifeGroup) in Planning Center, then set the step's default assignee.
+- The script below already has every workflow ID and email list filled in, and was tested against the live Planning Center account (cards, notes, no duplicate cards).
+- Results pages have a **Connect with a team member** button that opens a pre-filled email to the same people, so follow-up works even without the script.
+
+| Route | Workflow | Emails |
+|---|---|---|
+| trust (Put your trust in Jesus) | Salvation | Brandon, Whitney, Autumn |
+| baptism | Baptism | Whitney, Autumn |
+| lifegroup | LifeGroup | Whitney, Autumn, Brittony |
+| church, membershipRequest | Membership | Brandon, Whitney, Autumn |
+| wired, serve, difference | Dream Team Request | Brandon, Whitney, Autumn |
+| wantsContact, drifted | Reach Out | Brandon, Whitney, Autumn |
+
+Still to do (Google): steps 3, 4, 7 and 8 below. Skip steps 1, 2, 5 and 6, which are done.
+
 ## What gets routed
 
 | Route name | When it fires |
