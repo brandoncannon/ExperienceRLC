@@ -18,3 +18,22 @@
       .then(function (m) { if (m[key] && m[key].title) soap.textContent = "Today's SOAP: " + m[key].title; });
   }).catch(function () {});
 })();
+
+// The Subsplash app keeps this page open in the background, sometimes overnight.
+// iPhones can leave a page like that blank (white) when the app comes back, and
+// the reading would also be yesterday's. So when someone returns after 15 minutes
+// or more, or on a new day, reload the page fresh.
+(function () {
+  var AWAY = 15 * 60 * 1000;
+  var day = function () { return new Date().toDateString(); };
+  var hiddenAt = 0, openedOn = day();
+  function back() {
+    if ((hiddenAt && Date.now() - hiddenAt > AWAY) || day() !== openedOn) location.reload();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") hiddenAt = Date.now();
+    else back();
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) back(); });
+  window.addEventListener("focus", back);
+})();
