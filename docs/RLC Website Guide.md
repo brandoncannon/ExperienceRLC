@@ -88,7 +88,8 @@ These change often, so they live in other tools, and the website just links to t
 
 ## App opening screen (for the Subsplash app)
 
-- **Address:** https://www.experiencerlc.com/app-home/ (set the app's Welcome tab to open this web page).
+- **Address:** https://www.experiencerlc.com/app-home/?v=2 (set the app's Welcome tab to open this web page).
+- **If the Welcome tab ever shows a white screen:** Subsplash is showing an old saved copy of the page. Change the tab's address to the next number (`?v=3`, `?v=4` and so on) and republish the app. The page itself doesn't change.
 - Looks like the website but without the website's header and footer, since the app has its own top bar and tabs. Unlisted (not in the menu or Google).
 - Shows today's chapter and SOAP title automatically, quick buttons (Message Notes, Worship Guide, Watch Live, Give, Events, Connect Card, Prayer Request, Life Groups), Get Connected cards and contact info.
 - Edit it in `_src/pages/app-home.html`, or ask Claude.
