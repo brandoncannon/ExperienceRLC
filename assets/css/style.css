@@ -1089,3 +1089,18 @@ html.lights-down .n-value { color: #fff; }
   .wv-promo { grid-template-columns: 1fr; }
   .wv-promo-list { display: none; }
 }
+
+/* Next Steps tools (check-in, DISC, spiritual gifts): each brings its own styles. */
+.ns-tool-head { background: var(--bg-soft); padding: 22px 0 18px; border-bottom: 1px solid var(--line); }
+.ns-tool-head .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.ns-tool-label { font-size: .95rem; font-weight: 700; color: var(--accent-deep); }
+.ns-tool-back { font-weight: 600; color: var(--muted); text-decoration: none; }
+.ns-tool-back:hover { color: var(--ink); }
+.ns-tool { padding: 8px 0 56px; background: #fff; }
+.ns-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ns-toolcard { display: flex; flex-direction: column; gap: 6px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--text); text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.ns-toolcard:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.ns-toolcard strong { font-size: 1.2rem; color: var(--ink); }
+.ns-toolcard small { color: var(--muted); font-size: .95rem; }
+.ns-toolcard em { margin-top: auto; padding-top: 10px; font-style: normal; font-weight: 700; color: var(--accent-deep); }
+@media (max-width: 720px) { .ns-tools { grid-template-columns: 1fr; } }
