@@ -791,6 +791,13 @@ body.bare { background: var(--bg-soft); }
 .ah-today .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
 .ah-today strong { color: #fff; font-size: 1.7rem; line-height: 1.15; }
 .ah-today small { font-size: 1rem; margin-bottom: 12px; }
+.ah-announce { margin-top: 16px; border-radius: var(--radius); padding: 22px; color: #fff; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.14), transparent 45%), linear-gradient(135deg, #7a1f2b, #4d1019); box-shadow: 0 12px 30px rgba(77,16,25,.25); }
+.ah-announce[hidden] { display: none; }
+.ah-announce .eyebrow { color: #f3d58a; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
+.ah-announce h2 { color: #fff; font-size: 1.7rem; line-height: 1.15; margin: 4px 0 8px; }
+.ah-announce-when { font-size: 1.05rem; margin: 0 0 10px; color: #fbe9c4; }
+.ah-announce-when strong { color: #fff; font-size: 1.25rem; }
+.ah-announce p:last-child { margin: 0; color: #f4dede; }
 .ah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ah-grid a { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .ah-grid a:hover { border-color: var(--accent); color: var(--ink); }

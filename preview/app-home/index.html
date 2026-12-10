@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/style.css?v=69bc8a68">
+<link rel="stylesheet" href="../../assets/css/style.css?v=531c06b8">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -51,6 +51,15 @@
     <small id="ah-soap">One chapter a day, plus a SOAP devotion.</small>
     <span class="btn btn-accent btn-sm">Read today <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>
+
+  <!-- Christmas Eve Eve announcement. Hidden by default; app-home.js shows it only
+       until midnight Central on Dec 24, 2026, so it turns itself off on Christmas Eve. -->
+  <section class="ah-announce" id="ah-xmas" data-until="2026-12-24T06:00:00Z" hidden>
+    <span class="eyebrow">Special Service</span>
+    <h2>Christmas Eve Eve</h2>
+    <p class="ah-announce-when">Wednesday, December 23<br><strong>6:00pm &amp; 7:30pm</strong></p>
+    <p>Celebrate the birth of Jesus with us the night before Christmas Eve. Bring your family and invite a friend.</p>
+  </section>
 
   <nav class="ah-grid" aria-label="Quick links">
     <a href="../notes/index.html"><span class="ah-ic"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg></span>Message Notes</a>
@@ -78,7 +87,7 @@
   </div>
 </div>
 
-<script src="../../assets/js/app-home.js?v=c0a8b351"></script>
+<script src="../../assets/js/app-home.js?v=1d9ea629"></script>
 </main>
 <script src="../../assets/js/main.js?v=53e58e1b" defer></script>
 <script src="../../assets/js/count.js?v=3f7cee42" defer></script>

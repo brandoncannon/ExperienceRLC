@@ -1,3 +1,8 @@
+// Dated announcements (like Christmas Eve Eve): shown only until their data-until time.
+document.querySelectorAll("[data-until]").forEach(function (el) {
+  if (Date.now() < Date.parse(el.getAttribute("data-until"))) el.hidden = false;
+});
+
 // App home: fills in today's chapter and SOAP title from the Daily Reading data.
 (function () {
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/js\/app-home\.js.*$/, "");

@@ -19,6 +19,15 @@
     <span class="btn btn-accent btn-sm">Read today {{icon:arrow}}</span>
   </a>
 
+  <!-- Christmas Eve Eve announcement. Hidden by default; app-home.js shows it only
+       until midnight Central on Dec 24, 2026, so it turns itself off on Christmas Eve. -->
+  <section class="ah-announce" id="ah-xmas" data-until="2026-12-24T06:00:00Z" hidden>
+    <span class="eyebrow">Special Service</span>
+    <h2>Christmas Eve Eve</h2>
+    <p class="ah-announce-when">Wednesday, December 23<br><strong>6:00pm &amp; 7:30pm</strong></p>
+    <p>Celebrate the birth of Jesus with us the night before Christmas Eve. Bring your family and invite a friend.</p>
+  </section>
+
   <nav class="ah-grid" aria-label="Quick links">
     <a href="{{link:notes}}"><span class="ah-ic"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg></span>Message Notes</a>
     <a href="/worship-guide/"><span class="ah-ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg></span>Worship Guide</a>
