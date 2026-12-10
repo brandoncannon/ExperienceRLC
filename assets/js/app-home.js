@@ -1,3 +1,21 @@
+// Dated announcements (like Christmas Eve Eve): shown only until their data-until time.
+document.querySelectorAll("[data-until]").forEach(function (el) {
+  if (Date.now() < Date.parse(el.getAttribute("data-until"))) el.hidden = false;
+});
+
+// "Invite a friend": opens the phone's share sheet (text, Messenger, email...) with a
+// ready-made invitation. Where sharing isn't available it falls back to a new text message.
+(function () {
+  var btn = document.getElementById("ah-invite");
+  if (!btn || !navigator.share) return;
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    navigator.share({ text: btn.getAttribute("data-text") }).catch(function (err) {
+      if (err && err.name !== "AbortError") location.href = btn.href;
+    });
+  });
+})();
+
 // App home: fills in today's chapter and SOAP title from the Daily Reading data.
 (function () {
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/js\/app-home\.js.*$/, "");
