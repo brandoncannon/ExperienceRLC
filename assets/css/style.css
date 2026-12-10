@@ -797,7 +797,9 @@ body.bare { background: var(--bg-soft); }
 .ah-announce h2 { color: #fff; font-size: 1.7rem; line-height: 1.15; margin: 4px 0 8px; }
 .ah-announce-when { font-size: 1.05rem; margin: 0 0 10px; color: #fbe9c4; }
 .ah-announce-when strong { color: #fff; font-size: 1.25rem; }
-.ah-announce p:last-child { margin: 0; color: #f4dede; }
+.ah-announce p { color: #f4dede; }
+.ah-announce .ah-announce-when { color: #fbe9c4; }
+.ah-invite { margin-top: 6px; }
 .ah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ah-grid a { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .ah-grid a:hover { border-color: var(--accent); color: var(--ink); }
