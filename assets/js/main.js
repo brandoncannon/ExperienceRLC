@@ -84,3 +84,20 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 })();
+
+// Dated cards and banners (like Christmas Eve Eve): shown only until their data-until time.
+document.querySelectorAll('[data-until]').forEach(function (el) {
+  if (Date.now() < Date.parse(el.getAttribute('data-until'))) el.hidden = false;
+});
+
+// "Invite a friend" buttons: open the phone's share sheet (texts, Messenger, email...) with a
+// ready-made invitation. Without a share sheet the link itself opens a new text message.
+document.querySelectorAll('.js-invite').forEach(function (btn) {
+  if (!navigator.share) return;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    navigator.share({ text: btn.getAttribute('data-text') }).catch(function (err) {
+      if (err && err.name !== 'AbortError') location.href = btn.href;
+    });
+  });
+});

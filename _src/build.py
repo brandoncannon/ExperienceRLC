@@ -411,6 +411,26 @@ def worship_guide_parts():
     return out
 
 
+def christmas_eve_eve():
+    """Christmas Eve Eve service card with an "Invite a friend" button. Put {{christmas_eve_eve}}
+    in a page. It is hidden in the markup; main.js shows it until its data-until time
+    (midnight Central, Dec 24, 2026), so it turns itself off on Christmas Eve."""
+    from urllib.parse import quote
+    invite = ("Hey! I'd love for you to join me at Real Life Church's Christmas Eve Eve service on "
+              "Wednesday, December 23. There's one at 6:00pm and one at 7:30pm. It's at 2714 Scottsville "
+              "Road in Bowling Green. Want to come with me? https://www.experiencerlc.com/new-here/")
+    attr = invite.replace("&", "&amp;").replace('"', "&quot;")
+    return f"""<section class="event-card" data-until="2026-12-24T06:00:00Z" hidden>
+    <div class="event-card-text">
+      <span class="eyebrow">Special Service</span>
+      <h2>Christmas Eve Eve</h2>
+      <p class="event-card-when">Wednesday, December 23<br><strong>6:00pm &amp; 7:30pm</strong></p>
+      <p>Celebrate the birth of Jesus with us the night before Christmas Eve. Bring your family and invite a friend.</p>
+    </div>
+    <a class="btn btn-white btn-sm js-invite" href="sms:?&amp;body={quote(invite)}" data-text="{attr}">Invite a friend {ICONS["arrow"]}</a>
+  </section>"""
+
+
 def worldview_promo(kind=None):
     """Banner for the free Reconstructing a Biblical Worldview course (/worldview/).
     Put {{worldview_promo}} in a page, or {{worldview_promo:seeker}} for people new to faith."""
@@ -457,6 +477,7 @@ def build():
         body = re.sub(r"\{\{link:(\w+)\}\}", lambda m: LINKS[m.group(1)], body)
         body = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], body)
         body = body.replace("{{socials}}", socials())
+        body = body.replace("{{christmas_eve_eve}}", christmas_eve_eve())
         body = re.sub(r"\{\{worldview_promo(?::(\w+))?\}\}", lambda m: worldview_promo(m.group(1)), body)
         body = body.replace("{{share_icon}}", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
         if "{{announcements}}" in body:

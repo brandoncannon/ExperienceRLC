@@ -791,15 +791,6 @@ body.bare { background: var(--bg-soft); }
 .ah-today .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
 .ah-today strong { color: #fff; font-size: 1.7rem; line-height: 1.15; }
 .ah-today small { font-size: 1rem; margin-bottom: 12px; }
-.ah-announce { margin-top: 16px; border-radius: var(--radius); padding: 22px; color: #fff; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.14), transparent 45%), linear-gradient(135deg, #7a1f2b, #4d1019); box-shadow: 0 12px 30px rgba(77,16,25,.25); }
-.ah-announce[hidden] { display: none; }
-.ah-announce .eyebrow { color: #f3d58a; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
-.ah-announce h2 { color: #fff; font-size: 1.7rem; line-height: 1.15; margin: 4px 0 8px; }
-.ah-announce-when { font-size: 1.05rem; margin: 0 0 10px; color: #fbe9c4; }
-.ah-announce-when strong { color: #fff; font-size: 1.25rem; }
-.ah-announce p { color: #f4dede; }
-.ah-announce .ah-announce-when { color: #fbe9c4; }
-.ah-invite { margin-top: 6px; }
 .ah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ah-grid a { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .ah-grid a:hover { border-color: var(--accent); color: var(--ink); }
@@ -1173,3 +1164,22 @@ html.lights-down .n-value { color: #fff; }
 .md-note { text-align: center; max-width: 60ch; margin: 26px auto 0; }
 @media (max-width: 900px) { .md-sides, .md-teams { grid-template-columns: 1fr; } .md-fields { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .md-tri-art { width: 92%; } .md-tri-center { width: 40%; } .md-tri-center strong { font-size: 1rem; } .md-tri-c { font-size: .82rem; width: 48%; } }
+
+/* Event announcement card (Christmas Eve Eve): {{christmas_eve_eve}} in _src/build.py */
+.event-card { margin-top: 16px; border-radius: var(--radius); padding: 22px; color: #f4dede; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.14), transparent 45%), linear-gradient(135deg, #7a1f2b, #4d1019); box-shadow: 0 12px 30px rgba(77,16,25,.25); }
+.event-card[hidden] { display: none !important; }
+.event-card .eyebrow { color: #f3d58a; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
+.event-card h2 { color: #fff; font-size: 1.7rem; line-height: 1.15; margin: 4px 0 8px; }
+.event-card p { color: #f4dede; }
+.event-card p:last-child { margin-bottom: 0; }
+.event-card .event-card-when { font-size: 1.05rem; margin: 0 0 10px; color: #fbe9c4; }
+.event-card-when strong { color: #fff; font-size: 1.25rem; }
+.event-card .js-invite { margin-top: 16px; }
+.home-event { margin-top: clamp(24px, 3vw, 36px); }
+.home-event .event-card { margin-top: 0; }
+@media (min-width: 760px) {
+  .home-event .event-card { display: flex; align-items: center; gap: 32px; padding: 32px 40px; }
+  .home-event .event-card-text { flex: 1; max-width: 640px; }
+  .home-event .event-card h2 { font-size: 2.2rem; }
+  .home-event .event-card .js-invite { margin: 0 0 0 auto; flex-shrink: 0; }
+}
