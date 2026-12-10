@@ -1183,3 +1183,4 @@ html.lights-down .n-value { color: #fff; }
   .home-event .event-card h2 { font-size: 2.2rem; }
   .home-event .event-card .js-invite { margin: 0 0 0 auto; flex-shrink: 0; }
 }
+.kid-rooms { margin-top: 6px !important; font-size: .92rem; color: var(--muted); }
