@@ -1,0 +1,18 @@
+<!-- BC icon beside the logo in the top menu bar (uses the site icon already uploaded in Ghost). -->
+<style>
+.site-header .site-branding a{display:inline-flex!important;align-items:center;gap:10px}
+.site-header .site-branding img.bc-logo-icon{width:38px!important;height:38px!important;max-width:none!important;border-radius:9px;flex:none;display:block!important}
+@media (max-width:767px){.site-header .site-branding img.bc-logo-icon{width:32px!important;height:32px!important;border-radius:8px}}
+</style>
+<script>
+(function(){
+  var icon=document.querySelector('link[rel="icon"]');
+  if(!icon)return;
+  document.querySelectorAll('.site-header .site-branding a').forEach(function(a){
+    if(a.querySelector('.bc-logo-icon'))return;
+    var img=document.createElement('img');
+    img.src=icon.href;img.alt='';img.className='bc-logo-icon';img.setAttribute('aria-hidden','true');
+    a.insertBefore(img,a.firstChild);
+  });
+})();
+</script>
