@@ -420,7 +420,9 @@ def christmas_eve_eve():
               "Wednesday, December 23. There's one at 6:00pm and one at 7:30pm. It's at 2714 Scottsville "
               "Road in Bowling Green. Want to come with me? https://www.experiencerlc.com/new-here/")
     attr = invite.replace("&", "&amp;").replace('"', "&quot;")
-    return f"""<section class="event-card" data-until="2026-12-24T06:00:00Z" hidden>
+    # Hides at 10:00 PM Central on Wed, Dec 23 (04:00 UTC Dec 24); the Dec 27 online-only card
+    # (sunday_online_dec27, below) takes its place at that moment.
+    return f"""<section class="event-card" data-until="2026-12-24T04:00:00Z" hidden>
     <div class="event-card-text">
       <span class="eyebrow">Special Service</span>
       <h2>Christmas Eve Eve</h2>
@@ -428,6 +430,22 @@ def christmas_eve_eve():
       <p>Celebrate the birth of Jesus with us the night before Christmas Eve. Bring your family and invite a friend.</p>
     </div>
     <a class="btn btn-white btn-sm js-invite" href="sms:?&amp;body={quote(invite)}" data-text="{attr}">Invite a friend {ICONS["arrow"]}</a>
+  </section>""" + sunday_online_dec27()
+
+
+def sunday_online_dec27():
+    """Sunday, Dec 27, 2026: services online only (a replay of the year's most celebrated service).
+    Shown from 10:00 PM Central Dec 23 (when the Christmas Eve Eve card hides) through the end of
+    Sunday, Dec 27 (06:00 UTC Dec 28). Appears wherever {{christmas_eve_eve}} is."""
+    return f"""
+<section class="event-card event-card-online" data-from="2026-12-24T04:00:00Z" data-until="2026-12-28T06:00:00Z" hidden>
+    <div class="event-card-text">
+      <span class="eyebrow">Online Only</span>
+      <h2>Join us online this Sunday</h2>
+      <p class="event-card-when">Sunday, December 27<br><strong>No in-person services</strong></p>
+      <p>We'll be playing a replay of our most celebrated service from the past year. Gather your family and watch with us from home.</p>
+    </div>
+    <a class="btn btn-white btn-sm" href="{LINKS["youtube"]}" target="_blank" rel="noopener">Watch on YouTube {ICONS["arrow"]}</a>
   </section>"""
 
 
