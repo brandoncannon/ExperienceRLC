@@ -1,4 +1,4 @@
-<!-- New top of the brandoncannon.com home page (replaces the Welcome text and the separate commentary box). Shows on the home page only. -->
+<!-- New top of the brandoncannon.com home page. Shows on the home page only. -->
 <style>
 .bc-hero .hero-title{display:none}
 .bc-eyebrow{display:inline-block;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d3b;margin:0 0 14px}
@@ -31,8 +31,8 @@
   var title=hero.querySelector('.hero-title');
   var intro=document.createElement('div');
   intro.innerHTML='<span class="bc-eyebrow">Pastor · Bible teacher · Podcaster</span>'+
-    '<h1 class="bc-title">Helping you <em>understand</em> God\'s Word and live it in real life.</h1>'+
-    '<p class="bc-lede">I\'m Brandon Cannon, founding pastor of Real Life Church in Bowling Green, Kentucky. Everything here is built to help you read the Bible, understand what it says, and put it into practice.</p>';
+    '<h1 class="bc-title">Let\'s learn to <em>understand</em> God\'s Word and live it in real life, together.</h1>'+
+    '<p class="bc-lede">I\'m Brandon Cannon, founding pastor of Real Life Church in Bowling Green, Kentucky. I\'m still learning too. Everything here is meant to help us read the Bible, understand what it says, and put it into practice.</p>';
   title.parentNode.insertBefore(intro,title);
   var sub=hero.querySelector('.hero-subscribe-title');
   if(sub)sub.innerHTML='<strong>Get two free weekly emails.</strong> The Bible Breakdown, for reading through Scripture together, and Learning While Leading, for anyone who leads. Turn either one off anytime.';
