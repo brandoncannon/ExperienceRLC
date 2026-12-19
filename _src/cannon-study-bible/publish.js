@@ -38,9 +38,12 @@
   }
 
   function addTopNav() {
+    // The menu sits just ABOVE the sizer, not inside it: Obsidian's renderer deletes
+    // anything it did not put in the sizer while you scroll, which made the page jump.
     var col = document.querySelector(".publish-renderer .markdown-preview-sizer");
-    if (!col) return;
-    var nav = col.querySelector(".csb-topnav");
+    var view = col && col.parentNode;
+    if (!view) return;
+    var nav = view.querySelector(".csb-topnav");
     if (!nav) {
       nav = document.createElement("nav");
       nav.className = "csb-topnav";
@@ -50,8 +53,14 @@
         a.href = SITE + l[2]; a.textContent = l[0] + " " + l[1];
         nav.appendChild(a);
       });
-      col.insertBefore(nav, col.firstChild);
+      view.insertBefore(nav, col);
     }
+    // Line the menu up with the text column.
+    var cs = getComputedStyle(col);
+    var padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+    var left = (col.offsetLeft + padL) + "px", width = Math.max(0, col.clientWidth - padL - padR) + "px";
+    if (nav.style.marginLeft !== left) nav.style.marginLeft = left;
+    if (nav.style.width !== width) nav.style.width = width;
     var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
     nav.querySelectorAll("a").forEach(function (a) {
       var p = decodeURIComponent(new URL(a.href).pathname.replace(/\+/g, " "));
@@ -65,7 +74,10 @@
   // and show a clear "Read today's SOAP" button.
   function addPager() {
     var view = document.querySelector(".markdown-preview-view");
-    if (!view || view.querySelector(".csb-pager")) return;
+    if (!view) return;
+    var old = view.querySelector(".csb-pager");
+    if (old && old.getAttribute("data-csb-path") === location.pathname) return;
+    if (old) old.remove();   // left over from the previous page
     var title = document.title.replace(/\s*-\s*Cannon Study Bible\s*$/, "").trim();
     var isSoap = /SOAP$/i.test(title);
     var m = title.match(/^(.+?)\s0*(\d+)/);
@@ -85,6 +97,7 @@
     if (!prev && !next && !over && !soap && !chapter) return;
     var bar = document.createElement("div");
     bar.className = "csb-pager";
+    bar.setAttribute("data-csb-path", location.pathname);
     function btn(l, label, cls) {
       if (!l) return;
       var a = document.createElement("a");
@@ -99,8 +112,12 @@
     btn(over, "Book overview", "");
     btn(soap, "SOAP devotion", "csb-soap");
     btn(next, "Next chapter →", "csb-next");
-    var end = view.querySelector(".backlinks") || view.querySelector(".mod-footer");
-    if (end && end.parentNode) end.parentNode.insertBefore(bar, end); else view.appendChild(bar);
+    // Never a direct child of the sizer (the renderer would delete it while scrolling):
+    // inside the footer, above the backlinks, or after the sizer when there is no footer.
+    var back = view.querySelector(".mod-footer .backlinks"), foot = view.querySelector(".mod-footer");
+    if (back) back.parentNode.insertBefore(bar, back);
+    else if (foot) foot.appendChild(bar);
+    else view.appendChild(bar);
 
     // Also put a "Read the SOAP" button near the top of chapter pages.
     if (soap && !view.querySelector(".csb-soap-top")) {
@@ -154,5 +171,6 @@
   }
   new MutationObserver(function () { clearTimeout(run.t); run.t = setTimeout(run, 120); })
     .observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", function () { clearTimeout(run.t); run.t = setTimeout(run, 120); });
   run();
 })();
