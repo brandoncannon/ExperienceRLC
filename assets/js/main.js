@@ -85,9 +85,11 @@
   }
 })();
 
-// Dated cards and banners (like Christmas Eve Eve): shown only until their data-until time.
+// Dated cards and banners (like Christmas Eve Eve): shown from their data-from time (if any)
+// until their data-until time, then they hide themselves.
 document.querySelectorAll('[data-until]').forEach(function (el) {
-  if (Date.now() < Date.parse(el.getAttribute('data-until'))) el.hidden = false;
+  var now = Date.now(), from = el.getAttribute('data-from');
+  if ((!from || now >= Date.parse(from)) && now < Date.parse(el.getAttribute('data-until'))) el.hidden = false;
 });
 
 // "Invite a friend" buttons: open the phone's share sheet (texts, Messenger, email...) with a
