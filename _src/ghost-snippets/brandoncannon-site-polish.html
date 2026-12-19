@@ -1,0 +1,27 @@
+<!-- Site-wide polish for brandoncannon.com: tidier page edges, footer, and post pages. -->
+<style>
+/* Keep page content off the screen edges on wide screens */
+@media (min-width:992px){.container-xxl{max-width:1240px;padding-left:24px;padding-right:24px}}
+/* Footer: remove the orange shape behind the heading and the small decoration by the logo */
+.subscribe-title::before,.footer-elements{display:none!important}
+.widget_subscribe .subscribe-title{font-size:30px}
+.copyright-text p{opacity:.75}
+</style>
+<script>
+(function(){
+  function txt(sel,t){var e=document.querySelector(sel);if(e)e.textContent=t;}
+  // Footer wording
+  txt('#subscribe-widget-title','Read along with me every week.');
+  txt('#subscribe-widget-text','Two free emails: The Bible Breakdown and Learning While Leading. Turn either one off anytime.');
+  var c=document.querySelector('.copyright-text p');
+  if(c)c.textContent='© '+new Date().getFullYear()+' Brandon Cannon · Real Life Church, Bowling Green, KY';
+  // Hide social icons that don't go anywhere
+  document.querySelectorAll('.social-content a[href="#"],.social-content a[href=""]').forEach(function(a){a.style.display='none';});
+  // Post pages: clearer labels
+  document.querySelectorAll('.single-post-pagination .navigation-name').forEach(function(n){
+    if(/^Previous/.test(n.textContent.trim()))n.textContent='← Previous post';
+    if(/^Next/.test(n.textContent.trim()))n.textContent='Next post →';
+  });
+  document.querySelectorAll('a span').forEach(function(s){if(s.textContent.trim()==='Twitter')s.textContent='X';});
+})();
+</script>
