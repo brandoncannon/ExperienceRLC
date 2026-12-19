@@ -14,7 +14,7 @@
   var SOAP_HOME = P + "Devotions+and+SOAPs/%F0%9F%99%8F+SOAP+Devotions";
 
   // Friendlier names for a few notes and folders (display only).
-  var RENAME = { "🤔 ABOUT PAGE": "👋 About", "Index 📚": "🏠 Home", "Public ✍️": "Browse the Site",
+  var RENAME = { "🤔 ABOUT PAGE": "👋 About", "Index 📚": "🏠 Home", "Study the Bible One Chapter at a Time": "🏠 Home", "Public ✍️": "Browse the Site",
                  "SOAP": "All SOAPs (A–Z)", "-SOAP HUB": "🙏 SOAP Devotions" };
   function cleanLabel(t) {
     var s = t.trim();
@@ -35,12 +35,12 @@
     var h = document.querySelector(".markdown-preview-view h1, .markdown-preview-view .page-title");
     if (h && /^-/.test(h.textContent)) h.textContent = h.textContent.replace(/^-\s*/, "");
     if (/^-/.test(document.title)) document.title = document.title.replace(/^-\s*/, "");
-    if (/^Index 📚/.test(document.title)) document.title = document.title.replace(/^Index 📚/, "Home");
   }
 
   // Side menu: same names as the top buttons, and the less-used folders set apart under "More".
   // Display only — matched by each item's real path, so nothing is renamed in the vault.
   var NAV_LABEL = {
+    "Public ✍️/Study the Bible One Chapter at a Time.md": "🏠 Home",
     "Public ✍️/📚 Explore the Bible Books.md": "📚 Bible Books",
     "Public ✍️/📚 Bible Commentary": "📖 Commentary by Book",
     "Public ✍️/Devotions and SOAPs": "🙏 SOAP Devotions",
@@ -105,7 +105,7 @@
     var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
     nav.querySelectorAll("a").forEach(function (a) {
       var p = decodeURIComponent(new URL(a.href).pathname.replace(/\+/g, " "));
-      a.classList.toggle("is-active", p === here || (p === "/" && (here === "/" || /Index 📚/.test(here))));
+      a.classList.toggle("is-active", p === here || (p === "/" && (here === "/" || here === "/home" || /Study the Bible One Chapter at a Time$/.test(here))));
     });
   }
 
