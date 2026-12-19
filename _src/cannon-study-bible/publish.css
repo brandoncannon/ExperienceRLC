@@ -69,3 +69,8 @@
   border-bottom: 1px solid var(--background-modifier-border);
   padding-bottom: 6px;
 }
+
+/* Bible Books page: books without a page yet say so, instead of only looking faded. */
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved { opacity: .6; }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved::after { content: "coming soon"; display: block;
+  font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--text-faint); margin-top: 2px; }
