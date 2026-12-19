@@ -35,6 +35,42 @@
     var h = document.querySelector(".markdown-preview-view h1, .markdown-preview-view .page-title");
     if (h && /^-/.test(h.textContent)) h.textContent = h.textContent.replace(/^-\s*/, "");
     if (/^-/.test(document.title)) document.title = document.title.replace(/^-\s*/, "");
+    if (/^Index 📚/.test(document.title)) document.title = document.title.replace(/^Index 📚/, "Home");
+  }
+
+  // Side menu: same names as the top buttons, and the less-used folders set apart under "More".
+  // Display only — matched by each item's real path, so nothing is renamed in the vault.
+  var NAV_LABEL = {
+    "Public ✍️/📚 Explore the Bible Books.md": "📚 Bible Books",
+    "Public ✍️/📚 Bible Commentary": "📖 Commentary by Book",
+    "Public ✍️/Devotions and SOAPs": "🙏 SOAP Devotions",
+    "Public ✍️/Topics": "🔎 Topics",
+    "Public ✍️/🧐 Resources Hub.md": "🧐 Resources"
+  };
+  // The Bible Books page becomes a grid of book buttons (styled in publish.css).
+  function booksPage() {
+    var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
+    var on = /Explore the Bible Books$/.test(here);
+    if (document.body.classList.contains("csb-page-books") !== on) document.body.classList.toggle("csb-page-books", on);
+    if (!on) return;
+    document.querySelectorAll(".markdown-preview-sizer li > a.internal-link").forEach(function (a) {
+      if (a.children.length) return;
+      var t = a.textContent.replace(/^-\s*/, "").replace(/\s+Overview$/, "");
+      if (t !== a.textContent) a.textContent = t;
+    });
+  }
+
+  var MORE_START = "Public ✍️/Miscellanies";
+  function tidyNav() {
+    document.querySelectorAll(".nav-view .tree-item-self[data-path]").forEach(function (self) {
+      var path = self.getAttribute("data-path"), label = NAV_LABEL[path];
+      if (label) {
+        var inner = self.querySelector(".tree-item-inner");
+        var leaf = inner && (inner.querySelector("a") || inner);
+        if (leaf && !leaf.children.length && leaf.textContent !== label) leaf.textContent = label;
+      }
+      if (path === MORE_START && self.parentElement) self.parentElement.classList.add("csb-more-start");
+    });
   }
 
   function addTopNav() {
@@ -61,6 +97,11 @@
     var left = (col.offsetLeft + padL) + "px", width = Math.max(0, col.clientWidth - padL - padR) + "px";
     if (nav.style.marginLeft !== left) nav.style.marginLeft = left;
     if (nav.style.width !== width) nav.style.width = width;
+    var crumbs = view.querySelector(".csb-crumbs");
+    if (crumbs) {
+      if (crumbs.style.marginLeft !== left) crumbs.style.marginLeft = left;
+      if (crumbs.style.width !== width) crumbs.style.width = width;
+    }
     var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
     nav.querySelectorAll("a").forEach(function (a) {
       var p = decodeURIComponent(new URL(a.href).pathname.replace(/\+/g, " "));
@@ -75,6 +116,8 @@
   function addPager() {
     var view = document.querySelector(".markdown-preview-view");
     if (!view) return;
+    var oldCrumbs = view.querySelector(".csb-crumbs");
+    if (oldCrumbs && oldCrumbs.getAttribute("data-csb-path") !== location.pathname) oldCrumbs.remove();
     var old = view.querySelector(".csb-pager");
     if (old && old.getAttribute("data-csb-path") === location.pathname) return;
     if (old) old.remove();   // left over from the previous page
@@ -118,6 +161,33 @@
     if (back) back.parentNode.insertBefore(bar, back);
     else if (foot) foot.appendChild(bar);
     else view.appendChild(bar);
+
+    // "You are here" trail above the page: Home › Book › Chapter (› SOAP devotion).
+    var sizer = view.querySelector(".markdown-preview-sizer");
+    if (sizer && !view.querySelector(".csb-crumbs")) {
+      var trail = document.createElement("nav");
+      trail.className = "csb-crumbs";
+      trail.setAttribute("aria-label", "You are here");
+      trail.setAttribute("data-csb-path", location.pathname);
+      var crumb = function (text, l) {
+        if (trail.childNodes.length) {
+          var sep = document.createElement("span"); sep.className = "csb-sep"; sep.textContent = "›";
+          trail.appendChild(sep);
+        }
+        var el = document.createElement(l ? "a" : "span");
+        if (l) {
+          el.href = l.href;
+          if (l.el) { el.className = "internal-link"; el.setAttribute("data-href", l.el.getAttribute("data-href") || ""); }
+        } else el.className = "csb-here";
+        el.textContent = text;
+        trail.appendChild(el);
+      };
+      crumb("Home", { href: SITE + "/" });
+      if (over) crumb(book, over);
+      if (chapter) crumb(cleanLabel(chapter.text), chapter);
+      crumb(isSoap ? "SOAP devotion" : cleanLabel(title));
+      view.insertBefore(trail, sizer);
+    }
 
     // Also put a "Read the SOAP" button near the top of chapter pages.
     if (soap && !view.querySelector(".csb-soap-top")) {
@@ -166,7 +236,7 @@
   var busy = false;
   function run() {
     if (busy) return; busy = true;
-    try { setIcon(); addTopNav(); tidyText(document); addPager(); hideInternal(); } catch (e) { console.warn("csb", e); }
+    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); hideInternal(); } catch (e) { console.warn("csb", e); }
     setTimeout(function () { busy = false; }, 50);
   }
   new MutationObserver(function () { clearTimeout(run.t); run.t = setTimeout(run, 120); })

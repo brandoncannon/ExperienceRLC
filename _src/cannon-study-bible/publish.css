@@ -26,9 +26,38 @@
 .csb-soap-top { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; padding: 9px 16px; border-radius: 999px;
   background: #1f2a44; color: #fff !important; font-weight: 600; font-size: 15px; text-decoration: none !important; }
 
+/* "You are here" trail on chapter and SOAP pages (added by publish.js) */
+.csb-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: -8px 0 18px; font-size: 13px; color: var(--text-muted); }
+.csb-crumbs a { color: var(--text-muted) !important; text-decoration: underline; text-underline-offset: 2px; }
+.csb-crumbs a:hover { color: var(--text-normal) !important; }
+.csb-crumbs .csb-here { color: var(--text-normal); font-weight: 600; }
+.csb-crumbs .csb-sep { opacity: .5; }
+
+/* Bible Books page: the two lists of books become a grid of buttons */
+.csb-page-books .markdown-preview-sizer ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px; list-style: none; padding: 0; margin: 12px 0 20px; }
+.csb-page-books .markdown-preview-sizer ul > li { margin: 0; padding: 0; }
+.csb-page-books .markdown-preview-sizer ul > li::marker { content: ""; }
+.csb-page-books .markdown-preview-sizer ul > li .list-bullet { display: none; }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link { display: block; padding: 9px 10px; border-radius: 10px; text-align: center;
+  font-weight: 600; font-size: 14px; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border); }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link:hover { background: var(--background-modifier-hover); }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved { opacity: .45; font-weight: 500; }
+
+/* Side menu: the two small helper pages are reached from Home, so keep them out of the menu */
+.nav-view .tree-item:has(> .tree-item-self[data-path="Public ✍️/📝 Margin Notes.md"]),
+.nav-view .tree-item:has(> .tree-item-self[data-path="Public ✍️/📚 How to Use This Site.md"]) { display: none; }
+
+/* Side menu: a small "More" heading above the less-used folders */
+.nav-view .tree-item.csb-more-start { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--background-modifier-border); }
+.nav-view .tree-item.csb-more-start::before { content: "More"; display: block; padding: 0 0 4px 24px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+
 @media (max-width: 750px) {
-  .csb-topnav { padding: 0 0 12px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
-  .csb-topnav a { font-size: 13px; padding: 6px 11px; }
+  /* Phones: two tidy columns of buttons instead of a row that runs off the screen. */
+  .csb-topnav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 0 12px; }
+  .csb-topnav a { justify-content: center; text-align: center; white-space: normal; font-size: 13px; padding: 8px 10px; }
 }
 
 /* Cannon Study Bible: keep the "Links to this page" list short.
