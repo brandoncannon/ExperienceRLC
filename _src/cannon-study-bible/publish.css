@@ -30,3 +30,13 @@
   .csb-topnav { padding: 0 0 12px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
   .csb-topnav a { font-size: 13px; padding: 6px 11px; }
 }
+
+/* Cannon Study Bible: keep the "Links to this page" list short.
+   Long lists (like book overviews) show 7 full links in a scrolling box. */
+.backlinks .backlink-items-container {
+  max-height: 180px;           /* exactly 7 links (26px each, minus last gap) */
+  overflow-y: auto;
+  padding-right: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 6px;
+}
