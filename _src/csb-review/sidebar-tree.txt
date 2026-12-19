@@ -1,0 +1,2558 @@
+Public ✍️/
+  📚 Bible Commentary/
+    1. Old Testament/
+      1. Genesis/
+        -Genesis Overview
+        Genesis 01
+        Genesis 02
+        Genesis 03
+        Genesis 04
+        Genesis 05
+        Genesis 06
+        Genesis 07
+        Genesis 08
+        Genesis 09
+        Genesis 10
+        Genesis 11
+        Genesis 12
+        Genesis 13
+        Genesis 14
+        Genesis 15
+        Genesis 16
+        Genesis 17
+        Genesis 18
+        Genesis 19
+        Genesis 20
+        Genesis 21
+        Genesis 22
+        Genesis 23
+        Genesis 24
+        Genesis 25
+        Genesis 26
+        Genesis 27
+        Genesis 28
+        Genesis 29
+        Genesis 30
+        Genesis 31
+        Genesis 32
+        Genesis 33
+        Genesis 34
+        Genesis 35
+        Genesis 36
+        Genesis 37
+        Genesis 38
+        Genesis 39
+        Genesis 40
+        Genesis 41
+        Genesis 42
+        Genesis 43
+        Genesis 44
+        Genesis 45
+        Genesis 46
+        Genesis 47
+        Genesis 48
+        Genesis 49
+        Genesis 50
+      2. Exodus/
+        -Exodus Overview
+        Exodus 01
+        Exodus 02
+        Exodus 03
+        Exodus 04
+        Exodus 05
+        Exodus 06
+        Exodus 07
+        Exodus 08
+        Exodus 09
+        Exodus 10
+        Exodus 11
+        Exodus 12
+        Exodus 13
+        Exodus 14
+        Exodus 15
+        Exodus 16
+        Exodus 17
+        Exodus 18
+        Exodus 19
+        Exodus 20
+        Exodus 21
+        Exodus 22
+        Exodus 23
+        Exodus 24
+        Exodus 25
+        Exodus 26
+        Exodus 27
+        Exodus 28
+        Exodus 29
+        Exodus 30
+        Exodus 31
+        Exodus 32
+        Exodus 33
+        Exodus 34
+        Exodus 35
+        Exodus 36
+        Exodus 37
+        Exodus 38
+        Exodus 39
+        Exodus 40
+      3. Leviticus/
+        -Leviticus Overview
+        Leviticus 01
+        Leviticus 02
+        Leviticus 03
+        Leviticus 04
+        Leviticus 05
+        Leviticus 06
+        Leviticus 07
+        Leviticus 08
+        Leviticus 09
+        Leviticus 10
+        Leviticus 11
+        Leviticus 12
+        Leviticus 13
+        Leviticus 14
+        Leviticus 15
+        Leviticus 16
+        Leviticus 17
+        Leviticus 18
+        Leviticus 19
+        Leviticus 20
+        Leviticus 21
+        Leviticus 22
+        Leviticus 23
+        Leviticus 24
+        Leviticus 25
+        Leviticus 26
+        Leviticus 27
+      4. Numbers/
+        -Numbers Overview
+        Numbers 01
+        Numbers 02
+        Numbers 03
+        Numbers 04
+        Numbers 05
+        Numbers 06
+        Numbers 07
+        Numbers 08
+        Numbers 09
+        Numbers 10
+        Numbers 11
+        Numbers 12
+        Numbers 13
+        Numbers 14
+        Numbers 15
+        Numbers 16
+        Numbers 17
+        Numbers 18
+        Numbers 19
+        Numbers 20
+        Numbers 21
+        Numbers 22
+        Numbers 23
+        Numbers 24
+        Numbers 25
+        Numbers 26
+        Numbers 27
+        Numbers 28
+        Numbers 29
+        Numbers 30
+        Numbers 31
+        Numbers 32
+        Numbers 33
+        Numbers 34
+        Numbers 35
+        Numbers 36
+      5. Deuteronomy/
+        -Deuteronomy Overview
+        Deuteronomy 01
+        Deuteronomy 02
+        Deuteronomy 03
+        Deuteronomy 04
+        Deuteronomy 05
+        Deuteronomy 06
+        Deuteronomy 07
+        Deuteronomy 08
+        Deuteronomy 09
+        Deuteronomy 10
+        Deuteronomy 11
+        Deuteronomy 12
+        Deuteronomy 13
+        Deuteronomy 14
+        Deuteronomy 15
+        Deuteronomy 16
+        Deuteronomy 17
+        Deuteronomy 18
+        Deuteronomy 19
+        Deuteronomy 20
+        Deuteronomy 21
+        Deuteronomy 22
+        Deuteronomy 23
+        Deuteronomy 24
+        Deuteronomy 25
+        Deuteronomy 26
+        Deuteronomy 27
+        Deuteronomy 28
+        Deuteronomy 29
+        Deuteronomy 30
+        Deuteronomy 31
+        Deuteronomy 32
+        Deuteronomy 33
+        Deuteronomy 34
+      6. Joshua/
+        -Joshua Overview
+        Joshua 01
+        Joshua 02
+        Joshua 03
+        Joshua 04
+        Joshua 05
+        Joshua 06
+        Joshua 07
+        Joshua 08
+        Joshua 09
+        Joshua 10
+        Joshua 11
+        Joshua 12
+        Joshua 13
+        Joshua 14
+        Joshua 15
+        Joshua 16
+        Joshua 17
+        Joshua 18
+        Joshua 19
+        Joshua 20
+        Joshua 21
+        Joshua 22
+        Joshua 23
+        Joshua 24
+      7. Judges/
+        -Judges Overview
+        Judges 01
+        Judges 02
+        Judges 03
+        Judges 04
+        Judges 05
+        Judges 06
+        Judges 07
+        Judges 08
+        Judges 09
+        Judges 10
+        Judges 11
+        Judges 12
+        Judges 13
+        Judges 14
+        Judges 15
+        Judges 16
+        Judges 17
+        Judges 18
+        Judges 19
+        Judges 20
+        Judges 21
+      8. Ruth/
+        -Ruth Overview
+        Ruth 01
+        Ruth 02
+        Ruth 03
+        Ruth 04
+      9. 1 Samuel/
+        -1 Samuel Overview
+        1 Samuel 01
+        1 Samuel 02
+        1 Samuel 03
+        1 Samuel 04
+        1 Samuel 05
+        1 Samuel 06
+        1 Samuel 07
+        1 Samuel 08
+        1 Samuel 09
+        1 Samuel 10
+        1 Samuel 11
+        1 Samuel 12
+        1 Samuel 13
+        1 Samuel 14
+        1 Samuel 15
+        1 Samuel 16
+        1 Samuel 17
+        1 Samuel 18
+        1 Samuel 19
+        1 Samuel 20
+        1 Samuel 21
+        1 Samuel 22
+        1 Samuel 23
+        1 Samuel 24
+        1 Samuel 25
+        1 Samuel 26
+        1 Samuel 27
+        1 Samuel 28
+        1 Samuel 29
+        1 Samuel 30
+        1 Samuel 31
+      10. 2 Samuel/
+        -2 Samuel Overview
+        2 Samuel 01
+        2 Samuel 02
+        2 Samuel 03
+        2 Samuel 04
+        2 Samuel 05
+        2 Samuel 06
+        2 Samuel 07
+        2 Samuel 08
+        2 Samuel 09
+        2 Samuel 10
+        2 Samuel 11
+        2 Samuel 12
+        2 Samuel 13
+        2 Samuel 14
+        2 Samuel 15
+        2 Samuel 16
+        2 Samuel 17
+        2 Samuel 18
+        2 Samuel 19
+        2 Samuel 20
+        2 Samuel 21
+        2 Samuel 22
+        2 Samuel 23
+        2 Samuel 24
+      11. 1 Kings/
+        -1 Kings Overview
+        1 Kings 01
+        1 Kings 02
+        1 Kings 03
+        1 Kings 04
+        1 Kings 05
+        1 Kings 06
+        1 Kings 07
+        1 Kings 08
+        1 Kings 09
+        1 Kings 10
+        1 Kings 11
+        1 Kings 12
+        1 Kings 13
+        1 Kings 14
+        1 Kings 15
+        1 Kings 16
+        1 Kings 17
+        1 Kings 18
+        1 Kings 19
+        1 Kings 20
+        1 Kings 21
+        1 Kings 22
+      12. 2 Kings/
+        -2 Kings Overview
+        2 Kings 01
+        2 Kings 02
+        2 Kings 03
+        2 Kings 04
+        2 Kings 05
+        2 Kings 06
+        2 Kings 07
+        2 Kings 08
+        2 Kings 09
+        2 Kings 10
+        2 Kings 11
+        2 Kings 12
+        2 Kings 13
+        2 Kings 14
+        2 Kings 15
+        2 Kings 16
+        2 Kings 17
+        2 Kings 18
+        2 Kings 19
+        2 Kings 20
+        2 Kings 21
+        2 Kings 22
+        2 Kings 23
+        2 Kings 24
+        2 Kings 25
+      13. 1 Chronicles/
+        -1 Chronicles Overview
+        1 Chronicles 01
+        1 Chronicles 02
+        1 Chronicles 03
+        1 Chronicles 04
+        1 Chronicles 05
+        1 Chronicles 06
+        1 Chronicles 07
+        1 Chronicles 08
+        1 Chronicles 09
+        1 Chronicles 10
+        1 Chronicles 11
+        1 Chronicles 12
+        1 Chronicles 13
+        1 Chronicles 14
+        1 Chronicles 15
+        1 Chronicles 16
+        1 Chronicles 17
+        1 Chronicles 18
+        1 Chronicles 19
+        1 Chronicles 20
+        1 Chronicles 21
+        1 Chronicles 22
+        1 Chronicles 23
+        1 Chronicles 24
+        1 Chronicles 25
+        1 Chronicles 26
+        1 Chronicles 27
+        1 Chronicles 28
+        1 Chronicles 29
+      14. 2 Chronicles/
+        -2 Chronicles Overview
+        2 Chronicles 01
+        2 Chronicles 02
+        2 Chronicles 03
+        2 Chronicles 04
+        2 Chronicles 05
+        2 Chronicles 06
+        2 Chronicles 07
+        2 Chronicles 08
+        2 Chronicles 09
+        2 Chronicles 10
+        2 Chronicles 11
+        2 Chronicles 12
+        2 Chronicles 13
+        2 Chronicles 14
+        2 Chronicles 15
+        2 Chronicles 16
+        2 Chronicles 17
+        2 Chronicles 18
+        2 Chronicles 19
+        2 Chronicles 20
+        2 Chronicles 21
+        2 Chronicles 22
+        2 Chronicles 23
+        2 Chronicles 24
+        2 Chronicles 25
+        2 Chronicles 26
+        2 Chronicles 27
+        2 Chronicles 28
+        2 Chronicles 29
+        2 Chronicles 30
+        2 Chronicles 31
+        2 Chronicles 32
+        2 Chronicles 33
+        2 Chronicles 34
+        2 Chronicles 35
+        2 Chronicles 36
+      15. Ezra/
+        -Ezra Overview
+        Ezra 01
+        Ezra 02
+        Ezra 03
+        Ezra 04
+        Ezra 05
+        Ezra 06
+        Ezra 07
+        Ezra 08
+        Ezra 09
+        Ezra 10
+      16. Nehemiah/
+        -Nehemiah Overview
+        Nehemiah 01
+        Nehemiah 02
+        Nehemiah 03
+        Nehemiah 04
+        Nehemiah 05
+        Nehemiah 06
+        Nehemiah 07
+        Nehemiah 08
+        Nehemiah 09
+        Nehemiah 10
+        Nehemiah 11
+        Nehemiah 12
+        Nehemiah 13
+      17. Esther/
+        -Esther Overview
+        Esther 01
+        Esther 02
+        Esther 03
+        Esther 04
+        Esther 05
+        Esther 06
+        Esther 07
+        Esther 08
+        Esther 09
+        Esther 10
+      18. Job/
+        -Job Overview
+        Job 01
+        Job 02
+        Job 03
+        Job 04
+        Job 05
+        Job 06
+        Job 07
+        Job 08
+        Job 09
+        Job 10
+        Job 11
+        Job 12
+        Job 13
+        Job 14
+        Job 15
+        Job 16
+        Job 17
+        Job 18
+        Job 19
+        Job 20
+        Job 21
+        Job 22
+        Job 23
+        Job 24
+        Job 25
+        Job 26
+        Job 27
+        Job 28
+        Job 29
+        Job 30
+        Job 31
+        Job 32
+        Job 33
+        Job 34
+        Job 35
+        Job 36
+        Job 37
+        Job 38
+        Job 39
+        Job 40
+        Job 41
+        Job 42
+      19. Psalms/
+        -Psalm Overview
+        Psalm 01
+        Psalm 02
+        Psalm 03
+        Psalm 04
+        Psalm 05
+        Psalm 06
+        Psalm 07
+        Psalm 08
+        Psalm 09
+        Psalm 10
+        Psalm 11
+        Psalm 12
+        Psalm 13
+        Psalm 14
+        Psalm 15
+        Psalm 16
+        Psalm 17
+        Psalm 18
+        Psalm 19
+        Psalm 20
+        Psalm 21
+        Psalm 22
+        Psalm 23
+        Psalm 24
+        Psalm 25
+        Psalm 26
+        Psalm 27
+        Psalm 28
+        Psalm 29
+        Psalm 30
+        Psalm 31
+        Psalm 32
+        Psalm 33
+        Psalm 34
+        Psalm 35
+        Psalm 36
+        Psalm 37
+        Psalm 38
+        Psalm 39
+        Psalm 40
+        Psalm 41
+        Psalm 42
+        Psalm 43
+        Psalm 44
+        Psalm 45
+        Psalm 46
+        Psalm 47
+        Psalm 48
+        Psalm 49
+        Psalm 50
+        Psalm 51
+        Psalm 52
+        Psalm 53
+        Psalm 54
+        Psalm 55
+        Psalm 56
+        Psalm 57
+        Psalm 58
+        Psalm 59
+        Psalm 60
+        Psalm 61
+        Psalm 62
+        Psalm 63
+        Psalm 64
+        Psalm 65
+        Psalm 66
+        Psalm 67
+        Psalm 68
+        Psalm 69
+        Psalm 70
+        Psalm 71
+        Psalm 72
+        Psalm 73
+        Psalm 74
+        Psalm 75
+        Psalm 76
+        Psalm 77
+        Psalm 78
+        Psalm 79
+        Psalm 80
+        Psalm 81
+        Psalm 82
+        Psalm 83
+        Psalm 84
+        Psalm 85
+        Psalm 86
+        Psalm 87
+        Psalm 88
+        Psalm 89
+        Psalm 90
+        Psalm 91
+        Psalm 92
+        Psalm 93
+        Psalm 94
+        Psalm 95
+        Psalm 96
+        Psalm 97
+        Psalm 98
+        Psalm 99
+        Psalm 100
+        Psalm 101
+        Psalm 102
+        Psalm 103
+        Psalm 104
+        Psalm 105
+        Psalm 106
+        Psalm 107
+        Psalm 108
+        Psalm 109
+        Psalm 110
+        Psalm 111
+        Psalm 112
+        Psalm 113
+        Psalm 114
+        Psalm 115
+        Psalm 116
+        Psalm 117
+        Psalm 118
+        Psalm 119
+        Psalm 120
+        Psalm 121
+        Psalm 122
+        Psalm 123
+        Psalm 124
+        Psalm 125
+        Psalm 126
+        Psalm 127
+        Psalm 128
+        Psalm 129
+        Psalm 130
+        Psalm 131
+        Psalm 132
+        Psalm 133
+        Psalm 134
+        Psalm 135
+        Psalm 136
+        Psalm 137
+        Psalm 138
+        Psalm 139
+        Psalm 140
+        Psalm 141
+        Psalm 142
+        Psalm 143
+        Psalm 144
+        Psalm 145
+        Psalm 146
+        Psalm 147
+        Psalm 148
+        Psalm 149
+        Psalm 150
+        Psalms Poetry- Genre Matters
+        Psalms- A Practical Breakdown of How They Are Labeled
+      20. Proverbs/
+        -Proverbs Overview
+        How to Interpret the Book of Proverbs
+        Proverbs 01
+        Proverbs 02
+        Proverbs 03
+        Proverbs 04
+        Proverbs 05
+        Proverbs 06
+        Proverbs 07
+        Proverbs 08
+        Proverbs 09
+        Proverbs 10
+        Proverbs 11
+        Proverbs 12
+        Proverbs 13
+        Proverbs 14
+        Proverbs 15
+        Proverbs 16
+        Proverbs 17
+        Proverbs 18
+        Proverbs 19
+        Proverbs 20
+        Proverbs 21
+        Proverbs 22
+        Proverbs 23
+        Proverbs 24
+        Proverbs 25
+        Proverbs 26
+        Proverbs 27
+        Proverbs 28
+        Proverbs 29
+        Proverbs 30
+        Proverbs 31
+      21. Ecclesiastes/
+        -Ecclesiastes Overview
+        Ecclesiastes 01
+        Ecclesiastes 02
+        Ecclesiastes 03
+        Ecclesiastes 04
+        Ecclesiastes 05
+        Ecclesiastes 06
+        Ecclesiastes 07
+        Ecclesiastes 08
+        Ecclesiastes 09
+        Ecclesiastes 10
+        Ecclesiastes 11
+        Ecclesiastes 12
+      22.Song of Solomon/
+        -Song of Songs Overview
+        Song of Songs 01
+        Song of Songs 02
+        Song of Songs 03
+        Song of Songs 04
+        Song of Songs 05
+        Song of Songs 06
+        Song of Songs 07
+        Song of Songs 08
+      23. Isaiah/
+        -Isaiah Overview
+        Isaiah 01
+        Isaiah 02
+        Isaiah 03
+        Isaiah 04
+        Isaiah 05
+        Isaiah 06
+        Isaiah 07
+        Isaiah 08
+        Isaiah 09
+        Isaiah 10
+        Isaiah 11
+        Isaiah 12
+        Isaiah 13
+        Isaiah 14
+        Isaiah 15
+        Isaiah 16
+        Isaiah 17
+        Isaiah 18
+        Isaiah 19
+        Isaiah 20
+        Isaiah 21
+        Isaiah 22
+        Isaiah 23
+        Isaiah 24
+        Isaiah 25
+        Isaiah 26
+        Isaiah 27
+        Isaiah 28
+        Isaiah 29
+        Isaiah 30
+        Isaiah 31
+        Isaiah 32
+        Isaiah 33
+        Isaiah 34
+        Isaiah 35
+        Isaiah 36
+        Isaiah 37
+        Isaiah 38
+        Isaiah 39
+        Isaiah 40
+        Isaiah 41
+        Isaiah 42
+        Isaiah 43
+        Isaiah 44
+        Isaiah 45
+        Isaiah 46
+        Isaiah 47
+        Isaiah 48
+        Isaiah 49
+        Isaiah 50
+        Isaiah 51
+        Isaiah 52
+        Isaiah 53
+        Isaiah 54
+        Isaiah 55
+        Isaiah 56
+        Isaiah 57
+        Isaiah 58
+        Isaiah 59
+        Isaiah 60
+        Isaiah 61
+        Isaiah 62
+        Isaiah 63
+        Isaiah 64
+        Isaiah 65
+        Isaiah 66
+      24. Jeremiah/
+        -Jeremiah Overview
+        Jeremiah 01
+        Jeremiah 02
+        Jeremiah 03
+        Jeremiah 04
+        Jeremiah 05
+        Jeremiah 06
+        Jeremiah 07
+        Jeremiah 08
+        Jeremiah 09
+        Jeremiah 10
+        Jeremiah 11
+        Jeremiah 12
+        Jeremiah 13
+        Jeremiah 14
+        Jeremiah 15
+        Jeremiah 16
+        Jeremiah 17
+        Jeremiah 18
+        Jeremiah 19
+        Jeremiah 20
+        Jeremiah 21
+        Jeremiah 22
+        Jeremiah 23
+        Jeremiah 24
+        Jeremiah 25
+        Jeremiah 26
+        Jeremiah 27
+        Jeremiah 28
+        Jeremiah 29
+        Jeremiah 30
+        Jeremiah 31
+        Jeremiah 32
+        Jeremiah 33
+        Jeremiah 34
+        Jeremiah 35
+        Jeremiah 36
+        Jeremiah 37
+        Jeremiah 38
+        Jeremiah 39
+        Jeremiah 40
+        Jeremiah 41
+        Jeremiah 42
+        Jeremiah 43
+        Jeremiah 44
+        Jeremiah 45
+        Jeremiah 46
+        Jeremiah 47
+        Jeremiah 48
+        Jeremiah 49
+        Jeremiah 50
+        Jeremiah 51
+        Jeremiah 52
+      25. Lamentations/
+        -Lamentations Overview
+        Lamentations 01
+        Lamentations 02
+        Lamentations 03
+        Lamentations 04
+        Lamentations 05
+      26. Ezekiel/
+        -Ezekiel Overview
+        Ezekiel 01
+        Ezekiel 02
+        Ezekiel 03
+        Ezekiel 04
+        Ezekiel 05
+        Ezekiel 06
+        Ezekiel 07
+        Ezekiel 08
+        Ezekiel 09
+        Ezekiel 10
+        Ezekiel 11
+        Ezekiel 12
+        Ezekiel 13
+        Ezekiel 14
+        Ezekiel 15
+        Ezekiel 16
+        Ezekiel 17
+        Ezekiel 18
+        Ezekiel 19
+        Ezekiel 20
+        Ezekiel 21
+        Ezekiel 22
+        Ezekiel 23
+        Ezekiel 24
+        Ezekiel 25
+        Ezekiel 26
+        Ezekiel 27
+        Ezekiel 28
+        Ezekiel 29
+        Ezekiel 30
+        Ezekiel 31
+        Ezekiel 32
+        Ezekiel 33
+        Ezekiel 34
+        Ezekiel 35
+        Ezekiel 36
+        Ezekiel 37
+        Ezekiel 38
+        Ezekiel 39
+        Ezekiel 40
+        Ezekiel 41
+        Ezekiel 42
+        Ezekiel 43
+        Ezekiel 44
+        Ezekiel 45
+        Ezekiel 46
+        Ezekiel 47
+        Ezekiel 48
+      27. Daniel/
+        -Daniel Overview
+        Daniel 01
+        Daniel 02
+        Daniel 03
+        Daniel 04
+        Daniel 05
+        Daniel 06
+        Daniel 07
+        Daniel 08
+        Daniel 09
+        Daniel 10
+        Daniel 11
+        Daniel 12
+      28. Hosea/
+        -Hosea Overview
+        Hosea 01
+        Hosea 02
+        Hosea 03
+        Hosea 04
+        Hosea 05
+        Hosea 06
+        Hosea 07
+        Hosea 08
+        Hosea 09
+        Hosea 10
+        Hosea 11
+        Hosea 12
+        Hosea 13
+        Hosea 14
+      29. Joel/
+        -Joel Overview
+        Joel 01
+        Joel 02
+        Joel 03
+      30. Amos/
+        -Amos Overview
+        Amos 01
+        Amos 02
+        Amos 03
+        Amos 04
+        Amos 05
+        Amos 06
+        Amos 07
+        Amos 08
+        Amos 09
+      31. Obadiah/
+        -Obadiah Overview
+        Obadiah 01
+      32. Jonah/
+        -Jonah Overview
+        Jonah 01
+        Jonah 02
+        Jonah 03
+        Jonah 04
+        Jonah
+      33. Micah/
+        -Micah Overview
+        Micah 01
+        Micah 02
+        Micah 03
+        Micah 04
+        Micah 05
+        Micah 06
+        Micah 07
+      34. Nahum/
+        -Nahum Overview
+        Nahum 01
+        Nahum 02
+        Nahum 03
+      35. Habakkuk/
+        -Habakkuk Overview
+        Habakkuk 01
+        Habakkuk 02
+        Habakkuk 03
+      36. Zephaniah/
+        -Zephaniah Overview
+        Zephaniah 01
+        Zephaniah 02
+        Zephaniah 03
+      37. Haggai/
+        -Haggai Overview
+        Haggai 01
+        Haggai 02
+      38. Zechariah/
+        -Zechariah Overview
+        Zechariah 01
+        Zechariah 02
+        Zechariah 03
+        Zechariah 04
+        Zechariah 05
+        Zechariah 06
+        Zechariah 07
+        Zechariah 08
+        Zechariah 09
+        Zechariah 10
+        Zechariah 11
+        Zechariah 12
+        Zechariah 13
+        Zechariah 14
+      39. Malachi/
+        -Malachi Overview
+        Malachi 01
+        Malachi 02
+        Malachi 03
+        Malachi 04
+      Prophets Extra/
+        Random Info About the Prophetic Books
+      OT Not About Legalism
+    2. New Testament/
+      1. Matthew/
+        -Matthew Overview
+        Matthew 01
+        Matthew 02
+        Matthew 03
+        Matthew 04
+        Matthew 05
+        Matthew 06
+        Matthew 07
+        Matthew 08
+        Matthew 09
+        Matthew 10
+        Matthew 11
+        Matthew 12
+        Matthew 13
+        Matthew 14
+        Matthew 15
+        Matthew 16
+        Matthew 17
+        Matthew 18
+        Matthew 19
+        Matthew 20
+        Matthew 21
+        Matthew 22
+        Matthew 23
+        Matthew 24
+        Matthew 25
+        Matthew 26
+        Matthew 27
+        Matthew 28
+      2. Mark/
+        -Mark Overview
+        Mark 01
+        Mark 02
+        Mark 03
+        Mark 04
+        Mark 05
+        Mark 06
+        Mark 07
+        Mark 08
+        Mark 09
+        Mark 10
+        Mark 11
+        Mark 12
+        Mark 13
+        Mark 14
+        Mark 15
+        Mark 16
+      3. Luke/
+        -Luke Overview
+        Luke 01
+        Luke 02
+        Luke 03
+        Luke 04
+        Luke 05
+        Luke 06
+        Luke 07
+        Luke 08
+        Luke 09
+        Luke 10
+        Luke 11
+        Luke 12
+        Luke 13
+        Luke 14
+        Luke 15
+        Luke 16
+        Luke 17
+        Luke 18
+        Luke 19
+        Luke 20
+        Luke 21
+        Luke 22
+        Luke 23
+        Luke 24
+      4. John/
+        -John Overview
+        John 01
+        John 02
+        John 03
+        John 04
+        John 05
+        John 06
+        John 07
+        John 08
+        John 09
+        John 10
+        John 11
+        John 12
+        John 13
+        John 14
+        John 15
+        John 16
+        John 17
+        John 18
+        John 19
+        John 20
+        John 21
+      5. Acts/
+        -Acts Overview
+        Acts 01
+        Acts 02
+        Acts 03
+        Acts 04
+        Acts 05
+        Acts 06
+        Acts 07
+        Acts 08
+        Acts 09
+        Acts 10
+        Acts 11
+        Acts 12
+        Acts 13
+        Acts 14
+        Acts 15
+        Acts 16
+        Acts 17
+        Acts 18
+        Acts 19
+        Acts 20
+        Acts 21
+        Acts 22
+        Acts 23
+        Acts 24
+        Acts 25
+        Acts 26
+        Acts 27
+        Acts 28
+      6. Romans/
+        -Romans Overview
+        Romans 01
+        Romans 02
+        Romans 03
+        Romans 04
+        Romans 05
+        Romans 06
+        Romans 07
+        Romans 08
+        Romans 09
+        Romans 10
+        Romans 11
+        Romans 12
+        Romans 13
+        Romans 14
+        Romans 15
+        Romans 16
+      7. 1 Corinthians/
+        -1 Corinthians Overview
+        1 Corinthians 01
+        1 Corinthians 02
+        1 Corinthians 03
+        1 Corinthians 04
+        1 Corinthians 05
+        1 Corinthians 06
+        1 Corinthians 07
+        1 Corinthians 08
+        1 Corinthians 09
+        1 Corinthians 10
+        1 Corinthians 11
+        1 Corinthians 12
+        1 Corinthians 13
+        1 Corinthians 14
+        1 Corinthians 15
+        1 Corinthians 16
+      8. 2 Corinthians/
+        -2 Corinthians Overview
+        2 Corinthians 01
+        2 Corinthians 02
+        2 Corinthians 03
+        2 Corinthians 04
+        2 Corinthians 05
+        2 Corinthians 06
+        2 Corinthians 07
+        2 Corinthians 08
+        2 Corinthians 09
+        2 Corinthians 10
+        2 Corinthians 11
+        2 Corinthians 12
+        2 Corinthians 13
+      09. Galatians/
+        -Galatians Overview
+        Galatians 01
+        Galatians 02
+        Galatians 03
+        Galatians 04
+        Galatians 05
+        Galatians 06
+      10. Ephesians/
+        -Ephesians Overview
+        Ephesians 01
+        Ephesians 02
+        Ephesians 03
+        Ephesians 04
+        Ephesians 05
+        Ephesians 06
+      11. Philippians/
+        -Philippians Overview
+        Philippians 01
+        Philippians 02
+        Philippians 03
+        Philippians 04
+      12. Colossians/
+        -Colossians Overview
+        Colossians 01
+        Colossians 02
+        Colossians 03
+        Colossians 04
+      13. 1 Thessalonians/
+        -1 Thessalonians Overview
+        1 Thessalonians 01
+        1 Thessalonians 02
+        1 Thessalonians 03
+        1 Thessalonians 04
+        1 Thessalonians 05
+      14. 2 Thessalonians/
+        -2 Thessalonians Overview
+        2 Thessalonians 01
+        2 Thessalonians 02
+        2 Thessalonians 03
+      15. 1 Timothy/
+        -1 Timothy Overview
+        1 Timothy 01
+        1 Timothy 02
+        1 Timothy 03
+        1 Timothy 04
+        1 Timothy 05
+        1 Timothy 06
+      16. 2 Timothy/
+        -2 Timothy Overview
+        2 Timothy 01
+        2 Timothy 02
+        2 Timothy 03
+        2 Timothy 04
+      17. Titus/
+        -Titus Overview
+        Titus 01
+        Titus 02
+        Titus 03
+      18. Philemon/
+        -Philemon Overview
+        Philemon 01
+      19. Hebrews/
+        -Hebrews Overview
+        Hebrews 01
+        Hebrews 02
+        Hebrews 03
+        Hebrews 04
+        Hebrews 05
+        Hebrews 06
+        Hebrews 07
+        Hebrews 08
+        Hebrews 09
+        Hebrews 10
+        Hebrews 11
+        Hebrews 12
+        Hebrews 13
+      20. James/
+        -James Overview
+        James 01
+        James 02
+        James 03
+        James 04
+        James 05
+      21. 1 Peter/
+        -1 Peter Overview
+        1 Peter 01
+        1 Peter 02
+        1 Peter 03
+        1 Peter 04
+        1 Peter 05
+      22. 2 Peter/
+        -2 Peter Overview
+        2 Peter 01
+        2 Peter 02
+        2 Peter 03
+      23. 1 John/
+        -1 John Overview
+        1 John 01
+        1 John 02
+        1 John 03
+        1 John 04
+        1 John 05
+      24. 2 John/
+        -2 John Overview
+        2 John 01
+      25. 3 John/
+        -3 John Overview
+        3 John 01
+      26. Jude/
+        -Jude Overview
+        Jude 01
+      27. Revelation/
+        -Revelation Overview
+        Misinterpreted- Testimony of Jesus is the Spirit of Prophecy
+        Revelation 01
+        Revelation 02
+        Revelation 03
+        Revelation 04
+        Revelation 05
+        Revelation 06
+        Revelation 07
+        Revelation 08
+        Revelation 09
+        Revelation 10
+        Revelation 11
+        Revelation 12
+        Revelation 13
+        Revelation 14
+        Revelation 15
+        Revelation 16
+        Revelation 17
+        Revelation 18
+        Revelation 19
+        Revelation 20
+        Revelation 21
+        Revelation 22
+  🧠 Apologetics/
+    🧠 Apologetics
+    12 Points That Show Christianity Is True
+    A System for Processing Hard Issues
+    Are People Born Good?
+    Bought Back- Who Got Paid When Jesus Redeemed Us?
+    Christian Philosophy
+    Christology
+    Core Christian Beliefs
+    Declared Righteous- Is Justification Just a Legal Fiction?
+    Difference Between Ethics, Morals, and Etiquette
+    Evil is a privation of good
+    First Principles of Knowledge
+    General Apologetics
+    Propitiation- Does God Need to Be Appeased?
+    Should Christians Obey the Law?
+    Textual Criticism Overview
+    The Difference between a Dichotomy and Trichotomy
+    Women in Church Leadership
+  Devotions and SOAPs/
+    🙏 SOAP Devotions
+  Miscellanies/
+    M0001- Godly Wisdom
+    M0002- Lions in 1 Samuel
+    M0003- Elohim
+    M0004- Did God Almost Kill Moses?
+    M0005-Women.With.Issue.Of.Blood
+    M0006- Assyria
+    M0007- Bethlehem
+    M0008- Philippi
+    M0009- Boaz
+    M0010- Simon of Cyrene
+    M0011- Rich Young Ruler
+    M0012- King David
+    M0013- Caiaphas
+    M0014- Joseph of Arimathea
+    M0015- Orpah
+    M0016- John the Baptist
+    M0017- Mount of Olives
+    M0018- wisdom in James 3 comes from the Lord
+    M0025- How Did We Get These Books in the Bible?
+    M0027- Christians are Salty
+    M0028- Annihilationism
+    M0030- Jacob and Israel in the Prophets
+  Preaching Lab/
+    Chuck Swindoll on Preaching
+    Expository Preaching Explained
+    Preaching Lab
+    Why Preaching Still Matters in the Modern Church
+  The Art of Pastoring/
+    Pastoring Is a Vocation- A Calling to Be an Authentic Disciple
+    Pastoring Is a Vocation- A Calling to Be Patient
+    Pastoring Is a Vocation- A Calling to Listen
+    Pastoring Is a Vocation- A Calling to Pray
+    The Art of Pastoring
+  Topics/
+    Holy Spirit/
+      Faithfulness
+      Fruit of the Spirit
+      Gentleness
+      Goodness
+      Holy Spirit
+      Joy
+      Kindness
+      Love
+      Patience
+      Peace
+      Private Prayer Language (Michael Hesier)
+      Private Prayer Language (Scholars Who Affirm)
+      Second Blessing Theology
+      Self-Control
+    Spiritual Disciplines/
+      🙏🏻 Spiritual Disciplines Hub
+      Bible Memorization is Essential (Willard)
+      Hospitality
+      Intercession
+    💪 Spiritual Warfare Overview
+    🤯 Mental Health Hub
+    Absolute Truth
+    Bible Translations- Which One Should I Use?
+    CS Lewis
+    Dan Wallace
+    Gifts of the Spirit
+    God (Elohim)
+    Hell
+    Is the Old Testament For Today
+    Jesus Dead 3 days
+    Laying On of Hands
+    LGBTQ+ and the Bible
+    List of Controversial Doctrines and our Stance
+    Musical Instruments in Worship
+    NT Apocrypha Didache, 1 Clement, Shepherd of Hermas
+    Pointless Bible Theology
+    Politics and the Church
+    Prayer
+    Proper Biblical Interpretation- Grammatical-Historical Interpretation
+    Public Digital Garden
+    Salvation by Grace Alone
+    Speaking in Tongues
+    Spiritual Growth
+    Testing of God (What are Tests)
+    The Book of Enoch
+    The Trinity
+    Topics
+    Water Baptism by Immersion
+    Why Pray if God Knows All
+    Why We Are Non-Denominational
+    Why We Gather as a Church
+    Women in Ministry
+  📚 Explore the Bible Books
+  🤔 ABOUT PAGE
+  🧐 Resources Hub
+  Index 📚
+SOAP/
+  -SOAP HUB
+  1 Chronicles 01- SOAP
+  1 Chronicles 02- SOAP
+  1 Chronicles 03- SOAP
+  1 Chronicles 04 - SOAP
+  1 Chronicles 05 - SOAP
+  1 Chronicles 06 - SOAP
+  1 Chronicles 07 - SOAP
+  1 Chronicles 08 - SOAP
+  1 Chronicles 09 - SOAP
+  1 Chronicles 10 - SOAP
+  1 Chronicles 11 - SOAP
+  1 Chronicles 12 - SOAP
+  1 Chronicles 13 - SOAP
+  1 Chronicles 14 - SOAP
+  1 Chronicles 15 - SOAP
+  1 Chronicles 16 - SOAP
+  1 Chronicles 17 - SOAP
+  1 Chronicles 18 - SOAP
+  1 Chronicles 19 - SOAP
+  1 Chronicles 20 - SOAP
+  1 Chronicles 21 - SOAP
+  1 Chronicles 22 - SOAP
+  1 Chronicles 23 - SOAP
+  1 Chronicles 24 - SOAP
+  1 Chronicles 25 - SOAP
+  1 Chronicles 26 - SOAP
+  1 Chronicles 27 - SOAP
+  1 Chronicles 28 - SOAP
+  1 Chronicles 29 - SOAP
+  1 Corinthians 01 - SOAP
+  1 Corinthians 02 - SOAP
+  1 Corinthians 03 - SOAP
+  1 Corinthians 04 - SOAP
+  1 Corinthians 05 - SOAP
+  1 Corinthians 06 - SOAP
+  1 Corinthians 07 - SOAP
+  1 Corinthians 08 - SOAP
+  1 Corinthians 09 - SOAP
+  1 Corinthians 10 - SOAP
+  1 Corinthians 11 - SOAP
+  1 Corinthians 12 - SOAP
+  1 Corinthians 13 - SOAP
+  1 Corinthians 14 - SOAP
+  1 Corinthians 15 - SOAP
+  1 Corinthians 16 - SOAP
+  1 John 01 - SOAP
+  1 John 02 - SOAP
+  1 John 03 - SOAP
+  1 John 04 - SOAP
+  1 John 05 - SOAP
+  1 Kings 01 - SOAP
+  1 Kings 02 - SOAP
+  1 Kings 03 - SOAP
+  1 Kings 04 - SOAP
+  1 Kings 05 - SOAP
+  1 Kings 06 - SOAP
+  1 Kings 07 - SOAP
+  1 Kings 08 - SOAP
+  1 Kings 09 - SOAP
+  1 Kings 10 - SOAP
+  1 Kings 11 - SOAP
+  1 Kings 12 - SOAP
+  1 Kings 13 - SOAP
+  1 Kings 14 - SOAP
+  1 Kings 15 - SOAP
+  1 Kings 16 - SOAP
+  1 Kings 17 - SOAP
+  1 Kings 18 - SOAP
+  1 Kings 19 - SOAP
+  1 Kings 20 - SOAP
+  1 Kings 21 - SOAP
+  1 Kings 22 - SOAP
+  1 Peter 01 - SOAP
+  1 Peter 02 - SOAP
+  1 Peter 03 - SOAP
+  1 Peter 04 - SOAP
+  1 Peter 05 - SOAP
+  1 Samuel 01 - SOAP
+  1 Samuel 02 - SOAP
+  1 Samuel 03 - SOAP
+  1 Samuel 04 - SOAP
+  1 Samuel 05 - SOAP
+  1 Samuel 06 - SOAP
+  1 Samuel 07 - SOAP
+  1 Samuel 08 - SOAP
+  1 Samuel 09 - SOAP
+  1 Samuel 10 - SOAP
+  1 Samuel 11 - SOAP
+  1 Samuel 12 - SOAP
+  1 Samuel 13 - SOAP
+  1 Samuel 14 - SOAP
+  1 Samuel 15 - SOAP
+  1 Samuel 16 - SOAP
+  1 Samuel 17 - SOAP
+  1 Samuel 18 - SOAP
+  1 Samuel 19 - SOAP
+  1 Samuel 20 - SOAP
+  1 Samuel 21 - SOAP
+  1 Samuel 22 - SOAP
+  1 Samuel 23 - SOAP
+  1 Samuel 24 - SOAP
+  1 Samuel 25 - SOAP
+  1 Samuel 26 - SOAP
+  1 Samuel 27 - SOAP
+  1 Samuel 28 - SOAP
+  1 Samuel 29 - SOAP
+  1 Samuel 30 - SOAP
+  1 Samuel 31 - SOAP
+  1 Thessalonians 01 - SOAP
+  1 Thessalonians 02 - SOAP
+  1 Thessalonians 03 - SOAP
+  1 Thessalonians 04 - SOAP
+  1 Thessalonians 05 - SOAP
+  1 Timothy 01 - SOAP
+  1 Timothy 02 - SOAP
+  1 Timothy 03 - SOAP
+  1 Timothy 04 - SOAP
+  1 Timothy 05 - SOAP
+  1 Timothy 06 - SOAP
+  2 Chronicles 01 - SOAP
+  2 Chronicles 02 - SOAP
+  2 Chronicles 03 - SOAP
+  2 Chronicles 04 - SOAP
+  2 Chronicles 05 - SOAP
+  2 Chronicles 06 - SOAP
+  2 Chronicles 07 - SOAP
+  2 Chronicles 08 - SOAP
+  2 Chronicles 09 - SOAP
+  2 Chronicles 10 - SOAP
+  2 Chronicles 11 - SOAP
+  2 Chronicles 12 - SOAP
+  2 Chronicles 13 - SOAP
+  2 Chronicles 14 - SOAP
+  2 Chronicles 15 - SOAP
+  2 Chronicles 16 - SOAP
+  2 Chronicles 17 - SOAP
+  2 Chronicles 18 - SOAP
+  2 Chronicles 19 - SOAP
+  2 Chronicles 20 - SOAP
+  2 Chronicles 21 - SOAP
+  2 Chronicles 22 - SOAP
+  2 Chronicles 23 - SOAP
+  2 Chronicles 24 - SOAP
+  2 Chronicles 25 - SOAP
+  2 Chronicles 26 - SOAP
+  2 Chronicles 27 - SOAP
+  2 Chronicles 28 - SOAP
+  2 Chronicles 29 - SOAP
+  2 Chronicles 30 - SOAP
+  2 Chronicles 31 - SOAP
+  2 Chronicles 32 - SOAP
+  2 Chronicles 33 - SOAP
+  2 Chronicles 34 - SOAP
+  2 Chronicles 35 - SOAP
+  2 Chronicles 36 - SOAP
+  2 Corinthians 01 - SOAP
+  2 Corinthians 02 - SOAP
+  2 Corinthians 03 - SOAP
+  2 Corinthians 04 - SOAP
+  2 Corinthians 05 - SOAP
+  2 Corinthians 06 - SOAP
+  2 Corinthians 07 - SOAP
+  2 Corinthians 08 - SOAP
+  2 Corinthians 09 - SOAP
+  2 Corinthians 10 - SOAP
+  2 Corinthians 11 - SOAP
+  2 Corinthians 12 - SOAP
+  2 Corinthians 13 - SOAP
+  2 John 01 - SOAP
+  2 Kings 01 - SOAP
+  2 Kings 02 - SOAP
+  2 Kings 03 - SOAP
+  2 Kings 04 - SOAP
+  2 Kings 05 - SOAP
+  2 Kings 06 - SOAP
+  2 Kings 07 - SOAP
+  2 Kings 08 - SOAP
+  2 Kings 09 - SOAP
+  2 Kings 10 - SOAP
+  2 Kings 11 - SOAP
+  2 Kings 12 - SOAP
+  2 Kings 13 - SOAP
+  2 Kings 14 - SOAP
+  2 Kings 15 - SOAP
+  2 Kings 16 - SOAP
+  2 Kings 17 - SOAP
+  2 Kings 18 - SOAP
+  2 Kings 19 - SOAP
+  2 Kings 20 - SOAP
+  2 Kings 21 - SOAP
+  2 Kings 22 - SOAP
+  2 Kings 23 - SOAP
+  2 Kings 24 - SOAP
+  2 Kings 25 - SOAP
+  2 Peter 01 - SOAP
+  2 Peter 02 - SOAP
+  2 Peter 03 - SOAP
+  2 Samuel 01 - SOAP
+  2 Samuel 02 - SOAP
+  2 Samuel 03 - SOAP
+  2 Samuel 04 - SOAP
+  2 Samuel 05 - SOAP
+  2 Samuel 06 - SOAP
+  2 Samuel 07 - SOAP
+  2 Samuel 08 - SOAP
+  2 Samuel 09 - SOAP
+  2 Samuel 10 - SOAP
+  2 Samuel 11 - SOAP
+  2 Samuel 12 - SOAP
+  2 Samuel 13 - SOAP
+  2 Samuel 14 - SOAP
+  2 Samuel 15 - SOAP
+  2 Samuel 16 - SOAP
+  2 Samuel 17 - SOAP
+  2 Samuel 18 - SOAP
+  2 Samuel 19 - SOAP
+  2 Samuel 20 - SOAP
+  2 Samuel 21 - SOAP
+  2 Samuel 22 - SOAP
+  2 Samuel 23 - SOAP
+  2 Samuel 24 - SOAP
+  2 Thessalonians 01 - SOAP
+  2 Thessalonians 02 - SOAP
+  2 Thessalonians 03 - SOAP
+  2 Timothy 01 - SOAP
+  2 Timothy 02 - SOAP
+  2 Timothy 03 - SOAP
+  2 Timothy 04 - SOAP
+  3 John 1.4 - SOAP
+  Acts 01 - SOAP
+  Acts 02 - SOAP
+  Acts 03 - SOAP
+  Acts 04 - SOAP
+  Acts 05 - SOAP
+  Acts 06 - SOAP
+  Acts 07 - SOAP
+  Acts 08 - SOAP
+  Acts 09 - SOAP
+  Acts 10 - SOAP
+  Acts 11 - SOAP
+  Acts 12 - SOAP
+  Acts 13 - SOAP
+  Acts 14 - SOAP
+  Acts 15 - SOAP
+  Acts 16 - SOAP
+  Acts 17 - SOAP
+  Acts 18 - SOAP
+  Acts 19 - SOAP
+  Acts 20 - SOAP
+  Acts 21 - SOAP
+  Acts 22 - SOAP
+  Acts 23 - SOAP
+  Acts 24 - SOAP
+  Acts 25 - SOAP
+  Acts 26 - SOAP
+  Acts 27 - SOAP
+  Acts 28 - SOAP
+  Amos 01 - SOAP
+  Amos 02 - SOAP
+  Amos 03 - SOAP
+  Amos 04 - SOAP
+  Amos 05 - SOAP
+  Amos 06 - SOAP
+  Amos 07 - SOAP
+  Amos 08 - SOAP
+  Amos 09 - SOAP
+  Colossians 01 - SOAP
+  Colossians 02 - SOAP
+  Colossians 03 - SOAP
+  Colossians 04 - SOAP
+  Daniel 01 - SOAP
+  Daniel 02 - SOAP
+  Daniel 03 - SOAP
+  Daniel 04 - SOAP
+  Daniel 05 - SOAP
+  Daniel 06 - SOAP
+  Daniel 07 - SOAP
+  Daniel 08 - SOAP
+  Daniel 09 - SOAP
+  Daniel 10 - SOAP
+  Daniel 11 - SOAP
+  Daniel 12 - SOAP
+  Ecclesiastes 01 - SOAP
+  Ecclesiastes 02 - SOAP
+  Ecclesiastes 03 - SOAP
+  Ecclesiastes 04 - SOAP
+  Ecclesiastes 05 - SOAP
+  Ecclesiastes 06 - SOAP
+  Ecclesiastes 07 - SOAP
+  Ecclesiastes 08 - SOAP
+  Ecclesiastes 09 - SOAP
+  Ecclesiastes 10 - SOAP
+  Ecclesiastes 11 - SOAP
+  Ecclesiastes 12 - SOAP
+  Ephesians 01 - SOAP
+  Ephesians 02 - SOAP
+  Ephesians 03 - SOAP
+  Ephesians 04 - SOAP
+  Ephesians 05 - SOAP
+  Ephesians 06 - SOAP
+  Esther 01 - SOAP
+  Esther 02 - SOAP
+  Esther 03 - SOAP
+  Esther 04 - SOAP
+  Esther 05 - SOAP
+  Esther 06 - SOAP
+  Esther 07 - SOAP
+  Esther 08 - SOAP
+  Esther 09 - SOAP
+  Esther 10 - SOAP
+  Exodus 01- SOAP
+  Exodus 02- SOAP
+  Exodus 03- SOAP
+  Exodus 04- SOAP
+  Exodus 05- SOAP
+  Exodus 06- SOAP
+  Exodus 07- SOAP
+  Exodus 08- SOAP
+  Exodus 09- SOAP
+  Exodus 10- SOAP
+  Exodus 11- SOAP
+  Exodus 12- SOAP
+  Exodus 13- SOAP
+  Exodus 14- SOAP
+  Exodus 15- SOAP
+  Exodus 16- SOAP
+  Exodus 17- SOAP
+  Exodus 18- SOAP
+  Exodus 19- SOAP
+  Exodus 20- SOAP
+  Exodus 21- SOAP
+  Exodus 22- SOAP
+  Exodus 23- SOAP
+  Exodus 24- SOAP
+  Exodus 25- SOAP
+  Exodus 26- SOAP
+  Exodus 27- SOAP
+  Exodus 28- SOAP
+  Exodus 29- SOAP
+  Exodus 30- SOAP
+  Exodus 31- SOAP
+  Exodus 32- SOAP
+  Exodus 33- SOAP
+  Exodus 34- SOAP
+  Exodus 35- SOAP
+  Exodus 36- SOAP
+  Exodus 37- SOAP
+  Exodus 38- SOAP
+  Exodus 39- SOAP
+  Exodus 40- SOAP
+  Ezekiel 01 - SOAP
+  Ezekiel 02 - SOAP
+  Ezekiel 03 - SOAP
+  Ezekiel 04 - SOAP
+  Ezekiel 05 - SOAP
+  Ezekiel 06 - SOAP
+  Ezekiel 07 - SOAP
+  Ezekiel 08 - SOAP
+  Ezekiel 09 - SOAP
+  Ezekiel 10 - SOAP
+  Ezekiel 11 - SOAP
+  Ezekiel 12 - SOAP
+  Ezekiel 13 - SOAP
+  Ezekiel 14 - SOAP
+  Ezekiel 15 - SOAP
+  Ezekiel 16 - SOAP
+  Ezekiel 17 - SOAP
+  Ezekiel 18 - SOAP
+  Ezekiel 19 - SOAP
+  Ezekiel 20 - SOAP
+  Ezekiel 21 - SOAP
+  Ezekiel 22 - SOAP
+  Ezekiel 23 - SOAP
+  Ezekiel 24 - SOAP
+  Ezekiel 25- SOAP
+  Ezekiel 26 - SOAP
+  Ezekiel 27 - SOAP
+  Ezekiel 28 - SOAP
+  Ezekiel 29 - SOAP
+  Ezekiel 30 - SOAP
+  Ezekiel 31 - SOAP
+  Ezekiel 32 - SOAP
+  Ezekiel 33 - SOAP
+  Ezekiel 34 - SOAP
+  Ezekiel 35 - SOAP
+  Ezekiel 36 - SOAP
+  Ezekiel 37 - SOAP
+  Ezekiel 38 - SOAP
+  Ezekiel 39 - SOAP
+  Ezekiel 40 - SOAP
+  Ezekiel 41 - SOAP
+  Ezekiel 42 - SOAP
+  Ezekiel 43 - SOAP
+  Ezekiel 44 - SOAP
+  Ezekiel 45 - SOAP
+  Ezekiel 46 - SOAP
+  Ezekiel 47 - SOAP
+  Ezekiel 48 - SOAP
+  Ezra 01 - SOAP
+  Ezra 02 - SOAP
+  Ezra 03 - SOAP
+  Ezra 04 - SOAP
+  Ezra 05 - SOAP
+  Ezra 06 - SOAP
+  Ezra 07 - SOAP
+  Ezra 08 - SOAP
+  Ezra 09 - SOAP
+  Ezra 10 - SOAP
+  Galatians 01 - SOAP
+  Galatians 02 - SOAP
+  Galatians 03 - SOAP
+  Galatians 04 - SOAP
+  Galatians 05 - SOAP
+  Galatians 06 - SOAP
+  Genesis 01- SOAP
+  Genesis 02- SOAP
+  Genesis 03- SOAP
+  Genesis 04- SOAP
+  Genesis 05- SOAP
+  Genesis 06- SOAP
+  Genesis 07- SOAP
+  Genesis 08- SOAP
+  Genesis 09- SOAP
+  Genesis 10- SOAP
+  Genesis 11- SOAP
+  Genesis 12- SOAP
+  Genesis 13- SOAP
+  Genesis 14- SOAP
+  Genesis 15- SOAP
+  Genesis 16- SOAP
+  Genesis 17- SOAP
+  Genesis 18- SOAP
+  Genesis 19- SOAP
+  Genesis 20- SOAP
+  Genesis 21- SOAP
+  Genesis 22- SOAP
+  Genesis 23- SOAP
+  Genesis 24- SOAP
+  Genesis 25- SOAP
+  Genesis 26- SOAP
+  Genesis 27- SOAP
+  Genesis 28- SOAP
+  Genesis 29- SOAP
+  Genesis 30- SOAP
+  Genesis 31- SOAP
+  Genesis 32- SOAP
+  Genesis 33- SOAP
+  Genesis 34- SOAP
+  Genesis 35- SOAP
+  Genesis 36- SOAP
+  Genesis 37- SOAP
+  Genesis 38- SOAP
+  Genesis 39- SOAP
+  Genesis 40- SOAP
+  Genesis 41- SOAP
+  Genesis 42- SOAP
+  Genesis 43- SOAP
+  Genesis 44- SOAP
+  Genesis 45- SOAP
+  Genesis 46- SOAP
+  Genesis 47- SOAP
+  Genesis 48- SOAP
+  Genesis 49- SOAP
+  Genesis 50- SOAP
+  Habakkuk 01- SOAP
+  Habakkuk 02- SOAP
+  Habakkuk 03- SOAP
+  Haggai 01- SOAP
+  Haggai 02- SOAP
+  Hebrews 01 - SOAP
+  Hebrews 02 - SOAP
+  Hebrews 03 - SOAP
+  Hebrews 04 - SOAP
+  Hebrews 05 - SOAP
+  Hebrews 06 - SOAP
+  Hebrews 07 - SOAP
+  Hebrews 08 - SOAP
+  Hebrews 09 - SOAP
+  Hebrews 10 - SOAP
+  Hebrews 11 - SOAP
+  Hebrews 12 - SOAP
+  Hebrews 13 - SOAP
+  Hosea 01 - SOAP
+  Hosea 02 - SOAP
+  Hosea 03 - SOAP
+  Hosea 04 - SOAP
+  Hosea 05 - SOAP
+  Hosea 06 - SOAP
+  Hosea 07 - SOAP
+  Hosea 08 - SOAP
+  Hosea 09- SOAP
+  Hosea 10 - SOAP
+  Hosea 11 - SOAP
+  Hosea 12 - SOAP
+  Hosea 13 - SOAP
+  Hosea 14 - SOAP
+  Isaiah 01 - SOAP
+  Isaiah 02 - SOAP
+  Isaiah 03 - SOAP
+  Isaiah 04 - SOAP
+  Isaiah 05 - SOAP
+  Isaiah 06 - SOAP
+  Isaiah 07 - SOAP
+  Isaiah 08 - SOAP
+  Isaiah 09 - SOAP
+  Isaiah 10 - SOAP
+  Isaiah 11 - SOAP
+  Isaiah 12 - SOAP
+  Isaiah 13 - SOAP
+  Isaiah 14 - SOAP
+  Isaiah 15 - SOAP
+  Isaiah 16 - SOAP
+  Isaiah 17 - SOAP
+  Isaiah 18 - SOAP
+  Isaiah 19 - SOAP
+  Isaiah 20 - SOAP
+  Isaiah 21 - SOAP
+  Isaiah 22 - SOAP
+  Isaiah 23 - SOAP
+  Isaiah 24 - SOAP
+  Isaiah 25 - SOAP
+  Isaiah 26 - SOAP
+  Isaiah 27 - SOAP
+  Isaiah 28 - SOAP
+  Isaiah 29 - SOAP
+  Isaiah 30 - SOAP
+  Isaiah 31 - SOAP
+  Isaiah 32 - SOAP
+  Isaiah 33 - SOAP
+  Isaiah 34 - SOAP
+  Isaiah 35 - SOAP
+  Isaiah 36 - SOAP
+  Isaiah 37 - SOAP
+  Isaiah 38 - SOAP
+  Isaiah 39 - SOAP
+  Isaiah 40 - SOAP
+  Isaiah 41 - SOAP
+  Isaiah 42 - SOAP
+  Isaiah 43 - SOAP
+  Isaiah 44 - SOAP
+  Isaiah 45 - SOAP
+  Isaiah 46 - SOAP
+  Isaiah 47 - SOAP
+  Isaiah 48 - SOAP
+  Isaiah 49 - SOAP
+  Isaiah 50 - SOAP
+  Isaiah 51 - SOAP
+  Isaiah 52 - SOAP
+  Isaiah 53 - SOAP
+  Isaiah 54 - SOAP
+  Isaiah 55 - SOAP
+  Isaiah 56 - SOAP
+  Isaiah 57 - SOAP
+  Isaiah 58 - SOAP
+  Isaiah 59 - SOAP
+  Isaiah 60 - SOAP
+  Isaiah 61 - SOAP
+  Isaiah 62 - SOAP
+  Isaiah 63 - SOAP
+  Isaiah 64 - SOAP
+  Isaiah 65 - SOAP
+  Isaiah 66 - SOAP
+  James 01 - SOAP
+  James 02 - SOAP
+  James 03 - SOAP
+  James 04 - SOAP
+  James 05 - SOAP
+  Jeremiah 01 - SOAP
+  Jeremiah 02 - SOAP
+  Jeremiah 03 - SOAP
+  Jeremiah 04 - SOAP
+  Jeremiah 05 - SOAP
+  Jeremiah 06 - SOAP
+  Jeremiah 07 - SOAP
+  Jeremiah 08 - SOAP
+  Jeremiah 09 - SOAP
+  Jeremiah 10 - SOAP
+  Jeremiah 11 - SOAP
+  Jeremiah 12 - SOAP
+  Jeremiah 13 - SOAP
+  Jeremiah 14 - SOAP
+  Jeremiah 15 - SOAP
+  Jeremiah 16 - SOAP
+  Jeremiah 17 - SOAP
+  Jeremiah 18 - SOAP
+  Jeremiah 19 - SOAP
+  Jeremiah 20 - SOAP
+  Jeremiah 21 - SOAP
+  Jeremiah 22 - SOAP
+  Jeremiah 23 - SOAP
+  Jeremiah 24 - SOAP
+  Jeremiah 25 - SOAP
+  Jeremiah 26 - SOAP
+  Jeremiah 27 - SOAP
+  Jeremiah 28 - SOAP
+  Jeremiah 29 - SOAP
+  Jeremiah 30 - SOAP
+  Jeremiah 31 - SOAP
+  Jeremiah 32 - SOAP
+  Jeremiah 33 - SOAP
+  Jeremiah 34 - SOAP
+  Jeremiah 35 - SOAP
+  Jeremiah 36 - SOAP
+  Jeremiah 37 - SOAP
+  Jeremiah 38 - SOAP
+  Jeremiah 39 - SOAP
+  Jeremiah 40 - SOAP
+  Jeremiah 41 - SOAP
+  Jeremiah 42 - SOAP
+  Jeremiah 43 - SOAP
+  Jeremiah 44 - SOAP
+  Jeremiah 45 - SOAP
+  Jeremiah 46 - SOAP
+  Jeremiah 47 - SOAP
+  Jeremiah 48 - SOAP
+  Jeremiah 49 - SOAP
+  Jeremiah 50 - SOAP
+  Jeremiah 51 - SOAP
+  Jeremiah 52 - SOAP
+  Job 01 - SOAP
+  Job 02 - SOAP
+  Job 03 - SOAP
+  Job 04 - SOAP
+  Job 05 - SOAP
+  Job 06 - SOAP
+  Job 07 - SOAP
+  Job 08 - SOAP
+  Job 09 - SOAP
+  Job 10 - SOAP
+  Job 11 - SOAP
+  Job 12 - SOAP
+  Job 13 - SOAP
+  Job 14 - SOAP
+  Job 15 - SOAP
+  Job 16 - SOAP
+  Job 17 - SOAP
+  Job 18 - SOAP
+  Job 19 - SOAP
+  Job 20 - SOAP
+  Job 21 - SOAP
+  Job 22 - SOAP
+  Job 23 - SOAP
+  Job 24 - SOAP
+  Job 25 - SOAP
+  Job 26 - SOAP
+  Job 27 - SOAP
+  Job 28 - SOAP
+  Job 29 - SOAP
+  Job 30 - SOAP
+  Job 31 - SOAP
+  Job 32 - SOAP
+  Job 33 - SOAP
+  Job 34 - SOAP
+  Job 35 - SOAP
+  Job 36 - SOAP
+  Job 37 - SOAP
+  Job 38 - SOAP
+  Job 39 - SOAP
+  Job 40 - SOAP
+  Job 41 - SOAP
+  Job 42 - SOAP
+  Joel 01 - SOAP
+  Joel 02 - SOAP
+  Joel 03 - SOAP
+  John 01 - SOAP
+  John 02 - SOAP
+  John 03 - SOAP
+  John 04 - SOAP
+  John 05 - SOAP
+  John 05- SOAP
+  John 06 - SOAP
+  John 07 - SOAP
+  John 08 - SOAP
+  John 08- SOAP
+  John 09 - SOAP
+  John 09- SOAP
+  John 10 - SOAP
+  John 10- SOAP
+  John 11 - SOAP
+  John 12 - SOAP
+  John 12- SOAP
+  John 13 - SOAP
+  John 13- SOAP
+  John 14 - SOAP
+  John 14- SOAP
+  John 15 - SOAP
+  John 15- SOAP
+  John 16 - SOAP
+  John 16.1- SOAP
+  John 17 - SOAP
+  John 18 - SOAP
+  John 19 - SOAP
+  John 20 - SOAP
+  John 21 - SOAP
+  Jonah 01 - SOAP
+  Jonah 02 - SOAP
+  Jonah 03 - SOAP
+  Jonah 04 - SOAP
+  Joshua 1 - SOAP
+  Joshua 2 - SOAP
+  Joshua 3 - SOAP
+  Joshua 4 - SOAP
+  Joshua 5 - SOAP
+  Joshua 6 - SOAP
+  Joshua 7 - SOAP
+  Joshua 8 - SOAP
+  Joshua 9 - SOAP
+  Joshua 10 - SOAP
+  Joshua 11 - SOAP
+  Joshua 12 - SOAP
+  Joshua 13 - SOAP
+  Joshua 14 - SOAP
+  Joshua 15 - SOAP
+  Joshua 16 - SOAP
+  Joshua 17 - SOAP
+  Joshua 18 - SOAP
+  Joshua 19 - SOAP
+  Joshua 20 - SOAP
+  Joshua 21 - SOAP
+  Joshua 22 - SOAP
+  Joshua 23 - SOAP
+  Joshua 24 - SOAP
+  Jude 01 - SOAP
+  Judges 01 - SOAP
+  Judges 02 - SOAP
+  Judges 03 - SOAP
+  Judges 04 - SOAP
+  Judges 05 - SOAP
+  Judges 06 - SOAP
+  Judges 07 - SOAP
+  Judges 08 - SOAP
+  Judges 09 - SOAP
+  Judges 10 - SOAP
+  Judges 11 - SOAP
+  Judges 12 - SOAP
+  Judges 13 - SOAP
+  Judges 14 - SOAP
+  Judges 15 - SOAP
+  Judges 16 - SOAP
+  Judges 17 - SOAP
+  Judges 18 - SOAP
+  Judges 19 - SOAP
+  Judges 20 - SOAP
+  Judges 21 - SOAP
+  Lamentations 01 - SOAP
+  Lamentations 02 - SOAP
+  Lamentations 03 - SOAP
+  Lamentations 04 - SOAP
+  Lamentations 05 - SOAP
+  Leviticus 1- SOAP
+  Leviticus 2- SOAP
+  Leviticus 3- SOAP
+  Leviticus 4- SOAP
+  Leviticus 5- SOAP
+  Leviticus 6- SOAP
+  Leviticus 7- SOAP
+  Luke 01 - SOAP
+  Luke 02 - SOAP
+  Luke 03 - SOAP
+  Luke 04 - SOAP
+  Luke 05 - SOAP
+  Luke 06 - SOAP
+  Luke 07 - SOAP
+  Luke 08 - SOAP
+  Luke 09 - SOAP
+  Luke 10 - SOAP
+  Luke 11 - SOAP
+  Luke 12 - SOAP
+  Luke 13 - SOAP
+  Luke 14 - SOAP
+  Luke 15 - SOAP
+  Luke 16 - SOAP
+  Luke 17 - SOAP
+  Luke 18 - SOAP
+  Luke 19 - SOAP
+  Luke 20 - SOAP
+  Luke 21 - SOAP
+  Luke 22 - SOAP
+  Luke 23 - SOAP
+  Luke 24 - SOAP
+  Malachi 01- SOAP
+  Malachi 02- SOAP
+  Malachi 03- SOAP
+  Malachi 04- SOAP
+  Mark 01- SOAP
+  Mark 02- SOAP
+  Mark 03- SOAP
+  Mark 04- SOAP
+  Mark 05- SOAP
+  Mark 06- SOAP
+  Mark 07- SOAP
+  Mark 08- SOAP
+  Mark 09- SOAP
+  Mark 10- SOAP
+  Mark 11- SOAP
+  Mark 12- SOAP
+  Mark 13- SOAP
+  Mark 14- SOAP
+  Mark 15- SOAP
+  Mark 16- SOAP
+  Matthew 01 - SOAP
+  Matthew 02 - SOAP
+  Matthew 03 - SOAP
+  Matthew 04 - SOAP
+  Matthew 05 - SOAP
+  Matthew 06 - SOAP
+  Matthew 07 - SOAP
+  Matthew 08 - SOAP
+  Matthew 09 - SOAP
+  Matthew 10 - SOAP
+  Matthew 11 - SOAP
+  Matthew 12 - SOAP
+  Matthew 13 - SOAP
+  Matthew 14 - SOAP
+  Matthew 15 - SOAP
+  Matthew 16 - SOAP
+  Matthew 17 - SOAP
+  Matthew 18 - SOAP
+  Matthew 19 - SOAP
+  Matthew 20 - SOAP
+  Matthew 21 - SOAP
+  Matthew 22 - SOAP
+  Matthew 23 - SOAP
+  Matthew 24 - SOAP
+  Matthew 25 - SOAP
+  Matthew 26 - SOAP
+  Matthew 27 - SOAP
+  Matthew 28 - SOAP
+  Micah 01 - SOAP
+  Micah 02 - SOAP
+  Micah 03 - SOAP
+  Micah 04 - SOAP
+  Micah 05 - SOAP
+  Micah 06 - SOAP
+  Micah 07 - SOAP
+  Nahum 01 - SOAP
+  Nahum 02 - SOAP
+  Nahum 03 - SOAP
+  Nehemiah 01 - SOAP
+  Nehemiah 02 - SOAP
+  Nehemiah 03 - SOAP
+  Nehemiah 04 - SOAP
+  Nehemiah 05 - SOAP
+  Nehemiah 06 - SOAP
+  Nehemiah 07 - SOAP
+  Nehemiah 08 - SOAP
+  Nehemiah 09 - SOAP
+  Nehemiah 10 - SOAP
+  Nehemiah 11 - SOAP
+  Nehemiah 12 - SOAP
+  Nehemiah 13 - SOAP
+  Obadiah 01 - SOAP
+  Philemon 01 - SOAP
+  Philippians 01 - SOAP
+  Philippians 01- SOAP
+  Philippians 02 - SOAP
+  Philippians 03 - SOAP
+  Philippians 04 - SOAP
+  Proverbs 01- SOAP
+  Proverbs 02- SOAP
+  Proverbs 03- SOAP
+  Proverbs 04- SOAP
+  Proverbs 05- SOAP
+  Proverbs 06- SOAP
+  Proverbs 07- SOAP
+  Proverbs 08- SOAP
+  Proverbs 09- SOAP
+  Proverbs 10- SOAP
+  Proverbs 11- SOAP
+  Proverbs 12- SOAP
+  Proverbs 13- SOAP
+  Proverbs 14- SOAP
+  Proverbs 15- SOAP
+  Proverbs 16- SOAP
+  Proverbs 17- SOAP
+  Proverbs 18- SOAP
+  Proverbs 19- SOAP
+  Proverbs 20- SOAP
+  Proverbs 21- SOAP
+  Proverbs 22- SOAP
+  Proverbs 23- SOAP
+  Proverbs 24- SOAP
+  Proverbs 25- SOAP
+  Proverbs 26- SOAP
+  Proverbs 27- SOAP
+  Proverbs 28- SOAP
+  Proverbs 29- SOAP
+  Proverbs 30- SOAP
+  Proverbs 31- SOAP
+  Psalm 01- SOAP
+  Psalm 02- SOAP
+  Psalm 03- SOAP
+  Psalm 04- SOAP
+  Psalm 05- SOAP
+  Psalm 06- SOAP
+  Psalm 07- SOAP
+  Psalm 08- SOAP
+  Psalm 09- SOAP
+  Psalm 10- SOAP
+  Psalm 11- SOAP
+  Psalm 12- SOAP
+  Psalm 13- SOAP
+  Psalm 14- SOAP
+  Psalm 15- SOAP
+  Psalm 16- SOAP
+  Psalm 17- SOAP
+  Psalm 18- SOAP
+  Psalm 19- SOAP
+  Psalm 20- SOAP
+  Psalm 21- SOAP
+  Psalm 22- SOAP
+  Psalm 23- SOAP
+  Psalm 24- SOAP
+  Psalm 25- SOAP
+  Psalm 26- SOAP
+  Psalm 27- SOAP
+  Psalm 28- SOAP
+  Psalm 29- SOAP
+  Psalm 30- SOAP
+  Psalm 31- SOAP
+  Psalm 32- SOAP
+  Psalm 33- SOAP
+  Psalm 34- SOAP
+  Psalm 35- SOAP
+  Psalm 36- SOAP
+  Psalm 37- SOAP
+  Psalm 38- SOAP
+  Psalm 39- SOAP
+  Psalm 40- SOAP
+  Psalm 41- SOAP
+  Psalm 42- SOAP
+  Psalm 43- SOAP
+  Psalm 44- SOAP
+  Psalm 45- SOAP
+  Psalm 46- SOAP
+  Psalm 47- SOAP
+  Psalm 48- SOAP
+  Psalm 49- SOAP
+  Psalm 50- SOAP
+  Psalm 51- SOAP
+  Psalm 52- SOAP
+  Psalm 53- SOAP
+  Psalm 54- SOAP
+  Psalm 55- SOAP
+  Psalm 56- SOAP
+  Psalm 57- SOAP
+  Psalm 58- SOAP
+  Psalm 59- SOAP
+  Psalm 60- SOAP
+  Psalm 61- SOAP
+  Psalm 62- SOAP
+  Psalm 63 - SOAP
+  Psalm 64 - SOAP
+  Psalm 65 - SOAP
+  Psalm 66 - SOAP
+  Psalm 67 - SOAP
+  Psalm 68 - SOAP
+  Psalm 69 - SOAP
+  Psalm 70 - SOAP
+  Psalm 71 - SOAP
+  Psalm 72 - SOAP
+  Psalm 73 - SOAP
+  Psalm 74 - SOAP
+  Psalm 75 - SOAP
+  Psalm 76 - SOAP
+  Psalm 77 - SOAP
+  Psalm 78- SOAP
+  Psalm 79 - SOAP
+  Psalm 80 - SOAP
+  Psalm 81- SOAP
+  Psalm 82- SOAP
+  Psalm 83- SOAP
+  Psalm 84- SOAP
+  Psalm 85- SOAP
+  Psalm 86- SOAP
+  Psalm 87- SOAP
+  Psalm 88- SOAP
+  Psalm 89- SOAP
+  Psalm 90- SOAP
+  Psalm 91- SOAP
+  Psalm 92- SOAP
+  Psalm 93- SOAP
+  Psalm 94- SOAP
+  Psalm 95- SOAP
+  Psalm 96- SOAP
+  Psalm 97- SOAP
+  Psalm 98- SOAP
+  Psalm 99- SOAP
+  Psalm 100- SOAP
+  Psalm 101- SOAP
+  Psalm 102- SOAP
+  Psalm 103- SOAP
+  Psalm 104- SOAP
+  Psalm 105- SOAP
+  Psalm 106- SOAP
+  Psalm 107- SOAP
+  Psalm 108- SOAP
+  Psalm 109- SOAP
+  Psalm 110- SOAP
+  Psalm 111- SOAP
+  Psalm 112- SOAP
+  Psalm 113- SOAP
+  Psalm 114- SOAP
+  Psalm 115- SOAP
+  Psalm 116- SOAP
+  Psalm 117- SOAP
+  Psalm 118- SOAP
+  Psalm 119- SOAP
+  Psalm 120- SOAP
+  Psalm 121- SOAP
+  Psalm 122- SOAP
+  Psalm 123- SOAP
+  Psalm 124- SOAP
+  Psalm 125- SOAP
+  Psalm 126- SOAP
+  Psalm 127- SOAP
+  Psalm 128- SOAP
+  Psalm 129- SOAP
+  Psalm 130- SOAP
+  Psalm 131- SOAP
+  Psalm 132- SOAP
+  Psalm 133- SOAP
+  Psalm 134- SOAP
+  Psalm 135- SOAP
+  Psalm 136- SOAP
+  Psalm 137- SOAP
+  Psalm 138- SOAP
+  Psalm 139- SOAP
+  Psalm 140- SOAP
+  Psalm 141- SOAP
+  Psalm 142- SOAP
+  Psalm 143- SOAP
+  Psalm 144- SOAP
+  Psalm 145- SOAP
+  Psalm 146- SOAP
+  Psalm 147- SOAP
+  Psalm 148- SOAP
+  Psalm 149- SOAP
+  Psalm 150- SOAP
+  Revelation 01 - SOAP
+  Revelation 02 - SOAP
+  Revelation 03 - SOAP
+  Revelation 04 - SOAP
+  Revelation 05 - SOAP
+  Revelation 06 - SOAP
+  Revelation 07 - SOAP
+  Revelation 08 - SOAP
+  Revelation 09 - SOAP
+  Revelation 10 - SOAP
+  Revelation 11 - SOAP
+  Revelation 12 - SOAP
+  Revelation 13 - SOAP
+  Revelation 14 - SOAP
+  Revelation 15 - SOAP
+  Revelation 16 - SOAP
+  Revelation 17 - SOAP
+  Revelation 18 - SOAP
+  Revelation 19 - SOAP
+  Revelation 20 - SOAP
+  Revelation 21 - SOAP
+  Revelation 22 - SOAP
+  Romans 1 - SOAP
+  Romans 2 - SOAP
+  Romans 3 - SOAP
+  Romans 4 - SOAP
+  Romans 5 - SOAP
+  Romans 6 - SOAP
+  Romans 7 - SOAP
+  Romans 8 - SOAP
+  Romans 9 - SOAP
+  Romans 10 - SOAP
+  Romans 11 - SOAP
+  Romans 12 - SOAP
+  Romans 13 - SOAP
+  Romans 14 - SOAP
+  Romans 15 - SOAP
+  Romans 16 - SOAP
+  Ruth 01 - SOAP
+  Ruth 02 - SOAP
+  Ruth 03 - SOAP
+  Ruth 04 - SOAP
+  SOAP – Psalm 25
+  Song of Songs 01 - SOAP
+  Song of Songs 02 - SOAP
+  Song of Songs 03 - SOAP
+  Song of Songs 04 - SOAP
+  Song of Songs 05 - SOAP
+  Song of Songs 06 - SOAP
+  Song of Songs 07 - SOAP
+  Song of Songs 08 - SOAP
+  Titus 01 - SOAP
+  Titus 02 - SOAP
+  Titus 03 - SOAP
+  Zechariah 01- SOAP
+  Zechariah 02- SOAP
+  Zechariah 03- SOAP
+  Zechariah 04- SOAP
+  Zechariah 05- SOAP
+  Zechariah 06- SOAP
+  Zechariah 07- SOAP
+  Zechariah 08- SOAP
+  Zechariah 09- SOAP
+  Zechariah 10- SOAP
+  Zechariah 11- SOAP
+  Zechariah 12- SOAP
+  Zechariah 13- SOAP
+  Zechariah 14- SOAP
+  Zephaniah 01- SOAP
+  Zephaniah 02- SOAP
+  Zephaniah 03- SOAP

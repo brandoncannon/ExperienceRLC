@@ -1,0 +1,32 @@
+/* Cannon Study Bible — site polish (Obsidian Publish loads this file automatically). */
+
+/* Hide the busy "Interactive graph" box; the page outline stays. */
+.graph-view-outer { display: none !important; }
+
+/* Top menu bar added by publish.js */
+.csb-topnav { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+  margin: 0 0 22px; padding: 0 0 16px; border-bottom: 1px solid var(--background-modifier-border); }
+.csb-topnav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border); white-space: nowrap; }
+.csb-topnav a:hover { background: var(--background-modifier-hover); }
+.csb-topnav a.is-active { background: #1f2a44; color: #fff !important; border-color: #1f2a44; }
+
+/* Previous / Overview / Next buttons at the bottom of chapter and SOAP pages */
+.csb-pager { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--background-modifier-border); }
+.csb-pager a { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 12px;
+  text-decoration: none !important; border: 1px solid var(--background-modifier-border); background: var(--background-secondary); color: var(--text-normal) !important; }
+.csb-pager a small { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .65; font-weight: 700; }
+.csb-pager a span { font-weight: 600; }
+.csb-pager a.csb-next { text-align: right; }
+.csb-pager a.csb-soap { background: #1f2a44; border-color: #1f2a44; color: #fff !important; }
+.csb-pager a.csb-soap small { color: #f5c86b; opacity: 1; }
+
+/* A clear "Read the SOAP" button near the top of chapter pages */
+.csb-soap-top { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; padding: 9px 16px; border-radius: 999px;
+  background: #1f2a44; color: #fff !important; font-weight: 600; font-size: 15px; text-decoration: none !important; }
+
+@media (max-width: 750px) {
+  .csb-topnav { padding: 0 0 12px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .csb-topnav a { font-size: 13px; padding: 6px 11px; }
+}
