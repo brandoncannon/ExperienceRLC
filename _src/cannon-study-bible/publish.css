@@ -74,3 +74,27 @@
 .csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved { opacity: .6; }
 .csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved::after { content: "coming soon"; display: block;
   font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--text-faint); margin-top: 2px; }
+
+/* Chapter pages: row of chapter numbers for the current book, with Previous / Next at the top (added by publish.js) */
+.csb-chapbar { margin: -6px 0 18px; padding: 10px 12px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-secondary); box-sizing: border-box; }
+.csb-chaprow { display: flex; align-items: center; gap: 10px; }
+.csb-chaplabel { flex: none; font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.csb-chapnums { flex: 1 1 auto; min-width: 0; display: flex; gap: 4px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.csb-chapnums a { flex: none; min-width: 32px; height: 32px; padding: 0 6px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border); }
+.csb-chapnums a:hover { background: var(--background-modifier-hover); }
+.csb-chapnums a.is-active { background: #1f2a44; border-color: #1f2a44; color: #fff !important; }
+.csb-chapstep { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 13px; font-weight: 600; }
+.csb-chapstep a { color: var(--text-muted) !important; text-decoration: none !important; padding: 4px 2px; }
+.csb-chapstep a:hover { color: var(--text-normal) !important; text-decoration: underline !important; }
+
+/* Text size buttons at the end of the top menu (added by publish.js) */
+.csb-fs-box { display: inline-flex; gap: 4px; margin-left: auto; }
+.csb-fs-btn { min-width: 36px; height: 34px; padding: 0 8px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  color: var(--text-normal); background: var(--background-secondary); border: 1px solid var(--background-modifier-border); box-shadow: none; }
+.csb-fs-btn:hover { background: var(--background-modifier-hover); }
+.csb-fs-btn:disabled { opacity: .4; cursor: default; }
+html.csb-fs .markdown-preview-view { font-size: var(--csb-fs-px) !important; }
+@media (max-width: 750px) { .csb-fs-box { grid-column: 1 / -1; justify-content: center; margin-left: 0; } }
+@media print { .csb-chapbar, .csb-fs-box { display: none; } }

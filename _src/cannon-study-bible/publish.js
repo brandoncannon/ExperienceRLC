@@ -7,8 +7,8 @@
     ["🏠", "Home", "/"],
     ["📚", "Bible Books", P + "%F0%9F%93%9A+Explore+the+Bible+Books"],
     ["🙏", "SOAP Devotions", P + "Devotions+and+SOAPs/%F0%9F%99%8F+SOAP+Devotions"],
-    ["🔎", "Topics", P + "Topics/Topics"],
-    ["🧠", "Apologetics", P + "%F0%9F%A7%A0+Apologetics/%F0%9F%A7%A0+Apologetics"],
+    ["🔎", "Topics", "/topics"],
+    ["🧠", "Apologetics", "/apologetics"],
     ["👋", "About", P + "%F0%9F%A4%94+ABOUT+PAGE"]
   ];
   var SOAP_HOME = P + "Devotions+and+SOAPs/%F0%9F%99%8F+SOAP+Devotions";
@@ -73,6 +73,136 @@
     });
   }
 
+  // Every book in Bible order with its number of chapters. Chapter pages live at /<book>-<n>.
+  var BOOKS = [["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],
+    ["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],
+    ["Esther",10],["Job",42],["Psalm",150],["Proverbs",31],["Ecclesiastes",12],["Song of Songs",8],["Isaiah",66],["Jeremiah",52],
+    ["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],
+    ["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],
+    ["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],
+    ["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],
+    ["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+  function bookSlug(name) { return name.toLowerCase().replace(/ /g, "-"); }
+  function chapterHref(i, n) { return SITE + "/" + bookSlug(BOOKS[i][0]) + "-" + n; }
+  // Where am I? Returns the book, the chapter and the chapters before and after (crossing into the next book at the end).
+  function chapterPlace() {
+    var pm = location.pathname.match(/^\/([a-z0-9-]+?)-(\d+)\/?$/);
+    if (!pm) return null;
+    var idx = -1, ch = parseInt(pm[2], 10);
+    BOOKS.forEach(function (b, i) { if (bookSlug(b[0]) === pm[1]) idx = i; });
+    if (idx < 0 || ch < 1 || ch > BOOKS[idx][1]) return null;
+    var place = { idx: idx, name: BOOKS[idx][0], ch: ch, count: BOOKS[idx][1], prev: null, next: null };
+    if (ch > 1) place.prev = { href: chapterHref(idx, ch - 1), text: place.name + " " + (ch - 1), book: false };
+    else if (idx > 0) place.prev = { href: chapterHref(idx - 1, BOOKS[idx - 1][1]), text: BOOKS[idx - 1][0] + " " + BOOKS[idx - 1][1], book: true };
+    if (ch < place.count) place.next = { href: chapterHref(idx, ch + 1), text: place.name + " " + (ch + 1), book: false };
+    else if (idx < BOOKS.length - 1) place.next = { href: chapterHref(idx + 1, 1), text: BOOKS[idx + 1][0] + " 1", book: true };
+    return place;
+  }
+
+  // Chapter pages: a row of chapter numbers for this book (tap any one to jump there),
+  // with Previous / Next links right at the top so nobody has to scroll to move on.
+  function addChapterBar() {
+    var view = document.querySelector(".markdown-preview-view");
+    var sizer = view && view.querySelector(".markdown-preview-sizer");
+    if (!sizer) return;
+    var old = view.querySelector(".csb-chapbar");
+    if (old && old.getAttribute("data-csb-path") === location.pathname) { centerChapter(old); return; }
+    if (old) old.remove();
+    var place = chapterPlace();
+    if (!place) return;
+    var bar = document.createElement("nav");
+    bar.className = "csb-chapbar";
+    bar.setAttribute("aria-label", "Chapters in " + place.name);
+    bar.setAttribute("data-csb-path", location.pathname);
+    var row = document.createElement("div"); row.className = "csb-chaprow";
+    var label = document.createElement("span"); label.className = "csb-chaplabel"; label.textContent = place.name;
+    var nums = document.createElement("div"); nums.className = "csb-chapnums";
+    var active = null;
+    for (var n = 1; n <= place.count; n++) {
+      var a = document.createElement("a");
+      a.href = chapterHref(place.idx, n); a.textContent = n;
+      a.setAttribute("aria-label", place.name + " " + n);
+      if (n === place.ch) { a.className = "is-active"; a.setAttribute("aria-current", "page"); active = a; }
+      nums.appendChild(a);
+    }
+    row.appendChild(label); row.appendChild(nums); bar.appendChild(row);
+    var step = document.createElement("div"); step.className = "csb-chapstep";
+    [["prev", place.prev], ["next", place.next]].forEach(function (pair) {
+      var l = pair[1], el = document.createElement(l ? "a" : "span");
+      el.className = "csb-step-" + pair[0];
+      if (l) { el.href = l.href; el.textContent = pair[0] === "prev" ? "← " + l.text : l.text + " →"; }
+      step.appendChild(el);
+    });
+    bar.appendChild(step);
+    view.insertBefore(bar, sizer);
+    centerChapter(bar);
+  }
+  // Keep the current chapter in view inside the row (matters for Psalms and other long books).
+  // Done once per page, after the row has its real width.
+  function centerChapter(bar) {
+    if (bar.getAttribute("data-csb-centered")) return;
+    var nums = bar.querySelector(".csb-chapnums"), active = nums && nums.querySelector(".is-active");
+    if (!active || !nums.clientWidth || !bar.style.width) return;
+    nums.scrollLeft = Math.max(0, active.offsetLeft - nums.offsetLeft - nums.clientWidth / 2 + active.offsetWidth / 2);
+    bar.setAttribute("data-csb-centered", "1");
+  }
+
+  // Text size: A- and A+ buttons at the end of the top menu. The choice is remembered on this device.
+  var FS_STEPS = [0.9, 1, 1.15, 1.3, 1.5], fsBase = 0;
+  function fsGet() { try { var i = parseInt(localStorage.getItem("csb-fs"), 10); return i >= 0 && i < FS_STEPS.length ? i : 1; } catch (e) { return 1; } }
+  function fsApply(i) {
+    var root = document.documentElement, view = document.querySelector(".markdown-preview-view");
+    if (!fsBase && view) { root.classList.remove("csb-fs"); fsBase = parseFloat(getComputedStyle(view).fontSize) || 16; }
+    if (!fsBase) return;
+    if (i === 1) root.classList.remove("csb-fs");
+    else { root.style.setProperty("--csb-fs-px", (fsBase * FS_STEPS[i]).toFixed(2) + "px"); root.classList.add("csb-fs"); }
+    document.querySelectorAll(".csb-fs-btn").forEach(function (b) {
+      b.disabled = (b.getAttribute("data-dir") === "-1" && i === 0) || (b.getAttribute("data-dir") === "1" && i === FS_STEPS.length - 1);
+    });
+  }
+  function fsButtons(nav) {
+    var box = document.createElement("span"); box.className = "csb-fs-box";
+    [[-1, "A−", "Smaller text"], [1, "A+", "Larger text"]].forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "csb-fs-btn"; b.setAttribute("data-dir", d[0]);
+      b.textContent = d[1]; b.setAttribute("aria-label", d[2]); b.title = d[2];
+      b.addEventListener("click", function () {
+        var i = Math.min(FS_STEPS.length - 1, Math.max(0, fsGet() + d[0]));
+        try { localStorage.setItem("csb-fs", String(i)); } catch (e) {}
+        fsApply(i);
+      });
+      box.appendChild(b);
+    });
+    nav.appendChild(box);
+  }
+
+  // The note's own name ("John 03"), remembered before niceTitle() rewrites the browser title.
+  var NOTE_NAMES = {};
+  function noteName() {
+    var m = document.title.match(/^(.*?)\s*-\s*Cannon Study Bible\s*$/);
+    if (m) NOTE_NAMES[location.pathname] = m[1].replace(/^-\s*/, "").trim();
+    return NOTE_NAMES[location.pathname] || "";
+  }
+  // Search-friendly titles for the browser tab and for Google:
+  // "John 03" becomes "John 3 Commentary: Born from Above | Cannon Study Bible".
+  function niceTitle() {
+    noteName();
+    var path = location.pathname, want = "", place = chapterPlace(), m;
+    if (place) {
+      var h1 = document.querySelector(".markdown-preview-sizer h1");
+      var sub = h1 ? (h1.textContent.split(":").slice(1).join(":") || "").trim() : "";
+      if (!h1) return;
+      want = place.name + " " + place.ch + " Commentary" + (sub ? ": " + sub : "");
+    } else if ((m = path.match(/^\/soap\/([a-z0-9-]+?)-(\d+)\/?$/))) {
+      BOOKS.forEach(function (b) { if (bookSlug(b[0]) === m[1]) want = b[0] + " " + parseInt(m[2], 10) + " SOAP Devotion"; });
+    } else if ((m = path.match(/^\/([a-z0-9-]+)\/?$/))) {
+      BOOKS.forEach(function (b) { if (bookSlug(b[0]) === m[1]) want = (b[0] === "Psalm" ? "Psalms" : b[0]) + " Overview: Summary, Outline and Themes"; });
+    }
+    if (!want) return;
+    want += " | Cannon Study Bible";
+    if (document.title !== want) document.title = want;
+  }
+
   function addTopNav() {
     // The menu sits just ABOVE the sizer, not inside it: Obsidian's renderer deletes
     // anything it did not put in the sizer while you scroll, which made the page jump.
@@ -89,7 +219,9 @@
         a.href = SITE + l[2]; a.textContent = l[0] + " " + l[1];
         nav.appendChild(a);
       });
+      fsButtons(nav);
       view.insertBefore(nav, col);
+      fsApply(fsGet());
     }
     // Line the menu up with the text column.
     var cs = getComputedStyle(col);
@@ -97,11 +229,12 @@
     var left = (col.offsetLeft + padL) + "px", width = Math.max(0, col.clientWidth - padL - padR) + "px";
     if (nav.style.marginLeft !== left) nav.style.marginLeft = left;
     if (nav.style.width !== width) nav.style.width = width;
-    var crumbs = view.querySelector(".csb-crumbs");
-    if (crumbs) {
-      if (crumbs.style.marginLeft !== left) crumbs.style.marginLeft = left;
-      if (crumbs.style.width !== width) crumbs.style.width = width;
-    }
+    [".csb-crumbs", ".csb-chapbar"].forEach(function (sel) {
+      var el = view.querySelector(sel);
+      if (!el) return;
+      if (el.style.marginLeft !== left) el.style.marginLeft = left;
+      if (el.style.width !== width) el.style.width = width;
+    });
     var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
     nav.querySelectorAll("a").forEach(function (a) {
       var p = decodeURIComponent(new URL(a.href).pathname.replace(/\+/g, " "));
@@ -121,7 +254,7 @@
     var old = view.querySelector(".csb-pager");
     if (old && old.getAttribute("data-csb-path") === location.pathname) return;
     if (old) old.remove();   // left over from the previous page
-    var title = document.title.replace(/\s*-\s*Cannon Study Bible\s*$/, "").trim();
+    var title = noteName();
     var isSoap = /SOAP$/i.test(title);
     var m = title.match(/^(.+?)\s0*(\d+)/);
     if (!m) return;
@@ -137,6 +270,10 @@
       soap = [].slice.call(view.querySelectorAll("a.internal-link")).map(linkInfo)
         .find(function (l) { return /^📝\s*SOAP/i.test(l.text) || (re(ch).test(l.text) && /SOAP$/i.test(l.text)); });
     }
+    // Only once the page's own links are on screen (the Overview link is on every chapter); otherwise wait and try again.
+    var place = (isSoap || !over) ? null : chapterPlace(), prevBook = false, nextBook = false;
+    if (place && !prev && place.prev) { prev = { href: place.prev.href, text: place.prev.text, el: null }; prevBook = place.prev.book; }
+    if (place && !next && place.next) { next = { href: place.next.href, text: place.next.text, el: null }; nextBook = place.next.book; }
     if (!prev && !next && !over && !soap && !chapter) return;
     var bar = document.createElement("div");
     bar.className = "csb-pager";
@@ -145,16 +282,16 @@
       if (!l) return;
       var a = document.createElement("a");
       a.href = l.href; a.className = "internal-link " + (cls || "");
-      a.setAttribute("data-href", l.el.getAttribute("data-href") || "");
+      if (l.el) a.setAttribute("data-href", l.el.getAttribute("data-href") || ""); else a.className = cls || "";
       a.innerHTML = "<small>" + label + "</small><span></span>";
       a.querySelector("span").textContent = cleanLabel(l.text.replace(/^📝\s*/, ""));
       bar.appendChild(a);
     }
-    btn(prev, "← Previous chapter", "csb-prev");
+    btn(prev, prevBook ? "← Previous book" : "← Previous chapter", "csb-prev");
     btn(chapter, "Back to the chapter", "");
     btn(over, "Book overview", "");
     btn(soap, "SOAP devotion", "csb-soap");
-    btn(next, "Next chapter →", "csb-next");
+    btn(next, nextBook ? "Next book →" : "Next chapter →", "csb-next");
     // Never a direct child of the sizer (the renderer would delete it while scrolling):
     // inside the footer, above the backlinks, or after the sizer when there is no footer.
     var back = view.querySelector(".mod-footer .backlinks"), foot = view.querySelector(".mod-footer");
@@ -186,7 +323,7 @@
       if (over) crumb(book, over);
       if (chapter) crumb(cleanLabel(chapter.text), chapter);
       crumb(isSoap ? "SOAP devotion" : cleanLabel(title));
-      view.insertBefore(trail, sizer);
+      view.insertBefore(trail, view.querySelector(".csb-chapbar") || sizer);
     }
 
     // Also put a "Read the SOAP" button near the top of chapter pages.
@@ -236,7 +373,7 @@
   var busy = false;
   function run() {
     if (busy) return; busy = true;
-    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); hideInternal(); } catch (e) { console.warn("csb", e); }
+    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); addChapterBar(); niceTitle(); hideInternal(); } catch (e) { console.warn("csb", e); }
     setTimeout(function () { busy = false; }, 50);
   }
   new MutationObserver(function () { clearTimeout(run.t); run.t = setTimeout(run, 120); })
