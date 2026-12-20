@@ -5,13 +5,13 @@
   var P = "/Public+%E2%9C%8D%EF%B8%8F/";
   var LINKS = [
     ["🏠", "Home", "/"],
-    ["📚", "Bible Books", P + "%F0%9F%93%9A+Explore+the+Bible+Books"],
-    ["🙏", "SOAP Devotions", P + "Devotions+and+SOAPs/%F0%9F%99%8F+SOAP+Devotions"],
+    ["📚", "Bible Books", "/bible-books"],
+    ["🙏", "SOAP Devotions", "/soap"],
     ["🔎", "Topics", "/topics"],
     ["🧠", "Apologetics", "/apologetics"],
-    ["👋", "About", P + "%F0%9F%A4%94+ABOUT+PAGE"]
+    ["👋", "About", "/about"]
   ];
-  var SOAP_HOME = P + "Devotions+and+SOAPs/%F0%9F%99%8F+SOAP+Devotions";
+  var SOAP_HOME = "/soap";
 
   // Friendlier names for a few notes and folders (display only).
   var RENAME = { "🤔 ABOUT PAGE": "👋 About", "Index 📚": "🏠 Home", "Study the Bible One Chapter at a Time": "🏠 Home", "Public ✍️": "Browse the Site",
@@ -50,7 +50,7 @@
   // The Bible Books page becomes a grid of book buttons (styled in publish.css).
   function booksPage() {
     var here = decodeURIComponent(location.pathname.replace(/\+/g, " "));
-    var on = /Explore the Bible Books$/.test(here);
+    var on = /(Explore the Bible Books|\/bible-books\/?)$/.test(here);
     if (document.body.classList.contains("csb-page-books") !== on) document.body.classList.toggle("csb-page-books", on);
     if (!on) return;
     document.querySelectorAll(".markdown-preview-sizer li > a.internal-link").forEach(function (a) {
