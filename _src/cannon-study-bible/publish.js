@@ -30,7 +30,7 @@
     });
     // Links to the empty "-SOAP HUB" page go to the real SOAP Devotions page instead.
     root.querySelectorAll('a[href*="-SOAP+HUB"], a[data-href="-SOAP HUB"]').forEach(function (a) {
-      a.setAttribute("href", SITE + SOAP_HOME); a.removeAttribute("data-href");
+      a.setAttribute("href", SITE + SOAP_HOME); a.setAttribute("data-href", "\uD83D\uDE4F SOAP Devotions"); a.classList.remove("is-unresolved");
     });
     var h = document.querySelector(".markdown-preview-view h1, .markdown-preview-view .page-title");
     if (h && /^-/.test(h.textContent)) h.textContent = h.textContent.replace(/^-\s*/, "");
@@ -203,6 +203,89 @@
     if (document.title !== want) document.title = want;
   }
 
+  // Chapter pages: a "Chapter at a glance" box at the top, built from what the note already says
+  // (its Chapter Summary, Christ in This Chapter and Life Application sections).
+  var GLANCE = {};
+  function plain(md) {
+    return md.replace(/!\[\[[^\]]*\]\]/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/%%[\s\S]*?%%/g, "").replace(/(\*\*|__|==|`)/g, "").replace(/(^|[\s(])[*_]([^*_\n]+)[*_](?=[\s).,;:!?]|$)/g, "$1$2")
+      .replace(/\[\^[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+  }
+  // Returns up to `max` text blocks from one "## ..." section; list items come back flagged as bullets.
+  function glanceSection(md, re, max) {
+    var lines = md.split("\n"), out = [], on = false, para = "";
+    function flush() { var t = plain(para); if (t) out.push({ text: t, li: false }); para = ""; }
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (/^##\s/.test(l)) { if (on) break; on = re.test(l); continue; }
+      if (!on) continue;
+      if (/Still growing/i.test(l)) return [];
+      if (/^\s*>/.test(l) || /^#{3,6}\s/.test(l) || /^\s*(---|\*\*\*)\s*$/.test(l)) { flush(); continue; }
+      var m = l.match(/^\s*(?:[-*+]|\d+\.)\s+(.*)$/);
+      if (m) { flush(); var t = plain(m[1]); if (t) out.push({ text: t, li: true }); }
+      else if (!l.trim()) flush();
+      else para += " " + l;
+    }
+    flush();
+    return out.slice(0, max);
+  }
+  function addGlance() {
+    var view = document.querySelector(".markdown-preview-view");
+    var sizer = view && view.querySelector(".markdown-preview-sizer");
+    if (!sizer) return;
+    var path = location.pathname, old = view.querySelector(".csb-glance");
+    if (old && old.getAttribute("data-csb-path") === path) return;
+    if (old) old.remove();
+    if (!chapterPlace()) return;
+    var data = GLANCE[path];
+    if (data === undefined) {
+      var si = window.siteInfo, file = window.publish && window.publish.currentFilepath;
+      if (!si || !si.uid || !si.host || !file || !/\.md$/.test(file)) return;
+      GLANCE[path] = null;   // being fetched
+      fetch("https://" + si.host + "/access/" + si.uid + "/" + encodeURIComponent(file))
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (md) {
+          GLANCE[path] = {
+            summary: glanceSection(md, /Chapter Summary/i, 2),
+            christ: glanceSection(md, /Christ in This Chapter/i, 1),
+            apply: glanceSection(md, /Life Application/i, 3).filter(function (b) { return b.li; })
+          };
+          setTimeout(run, 80);
+        }).catch(function () { GLANCE[path] = { summary: [], christ: [], apply: [] }; });
+      return;
+    }
+    if (!data || (!data.summary.length && !data.christ.length && !data.apply.length)) return;
+    var box = document.createElement("details");
+    box.className = "csb-glance";
+    box.setAttribute("data-csb-path", path);
+    if (window.innerWidth > 750) box.open = true;
+    var sum = document.createElement("summary"); sum.textContent = "Chapter at a glance"; box.appendChild(sum);
+    [["Summary", data.summary], ["Christ in this chapter", data.christ], ["Life application", data.apply]].forEach(function (part) {
+      if (!part[1].length) return;
+      var h = document.createElement("div"); h.className = "csb-glance-h"; h.textContent = part[0]; box.appendChild(h);
+      var ul = null;
+      part[1].forEach(function (b) {
+        if (b.li) { if (!ul) { ul = document.createElement("ul"); box.appendChild(ul); } var li = document.createElement("li"); li.textContent = b.text; ul.appendChild(li); }
+        else { ul = null; var pEl = document.createElement("p"); pEl.textContent = b.text; box.appendChild(pEl); }
+      });
+    });
+    view.insertBefore(box, sizer);
+  }
+
+  // Every page except About: a short line saying who wrote it, with a link to the About page.
+  function addAuthor() {
+    var footer = document.querySelector(".mod-footer");
+    if (!footer) return;
+    var old = footer.querySelector(".csb-author"), skip = /^\/about\/?$/.test(location.pathname) || /ABOUT PAGE$/.test(decodeURIComponent(location.pathname));
+    if (skip) { if (old) old.remove(); return; }
+    if (old) return;
+    var el = document.createElement("p");
+    el.className = "csb-author";
+    el.appendChild(document.createTextNode("Written by Brandon Cannon, pastor at Real Life Church in Bowling Green, Kentucky. "));
+    var a = document.createElement("a"); a.href = SITE + "/about"; a.textContent = "About the author"; el.appendChild(a);
+    footer.insertBefore(el, footer.querySelector(".backlinks"));
+  }
+
   function addTopNav() {
     // The menu sits just ABOVE the sizer, not inside it: Obsidian's renderer deletes
     // anything it did not put in the sizer while you scroll, which made the page jump.
@@ -229,7 +312,7 @@
     var left = (col.offsetLeft + padL) + "px", width = Math.max(0, col.clientWidth - padL - padR) + "px";
     if (nav.style.marginLeft !== left) nav.style.marginLeft = left;
     if (nav.style.width !== width) nav.style.width = width;
-    [".csb-crumbs", ".csb-chapbar"].forEach(function (sel) {
+    [".csb-crumbs", ".csb-chapbar", ".csb-glance"].forEach(function (sel) {
       var el = view.querySelector(sel);
       if (!el) return;
       if (el.style.marginLeft !== left) el.style.marginLeft = left;
@@ -373,7 +456,7 @@
   var busy = false;
   function run() {
     if (busy) return; busy = true;
-    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); addChapterBar(); niceTitle(); hideInternal(); } catch (e) { console.warn("csb", e); }
+    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); addChapterBar(); addGlance(); addAuthor(); niceTitle(); hideInternal(); } catch (e) { console.warn("csb", e); }
     setTimeout(function () { busy = false; }, 50);
   }
   new MutationObserver(function () { clearTimeout(run.t); run.t = setTimeout(run, 120); })
