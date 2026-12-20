@@ -229,6 +229,47 @@
     flush();
     return out.slice(0, max);
   }
+  // Sections that hold nothing but the "Still growing" placeholder are hidden until they are written:
+  // the heading, the placeholder, and the links to it in the Table of Contents box and the page outline.
+  function headKey(t) { return (t || "").replace(/[^a-z0-9]+/gi, "").toLowerCase(); }
+  function growingSections(md) {
+    var lines = md.split("\n"), out = [], head = null, growing = false, other = false;
+    function close() { if (head && growing && !other) out.push(headKey(head)); }
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i], m = l.match(/^#{1,6}\s+(.*)$/);
+      if (m) { close(); head = m[1]; growing = false; other = false; }
+      else if (/^>\s*\[!note\].*Still growing/i.test(l)) growing = true;
+      else if (l.trim()) other = true;
+    }
+    close();
+    return out;
+  }
+  function hideGrowing() {
+    var data = GLANCE[location.pathname];
+    if (!data || !data.empty || !data.empty.length || !chapterPlace()) return;
+    var sizer = document.querySelector(".markdown-preview-view .markdown-preview-sizer");
+    if (!sizer) return;
+    function isEmpty(t) { return data.empty.indexOf(headKey(t)) >= 0; }
+    function block(el) { while (el && el.parentElement !== sizer) el = el.parentElement; return el; }
+    function hide(el) { if (el && !el.classList.contains("csb-hidden")) el.classList.add("csb-hidden"); }
+    sizer.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function (h) { if (isEmpty(h.textContent)) hide(block(h)); });
+    sizer.querySelectorAll(".callout").forEach(function (c) {
+      if (/Still growing\. This section is on its way/i.test(c.textContent) && c.textContent.length < 90) hide(block(c));
+    });
+    sizer.querySelectorAll(".callout a.internal-link").forEach(function (a) {
+      var target = (a.getAttribute("data-href") || "");
+      if (target.indexOf("#") < 0 || !isEmpty(target.split("#").pop())) return;
+      hide(a);
+      var n = a.nextSibling;
+      while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
+      if (n && n.nodeName === "BR") hide(n);
+    });
+    document.querySelectorAll(".outline-view-outer .tree-item").forEach(function (item) {
+      var self = item.querySelector(":scope > .tree-item-self");
+      if (self && isEmpty(self.textContent)) hide(item);
+    });
+  }
+
   function addGlance() {
     var view = document.querySelector(".markdown-preview-view");
     var sizer = view && view.querySelector(".markdown-preview-sizer");
@@ -248,10 +289,11 @@
           GLANCE[path] = {
             summary: glanceSection(md, /Chapter Summary/i, 2),
             christ: glanceSection(md, /Christ in This Chapter/i, 1),
-            apply: glanceSection(md, /Life Application/i, 3).filter(function (b) { return b.li; })
+            apply: glanceSection(md, /Life Application/i, 3).filter(function (b) { return b.li; }),
+            empty: growingSections(md)
           };
           setTimeout(run, 80);
-        }).catch(function () { GLANCE[path] = { summary: [], christ: [], apply: [] }; });
+        }).catch(function () { GLANCE[path] = { summary: [], christ: [], apply: [], empty: [] }; });
       return;
     }
     if (!data || (!data.summary.length && !data.christ.length && !data.apply.length)) return;
@@ -456,7 +498,7 @@
   var busy = false;
   function run() {
     if (busy) return; busy = true;
-    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); addChapterBar(); addGlance(); addAuthor(); niceTitle(); hideInternal(); } catch (e) { console.warn("csb", e); }
+    try { setIcon(); addTopNav(); tidyText(document); tidyNav(); booksPage(); addPager(); addChapterBar(); addGlance(); hideGrowing(); addAuthor(); niceTitle(); hideInternal(); } catch (e) { console.warn("csb", e); }
     setTimeout(function () { busy = false; }, 50);
   }
   new MutationObserver(function () { clearTimeout(run.t); run.t = setTimeout(run, 120); })
