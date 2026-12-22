@@ -1,0 +1,46 @@
+<!-- Explore by topic (replaces the Popular Tags row on the brandoncannon.com home page). -->
+<style>
+.bc-topics-on .top-tags>.container-xxl>.row{display:none}
+.bc-topics{max-width:1140px;margin:0 auto;padding:0 12px 8px}
+.bc-topics-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 22px;flex-wrap:wrap}
+.bc-topics-head h2{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0}
+.bc-topics-head p{margin:6px 0 0;font-size:17px;opacity:.75}
+.bc-topics-all{font-weight:700;font-size:15px;text-decoration:none!important;color:inherit!important;white-space:nowrap}
+.bc-topics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bc-topic{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:16px;text-decoration:none!important;color:inherit!important;
+  background:rgba(255,255,255,.75);border:1px solid rgba(127,127,127,.2);transition:transform .15s,box-shadow .15s}
+.bc-topic:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,20,40,.45)}
+.bc-topic-tag{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6d3b}
+.bc-topic h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:21px;line-height:1.2;margin:0}
+.bc-topic p{font-size:15.5px;line-height:1.5;margin:0;opacity:.8}
+.bc-topic-go{margin-top:auto;padding-top:8px;font-weight:700;font-size:14.5px}
+@media (prefers-color-scheme:dark){.bc-topic{background:rgba(127,127,127,.08)}}
+html.dark .bc-topic,body.dark .bc-topic,[data-theme="dark"] .bc-topic{background:rgba(127,127,127,.08)}
+@media (max-width:900px){.bc-topics-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bc-topics-grid{grid-template-columns:1fr;gap:12px}}
+</style>
+<script>
+(function(){
+  if(!document.body.classList.contains('home-template'))return;
+  var sec=document.querySelector('.top-tags');
+  if(!sec)return;
+  var wrap=sec.querySelector('.container-xxl')||sec;
+  var topics=[
+    ['Learn','Apologetics','Honest answers to hard questions about God, the Bible, and what is true.','/apologetics/'],
+    ['Live','Practical Christianity','Faith for everyday life: work, family, struggles, and Monday mornings.','/practical-christianity/'],
+    ['Lead','Christian Life','Growing as a follower of Jesus and helping others grow too.','/christianlife/'],
+    ['Study','Bible Study','Overviews and studies that show how the whole Bible fits together.','/Bible-study/'],
+    ['Study','Matthew: King Jesus','A verse-by-verse walk through the Gospel of Matthew.','/king-jesus/'],
+    ['Exploring faith?','Resources for Seekers','New to Jesus or still deciding? Start with these books, videos, and websites.','/resources-for-seekers/']
+  ];
+  var html='<div class="bc-topics"><div class="bc-topics-head"><div><h2>Explore by topic</h2><p>Pick a place to start. We\'ll grow together from there.</p></div>'+
+    '<a class="bc-topics-all" href="/tags/">See all topics →</a></div><div class="bc-topics-grid">';
+  topics.forEach(function(t){
+    html+='<a class="bc-topic" href="'+t[3]+'"><span class="bc-topic-tag">'+t[0]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p><span class="bc-topic-go">Read more →</span></a>';
+  });
+  var box=document.createElement('div');
+  box.innerHTML=html+'</div></div>';
+  wrap.appendChild(box.firstChild);
+  document.body.classList.add('bc-topics-on');
+})();
+</script>

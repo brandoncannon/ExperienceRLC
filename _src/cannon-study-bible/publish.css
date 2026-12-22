@@ -1,0 +1,114 @@
+/* Cannon Study Bible — site polish (Obsidian Publish loads this file automatically). */
+
+/* Hide the busy "Interactive graph" box; the page outline stays. */
+.graph-view-outer { display: none !important; }
+
+/* Top menu bar added by publish.js */
+.csb-topnav { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+  margin: 0 0 22px; padding: 0 0 16px; border-bottom: 1px solid var(--background-modifier-border); }
+.csb-topnav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border); white-space: nowrap; }
+.csb-topnav a:hover { background: var(--background-modifier-hover); }
+.csb-topnav a.is-active { background: #1f2a44; color: #fff !important; border-color: #1f2a44; }
+
+/* Previous / Overview / Next buttons at the bottom of chapter and SOAP pages */
+.csb-pager { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--background-modifier-border); }
+.csb-pager a { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 12px;
+  text-decoration: none !important; border: 1px solid var(--background-modifier-border); background: var(--background-secondary); color: var(--text-normal) !important; }
+.csb-pager a small { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .65; font-weight: 700; }
+.csb-pager a span { font-weight: 600; }
+.csb-pager a.csb-next { text-align: right; }
+.csb-pager a.csb-soap { background: #1f2a44; border-color: #1f2a44; color: #fff !important; }
+.csb-pager a.csb-soap small { color: #f5c86b; opacity: 1; }
+
+/* A clear "Read the SOAP" button near the top of chapter pages */
+.csb-soap-top { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; padding: 9px 16px; border-radius: 999px;
+  background: #1f2a44; color: #fff !important; font-weight: 600; font-size: 15px; text-decoration: none !important; }
+
+/* "You are here" trail on chapter and SOAP pages (added by publish.js) */
+.csb-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: -8px 0 18px; font-size: 13px; color: var(--text-muted); }
+.csb-crumbs a { color: var(--text-muted) !important; text-decoration: underline; text-underline-offset: 2px; }
+.csb-crumbs a:hover { color: var(--text-normal) !important; }
+.csb-crumbs .csb-here { color: var(--text-normal); font-weight: 600; }
+.csb-crumbs .csb-sep { opacity: .5; }
+
+/* Bible Books page: the two lists of books become a grid of buttons */
+.csb-page-books .markdown-preview-sizer ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px; list-style: none; padding: 0; margin: 12px 0 20px; }
+.csb-page-books .markdown-preview-sizer ul > li { margin: 0; padding: 0; }
+.csb-page-books .markdown-preview-sizer ul > li::marker { content: ""; }
+.csb-page-books .markdown-preview-sizer ul > li .list-bullet { display: none; }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link { display: block; padding: 9px 10px; border-radius: 10px; text-align: center;
+  font-weight: 600; font-size: 14px; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border); }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link:hover { background: var(--background-modifier-hover); }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved { opacity: .45; font-weight: 500; }
+
+/* Side menu: the two small helper pages are reached from Home, so keep them out of the menu */
+.nav-view .tree-item:has(> .tree-item-self[data-path="Public ✍️/📝 Margin Notes.md"]),
+.nav-view .tree-item:has(> .tree-item-self[data-path="Public ✍️/📚 How to Use This Site.md"]) { display: none; }
+
+/* Side menu: a small "More" heading above the less-used folders */
+.nav-view .tree-item.csb-more-start { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--background-modifier-border); }
+.nav-view .tree-item.csb-more-start::before { content: "More"; display: block; padding: 0 0 4px 24px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+
+@media (max-width: 750px) {
+  /* Phones: two tidy columns of buttons instead of a row that runs off the screen. */
+  .csb-topnav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 0 12px; }
+  .csb-topnav a { justify-content: center; text-align: center; white-space: normal; font-size: 13px; padding: 8px 10px; }
+}
+
+/* Cannon Study Bible: keep the "Links to this page" list short.
+   Long lists (like book overviews) show 7 full links in a scrolling box. */
+.backlinks .backlink-items-container {
+  max-height: 180px;           /* exactly 7 links (26px each, minus last gap) */
+  overflow-y: auto;
+  padding-right: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 6px;
+}
+
+/* Bible Books page: books without a page yet say so, instead of only looking faded. */
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved { opacity: .6; }
+.csb-page-books .markdown-preview-sizer ul > li > a.internal-link.is-unresolved::after { content: "coming soon"; display: block;
+  font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--text-faint); margin-top: 2px; }
+
+/* Chapter pages: row of chapter numbers for the current book, with Previous / Next at the top (added by publish.js) */
+.csb-chapbar { margin: -6px 0 18px; padding: 10px 12px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-secondary); box-sizing: border-box; }
+.csb-chaprow { display: flex; align-items: center; gap: 10px; }
+.csb-chaplabel { flex: none; font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.csb-chapnums { flex: 1 1 auto; min-width: 0; display: flex; gap: 4px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.csb-chapnums a { flex: none; min-width: 32px; height: 32px; padding: 0 6px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none !important; color: var(--text-normal) !important;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border); }
+.csb-chapnums a:hover { background: var(--background-modifier-hover); }
+.csb-chapnums a.is-active { background: #1f2a44; border-color: #1f2a44; color: #fff !important; }
+.csb-chapstep { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 13px; font-weight: 600; }
+.csb-chapstep a { color: var(--text-muted) !important; text-decoration: none !important; padding: 4px 2px; }
+.csb-chapstep a:hover { color: var(--text-normal) !important; text-decoration: underline !important; }
+
+/* Text size buttons at the end of the top menu (added by publish.js) */
+.csb-fs-box { display: inline-flex; gap: 4px; margin-left: auto; }
+.csb-fs-btn { min-width: 36px; height: 34px; padding: 0 8px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  color: var(--text-normal); background: var(--background-secondary); border: 1px solid var(--background-modifier-border); box-shadow: none; }
+.csb-fs-btn:hover { background: var(--background-modifier-hover); }
+.csb-fs-btn:disabled { opacity: .4; cursor: default; }
+html.csb-fs .markdown-preview-view { font-size: var(--csb-fs-px) !important; }
+@media (max-width: 750px) { .csb-fs-box { grid-column: 1 / -1; justify-content: center; margin-left: 0; } }
+@media print { .csb-chapbar, .csb-fs-box { display: none; } }
+
+/* "Chapter at a glance" box at the top of chapter pages (added by publish.js) */
+.csb-glance { margin: 0 0 22px; padding: 12px 16px; border: 1px solid var(--background-modifier-border); border-left: 4px solid #1f2a44; border-radius: 12px; background: var(--background-secondary); box-sizing: border-box; }
+.csb-glance > summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.csb-glance-h { margin: 12px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.csb-glance p { margin: 0 0 6px; font-size: 15px; line-height: 1.55; }
+.csb-glance ul { margin: 0 0 6px; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+
+/* "Written by" line at the foot of every page (added by publish.js) */
+.csb-author { margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--background-modifier-border); font-size: 14px; color: var(--text-muted); }
+@media print { .csb-glance > summary { list-style: none; } }
+
+/* Sections that are still only a "Still growing" placeholder stay hidden until written (set by publish.js) */
+.csb-hidden { display: none !important; }

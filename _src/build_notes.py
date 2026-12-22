@@ -15,6 +15,7 @@ It reads the way a printed handout does:
     An opening paragraph. Each line is its own paragraph.
     (Romans 1:16-17) The verse, typed the way you want it shown.
     (Philippians 4:6-7)            (reference only: the NLT text is filled in)
+    (Hebrews 12:1-3 MSG) Text...   (another translation: put its short name after the reference)
     Principle: The main idea. People can share it or save it as a wallpaper.
     ### A small heading
 
@@ -273,9 +274,14 @@ def render_items(items, blanks, cache, point_id):
                 body = f'<p{" data-keep" if has_blank else ""}>{inline(words, blanks)}</p>'
             else:
                 body = nlt(ref, cache) or '<p class="n-muted">Open it in your Bible app.</p>'
-            link = "https://www.biblegateway.com/passage/?" + urllib.parse.urlencode({"search": ref, "version": "NLT"})
+            # "(Hebrews 12:1-3 MSG)" marks another translation; NLT is the default.
+            m = re.match(r"^(.*\d)\s+(MSG|ESV|NIV|NKJV|KJV|CSB|NASB|NET|AMP)$", ref)
+            ref, version = (m.group(1), m.group(2)) if m else (ref, "NLT")
+            if not words:
+                version = "NLT"
+            link = "https://www.biblegateway.com/passage/?" + urllib.parse.urlencode({"search": ref, "version": version})
             out.append(
-                f'<div class="n-scripture"><p class="n-ref" data-keep><a href="{link}" target="_blank" rel="noopener">{html.escape(ref)}</a> <span>NLT</span></p>'
+                f'<div class="n-scripture"><p class="n-ref" data-keep><a href="{link}" target="_blank" rel="noopener">{html.escape(ref)}</a> <span>{version}</span></p>'
                 f'<div class="n-verse">{body}</div></div>'
             )
     flush()
