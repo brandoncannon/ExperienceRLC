@@ -435,10 +435,10 @@ def christmas_eve_eve():
 
 def sunday_online_dec27():
     """Sunday, Dec 27, 2026: services online only (a replay of the year's most celebrated service).
-    Shown from 10:00 PM Central Dec 23 (when the Christmas Eve Eve card hides) through the end of
-    Sunday, Dec 27 (06:00 UTC Dec 28). Appears wherever {{christmas_eve_eve}} is."""
+    Shown from 10:00 PM Central Dec 23 (when the Christmas Eve Eve card hides) through 1:00 PM Central Sunday, Dec 27 (19:00 UTC).
+    Appears wherever {{christmas_eve_eve}} is."""
     return f"""
-<section class="event-card event-card-online" data-from="2026-12-24T04:00:00Z" data-until="2026-12-28T06:00:00Z" hidden>
+<section class="event-card event-card-online" data-from="2026-12-24T04:00:00Z" data-until="2026-12-27T19:00:00Z" hidden>
     <div class="event-card-text">
       <span class="eyebrow">Online Only</span>
       <h2>Join us online this Sunday</h2>
