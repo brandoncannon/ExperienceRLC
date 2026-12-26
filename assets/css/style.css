@@ -778,6 +778,17 @@ html.lights-down .n-hero.has-art { background: var(--s-bg); }
 .legacy-banner-btn svg { width: 16px; height: 16px; }
 .legacy-banner:hover .legacy-banner-btn { transform: translateX(3px); }
 .legacy-banner:focus-visible { outline: 3px solid #e8c670; outline-offset: -3px; }
+.mobile-banner { display: none; }
+@media (max-width: 767px) {
+  .legacy-banner { display: none !important; }
+  .mobile-banner { display: flex; align-items: center; gap: 12px; padding: 12px max(16px, env(safe-area-inset-left, 0px)); background: #153c5d; color: #eef3f6; text-decoration: none; line-height: 1.35; }
+  .mobile-banner-text { flex: 1; font-size: .95rem; color: #c8d6df; }
+  .mobile-banner-text strong { display: block; color: #fff; font-size: 1rem; }
+  .mobile-banner-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #e8c670; color: #0c0f13; font-weight: 700; font-size: .9rem; }
+  .mobile-banner-btn svg { width: 15px; height: 15px; }
+  .mobile-banner:focus-visible { outline: 3px solid #e8c670; outline-offset: -3px; }
+}
+@media (display-mode: standalone) { .mobile-banner { display: none !important; } }
 
 /* ---------- App home (/app-home/, shown inside the RLC app) ---------- */
 body.bare { background: var(--bg-soft); }
