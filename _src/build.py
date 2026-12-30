@@ -589,6 +589,70 @@ def fasting_journal():
     return "\n".join(out)
 
 
+FASTING_PLAN_SHEET = """<div class="bk-sheet">
+<p class="bk-q">1. Why I'm fasting: what I'm asking God for</p><div class="bk-lines bk-l2"></div>
+<p class="bk-q">2. My fast</p>
+<ul class="bk-boxes"><li>Daniel fast</li><li>One meal a day</li><li>Sunrise to sunset</li><li>Full fast (liquids only)</li><li>Giving up one thing</li><li>Media fast</li><li>Spending fast</li></ul>
+<p class="bk-q">Exactly what I'm giving up, and what I'm still allowing</p><div class="bk-lines bk-l2"></div>
+<p class="bk-q">3. I start on <span class="bk-blank"></span> for <span class="bk-blank bk-short"></span> days</p>
+<p class="bk-q">4. When and where I'll meet with God each day</p><div class="bk-lines bk-l2"></div>
+<p class="bk-q">5. What I'll do with the time I get back</p><div class="bk-lines bk-l2"></div>
+<p class="bk-q">6. The people I'm praying for</p><div class="bk-lines bk-l2"></div>
+<p class="bk-q">7. Who knows I'm fasting and will check in on me</p><div class="bk-lines bk-l1"></div>
+<p class="fs-pledge"><strong>If I slip,</strong> I won't quit. I'll receive God's grace and start again at the next meal.</p>
+</div>"""
+
+
+def fasting_booklet():
+    """{{fasting_booklet}}: every part of the guide, the plan as a worksheet and the 21-day
+    journal on one page, laid out for printing (see _src/pages/fasting/booklet.html)."""
+    out = ['<section class="bk-page bk-contents"><h2>Contents</h2><ol>']
+    out += [f"<li><strong>{t}</strong><span>{blurb}</span></li>" for _, t, blurb in FASTING_PARTS]
+    out.append("<li><strong>The 21-Day Journal</strong><span>A reading, a prayer focus, and a question to write on for every day of the fast.</span></li></ol>"
+               '<p class="bk-small">This booklet is pastoral encouragement, not medical advice. If you are pregnant or nursing, have diabetes or '
+               "another medical condition, take medication that has to be taken with food, or have ever struggled with an eating disorder, "
+               "talk with your doctor before any fast from food.</p></section>")
+    for i, (slug, title, _) in enumerate(FASTING_PARTS, 1):
+        body = (SRC / "pages" / "fasting" / f"{slug}.html").read_text(encoding="utf-8")
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        body = re.sub(r"\{\{fasting_(top|bottom):\d+\}\}", "", body)
+        body = re.sub(r'<div class="fs-quizlink">.*?</a>\s*</div>', "", body, flags=re.S)
+        body = body.replace('<h3 class="mb-h3" id="plan">', '<h3 class="mb-h3 bk-newpage">')
+        body = re.sub(r'<form class="fs-plan".*?</form>', FASTING_PLAN_SHEET, body, flags=re.S)
+        body = body.replace("<p>Fill this in and it will be here when you come back. Your answers are saved only in this browser on this device. Nothing is sent to the church or anyone else.</p>", "")
+        body = body.replace("<details>", "<details open>")
+        body = body.replace(' or take the <a href="/fasting/assessment/">assessment</a>', "")
+        body = body.replace("Tap the reference to open it.", "")
+        body = re.sub(r"\{\{link:(\w+)\}\}", lambda m: LINKS[m.group(1)], body)
+        # A few lines to answer each part's closing question.
+        body = re.sub(r'(<p class="mb-reflect">.*?</p>)', r'<div class="bk-reflect">\1<div class="bk-lines bk-l3"></div></div>', body, flags=re.S)
+        out.append(f'<section class="bk-page bk-part mb-part fs-page"><p class="bk-kicker">Part {i}</p><h2>{title}</h2>{body.strip()}</section>')
+    data = json.loads((SRC / "fasting-journal.json").read_text(encoding="utf-8"))
+    out.append('<section class="bk-page bk-jintro"><p class="bk-kicker">21 days of prayer and fasting</p><h2>The 21-Day Journal</h2>'
+               "<p>One passage, one prayer focus, and one question each day. Ten to fifteen minutes is all it takes.</p>"
+               '<ul class="wv-list"><li><strong>Read</strong> the passage slowly.</li><li><strong>Pray</strong> the day\'s focus, then pray through your own list.</li>'
+               "<li><strong>Write</strong> a few honest sentences. Nobody is grading it.</li><li><strong>Sit quietly</strong> for a few minutes before you get up.</li></ul>"
+               '<p class="bk-q">My fast starts on <span class="bk-blank"></span></p>'
+               '<p class="bk-q">Why I\'m fasting</p><div class="bk-lines bk-fill"></div></section>')
+    for week in data["weeks"]:
+        for d in week["days"]:
+            head = ""
+            if d is week["days"][0]:
+                head = (f'<div class="bk-week"><p class="bk-kicker">Week {week["week"]}</p><h2>{html_escape(week["title"])}</h2>'
+                        f'<p>{html_escape(week["intro"])}</p></div>')
+            out.append(
+                f'<section class="bk-page bk-day">{head}'
+                f'<h3><span>Day {d["day"]}</span>{html_escape(d["title"])}<em>Date <i></i></em></h3>'
+                f'<p class="fs-read"><strong>Read</strong> {html_escape(d["read"])}</p>'
+                f'<blockquote class="fs-verse">{html_escape(d["verse"])}<cite>{html_escape(d["ref"])} (NLT)</cite></blockquote>'
+                f'<p>{html_escape(d["thought"])}</p>'
+                f'<p class="fs-pray"><strong>Pray</strong> {html_escape(d["pray"])}</p>'
+                f'<p class="fs-prompt"><strong>Write</strong> {html_escape(d["write"])}</p>'
+                '<div class="bk-lines bk-fill"></div></section>'
+            )
+    return "\n".join(out)
+
+
 def html_escape(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
@@ -612,6 +676,7 @@ def build():
         body = re.sub(r"\{\{fasting_bottom:(\d+)\}\}", lambda m: fasting_bottom(m.group(1)), body)
         body = body.replace("{{fasting_list}}", fasting_list()) if "{{fasting_list}}" in body else body
         body = body.replace("{{fasting_journal}}", fasting_journal()) if "{{fasting_journal}}" in body else body
+        body = body.replace("{{fasting_booklet}}", fasting_booklet()) if "{{fasting_booklet}}" in body else body
         body = body.replace("{{nlt_notice}}", NLT_NOTICE)
         body = body.replace("{{share_icon}}", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
         if "{{announcements}}" in body:
@@ -637,7 +702,7 @@ def build():
             head_extra=meta.get("head", ""),
             og_image=og_image,
             # Message Notes stay unlisted (link only) while they're being tried out.
-            robots='<meta name="robots" content="noindex">\n' if slug in ("404", "offline") or slug.startswith(("notes", "worship-guide", "app-")) else "",
+            robots='<meta name="robots" content="noindex">\n' if slug in ("404", "offline") or slug.startswith(("notes", "worship-guide", "app-", "fasting/booklet")) else "",
             ld="" if slug == "404" else structured_data(path, title),
             nav=render_nav(path),
             give=link_attrs(LINKS["give"]),
@@ -667,7 +732,7 @@ def build():
         print("built", out.relative_to(ROOT))
 
     # Sitemap for search engines.
-    slugs = [sl for sl, _ in entries if sl != "offline" and not sl.startswith(("notes", "worship-guide", "app-"))]
+    slugs = [sl for sl, _ in entries if sl != "offline" and not sl.startswith(("notes", "worship-guide", "app-", "fasting/booklet"))]
     urls = ["/" if sl == "index" else f"/{sl}/" for sl in slugs if sl != "404"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
