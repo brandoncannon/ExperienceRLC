@@ -802,6 +802,11 @@ body.bare { background: var(--bg-soft); }
 .ah-today .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin: 0; }
 .ah-today strong { color: #fff; font-size: 1.7rem; line-height: 1.15; }
 .ah-today small { font-size: 1rem; margin-bottom: 12px; }
+/* Fasting guide card on the mobile site (the event card, in navy) */
+.event-card.ah-fast { color: #d6e3ec; background: radial-gradient(circle at 85% 15%, rgba(158,203,209,.22), transparent 45%), linear-gradient(135deg, #1d4a70, #153c5d); box-shadow: 0 12px 30px rgba(21,60,93,.25); }
+.event-card.ah-fast .eyebrow { color: var(--accent); }
+.event-card.ah-fast p { color: #d6e3ec; }
+.ah-fast-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .ah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ah-grid a { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .ah-grid a:hover { border-color: var(--accent); color: var(--ink); }
