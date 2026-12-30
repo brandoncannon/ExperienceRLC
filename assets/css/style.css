@@ -1207,6 +1207,8 @@ html.lights-down .n-value { color: #fff; }
 .fs-hurry a:hover { color: var(--accent); }
 #in-a-hurry { scroll-margin-top: var(--header-h); }
 @media (min-width: 761px) { .fs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .fs-three > div { padding: 20px; } }
+.fs-booklet { text-align: center; margin: 20px 0 0; color: var(--muted); }
+.fs-booklet a { font-weight: 700; }
 .fs-resume { text-align: center; margin: 20px 0 0; font-weight: 600; color: var(--ink); }
 .fs-quizlink { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; background: var(--tint); border-radius: var(--radius); padding: 20px 24px; margin: 0 0 24px; }
 .fs-quizlink strong { display: block; color: var(--ink); font-size: 1.15rem; }
