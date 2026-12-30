@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windsor_ai_for_Social_Media__get_data",
+      "mcp__Windsor_ai_for_Social_Media__get_fields",
+      "mcp__Windsor_ai_for_Social_Media__youtube_update_video_details"
+    ]
+  }
+}
