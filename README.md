@@ -60,6 +60,17 @@ A four-part membership course: (1) the Gospel and why membership matters, (2) vi
   ```
 - **Form:** the "Fill out the membership form" button uses `membership_form` in `_src/build.py`. It points to the Church Center membership form.
 
+## A Practical Guide to Fasting (`/fasting/`)
+
+A nine-part guide to fasting, an assessment that suggests a type of fast, a fill-in fasting plan, and a 21-day journal. It reuses the course styles.
+
+- **Front page:** `_src/pages/fasting.html`.
+- **The nine parts:** `_src/pages/fasting/*.html`. Their order, titles and one-line summaries are in `FASTING_PARTS` in `_src/build.py`; `{{fasting_top:N}}` and `{{fasting_bottom:N}}` add each part's heading, part buttons and previous/next links.
+- **21-day journal:** the days (reading, verse, thought, prayer, question) are in `_src/fasting-journal.json`; the page around them is `_src/pages/fasting/journal.html`. "Print the journal" prints one day per page with lines to write on.
+- **Assessment:** the questions are in `_src/pages/fasting/assessment.html`; how answers become a suggestion is in `assets/js/fasting.js`.
+- **Privacy:** the plan, assessment answers and journal entries are saved only in the reader's browser. Nothing is sent anywhere.
+- **Bible quotations** are NLT and carry Tyndale's copyright notice (`NLT_NOTICE` in `_src/build.py`).
+
 ## Reconstructing a Biblical Worldview (`/worldview/`)
 
 A free six-part course: (1) laying the foundation, (2–3) Geisler's 12 points that show Christianity is true, (4) the reliability and inerrancy of the Bible, (5) a game plan for filtering hard topics, (6) building a resilient faith. It uses the membership course styles.

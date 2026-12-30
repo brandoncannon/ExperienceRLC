@@ -70,6 +70,7 @@ NAV = [
         ("Kids Life", "/kidslife/"),
         ("Student Life", "/student-life/"),
         ("Prayer", "/prayer/"),
+        ("Fasting Guide", "/fasting/"),
         ("Hope Cafe", "/hope-cafe/"),
         ("Counseling Center", "/rlcc/"),
     ]),
@@ -254,6 +255,8 @@ def structured_data(path, title):
             graph.extend(worldview_ld(path))
             if path != "/worldview/":
                 crumbs.append(("Reconstructing a Biblical Worldview", "/worldview/"))
+        if path.startswith("/fasting/") and path != "/fasting/":
+            crumbs.append((FASTING_TITLE, "/fasting/"))
         sec = page_section(path)
         if sec and sec[1] and sec[1] != path:
             crumbs.append(sec)
@@ -478,6 +481,114 @@ def worldview_promo(kind=None):
     )
 
 
+# A Practical Guide to Fasting (/fasting/): the parts, in order. Each is a page in
+# _src/pages/fasting/<slug>.html. The 21-day journal is _src/fasting-journal.json.
+FASTING_PARTS = [
+    ("what-is-fasting", "What Fasting Is (and Isn't)", "A plain definition, what Jesus said about it, and five things fasting is not."),
+    ("why-fast", "Why Fasting Matters", "What fasting does in you, when people in the Bible fasted, and the wrong reasons to do it."),
+    ("first-fruits", "First Fruits: Why We Fast in January", "Giving God the first of the year, and where the 21 days come from."),
+    ("types", "Types of Fasting", "Food fasts, the Daniel fast, the media (soul) fast, and how to choose the right one for you."),
+    ("benefits", "The Benefits of Fasting", "What fasting does for your walk with God, your habits, and the people around you."),
+    ("getting-started", "Getting Started: Make Your Plan", "Seven steps to get ready, plus a fill-in plan you can save and print."),
+    ("prayer", "Fasting and Prayer", "How to fill the space fasting opens up: simple ways to pray every day of your fast."),
+    ("when-its-hard", "When It Gets Hard", "What to expect week by week, practical tips, and answers to the questions everyone asks."),
+    ("finishing-well", "Finishing Well", "How to break your fast, what to keep, and how to carry it into the rest of the year."),
+]
+FASTING_TITLE = "A Practical Guide to Fasting"
+NLT_NOTICE = ("Scripture quotations are taken from the Holy Bible, New Living Translation, copyright &copy; 1996, 2004, 2015 "
+              "by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. "
+              "All rights reserved.")
+FASTING_SCRIPT = '<script src="/assets/js/fasting.js"></script>'
+
+
+def fasting_top(n):
+    """{{fasting_top:3}}: the heading and part buttons at the top of part 3. Close with {{fasting_bottom:3}}."""
+    n = int(n)
+    title = FASTING_PARTS[n - 1][1]
+    cur = ' aria-current="page"'
+    steps = "".join(
+        f'<a data-fs-part="{slug}" href="/fasting/{slug}/"{cur if i == n else ""} title="Part {i}: {t}">{i}</a>'
+        for i, (slug, t, _) in enumerate(FASTING_PARTS, 1)
+    )
+    steps += '<a class="fs-jstep" href="/fasting/assessment/" title="Which fast is right for me?">Assessment</a>'
+    steps += '<a class="fs-jstep" href="/fasting/journal/" title="The 21-day journal">21-Day Journal</a>'
+    return (
+        '<section class="wv-lhero">\n  <div class="wrap-narrow">\n'
+        f'    <a class="wv-back" href="/fasting/">&larr; {FASTING_TITLE}</a>\n'
+        f'    <span class="eyebrow">Part {n} of {len(FASTING_PARTS)}</span>\n'
+        f'    <h1>{title}</h1>\n'
+        f'    <nav class="wv-steps" aria-label="Parts of the guide">{steps}</nav>\n'
+        '  </div>\n</section>\n\n'
+        f'<section class="section-tight mb-part wv-lesson-page fs-page" data-fs-page="{FASTING_PARTS[n - 1][0]}">\n  <div class="wrap-narrow">'
+    )
+
+
+def fasting_bottom(n):
+    n = int(n)
+    if n == 1:
+        prev = '<a class="wv-pn wv-prev" href="/fasting/"><span>Back to</span><strong>The whole guide</strong></a>'
+    else:
+        slug, t, _ = FASTING_PARTS[n - 2]
+        prev = f'<a class="wv-pn wv-prev" href="/fasting/{slug}/"><span>Previous</span><strong>{n - 1}. {t}</strong></a>'
+    if n == len(FASTING_PARTS):
+        nxt = '<a class="wv-pn wv-next" href="/fasting/journal/"><span>Next</span><strong>The 21-Day Journal</strong></a>'
+    else:
+        slug, t, _ = FASTING_PARTS[n]
+        nxt = f'<a class="wv-pn wv-next" href="/fasting/{slug}/"><span>Next</span><strong>{n + 1}. {t}</strong></a>'
+    return (
+        f'    <div class="wv-pager" data-fs-end>{prev}{nxt}</div>\n'
+        f'    <p class="fs-notice">This guide is pastoral encouragement, not medical advice. {NLT_NOTICE}</p>\n'
+        '  </div>\n</section>\n\n' + FASTING_SCRIPT
+    )
+
+
+def fasting_list():
+    """{{fasting_list}}: the list of parts on the guide's front page."""
+    icon = ('<svg class="wv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" '
+            'stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l2.8 2.8L16.5 9.5" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    rows = []
+    for i, (slug, t, blurb) in enumerate(FASTING_PARTS, 1):
+        rows.append(
+            f'<a class="wv-row fs-row" data-fs-part="{slug}" href="/fasting/{slug}/">{icon}'
+            f'<span class="wv-t"><strong>{i}. {t}</strong><em>{blurb}</em></span><span class="wv-pill">Read</span></a>'
+        )
+    rows.append(
+        f'<a class="wv-row fs-row fs-row-journal" href="/fasting/journal/">{icon}'
+        '<span class="wv-t"><strong>The 21-Day Journal</strong><em>A reading, a prayer focus, and a writing prompt for every day of the fast.</em></span>'
+        '<span class="wv-pill">Open</span></a>'
+    )
+    return '<div class="wv-lesson fs-list">' + "\n".join(rows) + "</div>"
+
+
+def fasting_journal():
+    """{{fasting_journal}}: the 21 days, from _src/fasting-journal.json."""
+    data = json.loads((SRC / "fasting-journal.json").read_text(encoding="utf-8"))
+    out = []
+    for week in data["weeks"]:
+        out.append(f'<div class="fs-week"><span class="eyebrow">Week {week["week"]}</span>'
+                   f'<h2>{html_escape(week["title"])}</h2><p>{html_escape(week["intro"])}</p></div>')
+        for d in week["days"]:
+            n = d["day"]
+            bg = "https://www.biblegateway.com/passage/?search=" + d["read"].replace(" ", "+").replace(":", "%3A") + "&version=NLT"
+            out.append(
+                f'<details class="fs-day" id="day-{n}" data-day="{n}">'
+                f'<summary><span class="fs-daynum">Day {n}</span><span class="fs-daytitle">{html_escape(d["title"])}'
+                f'<em data-fs-date></em></span><span class="fs-check" aria-hidden="true">&#10003;</span></summary>'
+                '<div class="fs-daybody">'
+                f'<p class="fs-read"><strong>Read</strong> <a href="{bg}" target="_blank" rel="noopener">{html_escape(d["read"])}</a></p>'
+                f'<blockquote class="fs-verse">{html_escape(d["verse"])}<cite>{html_escape(d["ref"])} (NLT)</cite></blockquote>'
+                f'<p>{html_escape(d["thought"])}</p>'
+                f'<p class="fs-pray"><strong>Pray</strong> {html_escape(d["pray"])}</p>'
+                f'<label class="fs-prompt" for="fs-j-{n}"><strong>Write</strong> {html_escape(d["write"])}</label>'
+                f'<textarea id="fs-j-{n}" data-fs-journal="{n}" rows="6" placeholder="Write here. It saves on this device as you type."></textarea>'
+                '<div class="fs-lines" aria-hidden="true"></div>'
+                f'<label class="fs-donebox"><input type="checkbox" data-fs-done="{n}"> I finished Day {n}</label>'
+                '</div></details>'
+            )
+    return "\n".join(out)
+
+
 def html_escape(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
@@ -497,6 +608,11 @@ def build():
         body = body.replace("{{socials}}", socials())
         body = body.replace("{{christmas_eve_eve}}", christmas_eve_eve())
         body = re.sub(r"\{\{worldview_promo(?::(\w+))?\}\}", lambda m: worldview_promo(m.group(1)), body)
+        body = re.sub(r"\{\{fasting_top:(\d+)\}\}", lambda m: fasting_top(m.group(1)), body)
+        body = re.sub(r"\{\{fasting_bottom:(\d+)\}\}", lambda m: fasting_bottom(m.group(1)), body)
+        body = body.replace("{{fasting_list}}", fasting_list()) if "{{fasting_list}}" in body else body
+        body = body.replace("{{fasting_journal}}", fasting_journal()) if "{{fasting_journal}}" in body else body
+        body = body.replace("{{nlt_notice}}", NLT_NOTICE)
         body = body.replace("{{share_icon}}", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
         if "{{announcements}}" in body:
             for k, v in worship_guide_parts().items():
