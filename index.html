@@ -149,8 +149,10 @@
     <a class="btn btn-white btn-sm" href="https://www.youtube.com/myreallifechurch" target="_blank" rel="noopener">Watch on YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section></div>
 
-<!-- A Practical Guide to Fasting (/fasting/). Delete this block to take the card off the home page. -->
-<div class="wrap home-event">
+<!-- A Practical Guide to Fasting (/fasting/). The card hides itself at midnight Central on Feb 1, 2027
+     (data-until below; main.js shows it until then). Change that date to keep it longer, or delete
+     this block to take the card off the home page now. -->
+<div class="wrap home-event" data-until="2027-02-01T06:00:00Z" hidden>
   <section class="event-card fs-home">
     <div class="event-card-text">
       <span class="eyebrow">Prayer &amp; Fasting</span>
