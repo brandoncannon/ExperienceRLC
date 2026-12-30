@@ -1351,3 +1351,10 @@ button.btn-outline { background: transparent; font-family: inherit; cursor: poin
   .fs-print-plan .fs-plan { background: none; padding: 0; }
   .fs-print-plan .fs-checks label:not(:has(:checked)) { display: none; }
 }
+
+/* Home page card for the fasting guide (reuses the event card, in navy) */
+.event-card.fs-home { color: #d6e3ec; background: radial-gradient(circle at 85% 15%, rgba(158,203,209,.22), transparent 45%), linear-gradient(135deg, #1d4a70, #153c5d); box-shadow: 0 12px 30px rgba(21,60,93,.25); }
+.event-card.fs-home .eyebrow { color: var(--accent); }
+.event-card.fs-home p { color: #d6e3ec; }
+.fs-home-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+@media (min-width: 761px) { .home-event .fs-home-btns { margin: 0 0 0 auto; flex-shrink: 0; flex-direction: column; align-items: stretch; text-align: center; } .home-event .fs-home-btns .btn { justify-content: center; } }
