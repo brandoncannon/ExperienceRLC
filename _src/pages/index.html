@@ -50,8 +50,10 @@
 <!-- Christmas Eve Eve card (defined in _src/build.py); hides itself on Dec 24. -->
 <div class="wrap home-event">{{christmas_eve_eve}}</div>
 
-<!-- A Practical Guide to Fasting (/fasting/). Delete this block to take the card off the home page. -->
-<div class="wrap home-event">
+<!-- A Practical Guide to Fasting (/fasting/). The card hides itself at midnight Central on Feb 1, 2027
+     (data-until below; main.js shows it until then). Change that date to keep it longer, or delete
+     this block to take the card off the home page now. -->
+<div class="wrap home-event" data-until="2027-02-01T06:00:00Z" hidden>
   <section class="event-card fs-home">
     <div class="event-card-text">
       <span class="eyebrow">Prayer &amp; Fasting</span>
