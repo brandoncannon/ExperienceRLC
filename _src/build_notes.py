@@ -36,6 +36,9 @@ It reads the way a printed handout does:
     Link: Read the article | https://...
 
 Link: Button text | https://...  makes a button anywhere in the notes.
+Link: Button text | /prayer/     links to a page on this site (opens in the same tab).
+Label: Next steps                puts a small label above a group of buttons.
+Buttons and labels show on the web page only; they aren't part of "Send my notes".
 Notes can be for any date, not just Sundays (e.g. a Christmas Eve Eve service).
 
 [Brackets] make a fill-in-the-blank, *stars* make italics.
@@ -169,7 +172,9 @@ def parse(path):
             point = {"title": s[2:].strip(), "items": []}
             msg["points"].append(point)
             target = point["items"]
-        elif low.startswith("link:") and "http" in s:
+        elif low.startswith("label:"):
+            target.append(("label", s.split(":", 1)[1].strip()))
+        elif low.startswith("link:") and ("http" in s or re.search(r"\|\s*/", s)):
             label, _, url = s.split(":", 1)[1].partition("|")
             if not url.strip():
                 label, url = "Open link", label
@@ -255,10 +260,14 @@ def render_items(items, blanks, cache, point_id):
             )
         elif kind == "bullet":
             bullets.append(inline(text, blanks))
+        elif kind == "label":
+            out.append(f'<p class="n-label" style="margin:22px 0 -2px">{html.escape(text)}</p>')
         elif kind == "link":
             label, url = text
+            # A page on this site ("/prayer/") opens in the same tab; anything else in a new one.
+            new_tab = "" if url.startswith("/") else ' target="_blank" rel="noopener"'
             out.append(
-                f'<a class="n-link" href="{html.escape(url)}" target="_blank" rel="noopener">'
+                f'<a class="n-link" href="{html.escape(url)}"{new_tab}>'
                 f'<span>{html.escape(label)}</span><span class="n-link-go" aria-hidden="true">&rarr;</span></a>'
             )
         elif kind == "quote":
