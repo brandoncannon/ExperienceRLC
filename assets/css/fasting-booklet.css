@@ -1,10 +1,12 @@
 /* Printable booklet of the fasting guide (/fasting/booklet/). Pages are half-letter,
    5.5 x 8.5 in, so a copier's "booklet" setting folds them onto letter paper at full size. */
-@page { size: 5.5in 8.5in; margin: 0.5in 0.5in 0.6in; @bottom-center { content: counter(page); font: 600 8pt "Figtree", sans-serif; color: #56707e; } }
+@page { size: 5.5in 8.5in; margin: 0.5in 0.5in 0.6in; @bottom-center { content: counter(page); font: 600 8pt "Montserrat", sans-serif; color: #56707e; } }
 @page :first { margin: 0; @bottom-center { content: none; } }
 
 body.bare { background: #d9dde1; }
-.bk { font-size: 10pt; line-height: 1.45; color: #333; }
+/* The booklet is set in Montserrat (the website itself uses Figtree). */
+.bk, .bk button, .bk .btn { font-family: "Montserrat", system-ui, sans-serif; }
+.bk { font-size: 9.4pt; line-height: 1.45; color: #333; }
 .bk-bar { max-width: 5.5in; margin: 16px auto; padding: 14px 18px; background: #fff; border-radius: 12px; font-size: 15px; display: grid; gap: 10px; }
 .bk-bar p { margin: 0; }
 .bk-page { box-sizing: border-box; width: 5.5in; min-height: 8.5in; margin: 16px auto; padding: 0.5in; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
@@ -78,7 +80,7 @@ body.bare { background: #d9dde1; }
 .bk-cover .bk-kicker { color: #9ecbd1; }
 .bk-tag { font-size: 12pt; color: #fff; }
 .bk-foot { margin: 0; font-size: 9pt; }
-.bk-contents ol { margin: 0 0 14pt; padding-left: 1.4em; }
+.bk-contents ol { margin: 0 0 14pt; padding-left: 2em; }
 .bk-contents li { margin-bottom: 6pt; padding-left: 2pt; color: #153c5d; font-weight: 700; }
 .bk-contents li strong { display: block; }
 .bk-contents li span { display: block; font-weight: 400; font-size: 9pt; color: #56707e; }
