@@ -55,8 +55,9 @@ own answer. It has no right answer, so it isn't checked, counted or shown by
 "Show answers". It saves on the phone and is part of "Send my notes".
 
 The first line with a blank before the points (the series idea) and each point
-get a small Share button. It makes a picture with the series graphic on top and
-the line, answer filled in, under it (assets/js/notes.js).
+get a small Share button. It opens a picture to look at first, with Share and
+Save buttons: the series graphic on top and the line, answer filled in, under it
+(assets/js/notes.js).
 
 In a point, a Label and Links at the very end come after the "My notes" box.
 
@@ -545,7 +546,7 @@ def render(msg, cache, all_msgs):
 <dialog class="n-wall" aria-label="Phone wallpaper">
   <p class="n-wall-tip">Press and hold the image to save it, then set it as your lock screen.</p>
   <img alt="">
-  <div class="btn-row"><button type="button" class="btn btn-dark btn-sm" data-wall-save>Save image</button><a class="btn btn-outline btn-sm" data-wall-insta href="https://www.instagram.com/" target="_blank" rel="noopener" hidden>Open Instagram</a><button type="button" class="btn btn-outline btn-sm" data-wall-close>Close</button></div>
+  <div class="btn-row"><button type="button" class="btn btn-dark btn-sm" data-wall-share hidden>Share</button><button type="button" class="btn btn-dark btn-sm" data-wall-save>Save image</button><a class="btn btn-outline btn-sm" data-wall-insta href="https://www.instagram.com/" target="_blank" rel="noopener" hidden>Open Instagram</a><button type="button" class="btn btn-outline btn-sm" data-wall-close>Close</button></div>
 </dialog>
 </div>
 <script src="/assets/js/notes.js"></script>
