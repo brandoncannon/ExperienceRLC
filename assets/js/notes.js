@@ -1,4 +1,4 @@
-// Message Notes: fill-in blanks, personal notes, sharing, wallpapers, the weekly
+// Message Notes: fill-in blanks, personal notes, sharing, pictures to share, wallpapers, the weekly
 // challenge and "Dark mode". Everything a person types stays on their own device.
 (function () {
   const root = document.querySelector(".notes");
@@ -137,6 +137,17 @@
     ta.addEventListener("input", () => { saved.notes[id] = ta.value; save(); grow(ta); });
   });
 
+  // ---- Open blanks ("I will make it real by ..."): your own words, no right answer ----
+  saved.open = saved.open || {};
+  const growLine = (ta) => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 3 + "px"; };
+  $$(".n-open-input").forEach((ta, i) => {
+    ta.value = saved.open[i] || "";
+    if (ta.value) growLine(ta);
+    ta.addEventListener("input", () => { saved.open[i] = ta.value; save(); growLine(ta); });
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ta.blur(); } });
+  });
+  window.addEventListener("resize", () => $$(".n-open-input").forEach((ta) => ta.value && growLine(ta)));
+
   // ---- Weekly challenge ----
   const days = $$(".n-day input");
   const streak = $(".n-streak");
@@ -239,10 +250,13 @@
     if (!dialog) return;
     wallImg.src = url;
     wallImg.alt = alt;
-    $(".n-wall-tip", dialog).textContent = insta
+    $(".n-wall-tip", dialog).textContent = insta === "card"
+      ? "Press and hold the image to save it to your photos, then share it anywhere."
+      : insta
       ? "Press and hold the image to save it to your photos. Then open Instagram and add it to your story or a post."
       : "Press and hold the image to save it, then set it as your lock screen.";
-    $("[data-wall-insta]", dialog).hidden = !insta;
+    $("[data-wall-insta]", dialog).hidden = insta !== true;
+    dialog.dataset.kind = insta === "card" ? "share" : "wallpaper";
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
   };
   $$("[data-wallpaper]").forEach((btn) => btn.addEventListener("click", () => {
@@ -270,12 +284,91 @@
       showImage(url, `Instagram image: ${q}`, true);
     }
   }));
+  // ---- Share a point as a picture: the series graphic on top, the point under it ----
+  // 1080×1350 (4:5), which Instagram and Facebook both show whole.
+  const makeCard = (text, noArt) => {
+    const W = 1080, H = 1350, pad = 84, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    const ink = seriesFg || "#ffffff";
+    const font = (w, px) => `${w} ${px}px Figtree, system-ui, sans-serif`;
+    let top = 150;
+    if (seriesBg) {
+      ctx.fillStyle = seriesBg; ctx.fillRect(0, 0, W, H);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+      g.addColorStop(0, "#1d4a70"); g.addColorStop(1, "#0b1f31");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(W * 0.85, H * 0.12, 10, W * 0.85, H * 0.12, W * 0.9);
+      glow.addColorStop(0, "rgba(158,203,209,.35)"); glow.addColorStop(1, "rgba(158,203,209,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    // The whole series graphic across the top (a banner edge to edge, a logo with room around it).
+    const banner = document.querySelector(".n-banner");
+    const art = !noArt && (banner || document.querySelector(".n-art"));
+    if (art && art.complete && art.naturalWidth) {
+      const maxW = banner ? W : W - pad * 2;
+      const k = Math.min(maxW / art.naturalWidth, 520 / art.naturalHeight);
+      const aw = art.naturalWidth * k, ah = art.naturalHeight * k, ay = banner ? 56 : 110;
+      ctx.drawImage(art, (W - aw) / 2, ay, aw, ah);
+      top = ay + ah + 40;
+    } else if (root.dataset.series) {
+      // No graphic: the series name, the way the page header shows it.
+      ctx.font = font(800, 40); ctx.fillStyle = seriesFg || "#9ecbd1";
+      const name = root.dataset.series.toUpperCase().split("").join("\u200a");
+      ctx.fillText(name, W / 2, 230);
+      top = 300;
+    }
+    const bottom = H - 250, room = bottom - top;
+    let fs = 96, lines, lh;
+    do {
+      fs -= 4; ctx.font = font(800, fs); lh = fs * 1.2;
+      lines = wrap(ctx, text, W - pad * 2);
+    } while (fs > 40 && lines.length * lh > room - 60);
+    ctx.fillStyle = seriesFg || "#9ecbd1";
+    let y = top + (room - lines.length * lh) / 2;
+    ctx.globalAlpha = 0.6; ctx.fillRect(W / 2 - 48, y - 34, 96, 8); ctx.globalAlpha = 1;
+    y += fs * 0.95 + 20;
+    ctx.fillStyle = ink;
+    lines.forEach((l) => { ctx.fillText(l, W / 2, y); y += lh; });
+    ctx.font = font(600, 36); ctx.globalAlpha = 0.85;
+    let credit = `${root.dataset.series} \u00b7 ${root.dataset.title}`;
+    if (ctx.measureText(credit).width > W - pad * 2) credit = root.dataset.title;
+    ctx.fillText(credit, W / 2, H - 138);
+    ctx.font = font(500, 32); ctx.globalAlpha = 0.65;
+    ctx.fillText("Real Life Church \u00b7 experiencerlc.com", W / 2, H - 84);
+    ctx.globalAlpha = 1;
+    try {
+      return c.toDataURL("image/png");
+    } catch (e) {
+      return noArt ? "" : makeCard(text, true);
+    }
+  };
+  $$("[data-share-card]").forEach((btn) => btn.addEventListener("click", () => {
+    const text = btn.dataset.shareCard;
+    // Made right away (no waiting) so the phone still counts this as a tap and allows sharing.
+    const url = makeCard(text);
+    if (!url) return;
+    const name = `rlc-${root.dataset.date}-share.png`;
+    const file = toFile(url, name);
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch((e) => {
+        if (!e || e.name !== "AbortError") showImage(url, `Picture to share: ${text}`, "card");
+      });
+    } else {
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      say("Picture saved. Share it anywhere.");
+    }
+  }));
   if (dialog) {
     $("[data-wall-close]", dialog).addEventListener("click", () => dialog.close ? dialog.close() : dialog.removeAttribute("open"));
     dialog.addEventListener("click", (e) => { if (e.target === dialog && dialog.close) dialog.close(); });
     $("[data-wall-save]", dialog).addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = wallImg.src; a.download = `rlc-${root.dataset.date}-wallpaper.png`;
+      a.href = wallImg.src; a.download = `rlc-${root.dataset.date}-${dialog.dataset.kind || "wallpaper"}.png`;
       document.body.appendChild(a); a.click(); a.remove();
     });
   }
@@ -287,6 +380,10 @@
     $$("input.blank-input", c).forEach((inp, k) => {
       const live = $$("input.blank-input", el)[k];
       inp.replaceWith(live && live.value.trim() ? live.value.trim().toUpperCase() : "_____");
+    });
+    $$("textarea.n-open-input", c).forEach((ta, k) => {
+      const live = $$("textarea.n-open-input", el)[k];
+      ta.replaceWith(live && live.value.trim() ? live.value.trim() : "_____");
     });
     $$("sup", c).forEach((s) => s.replaceWith(""));
     $$(".n-vtag", c).forEach((s) => s.replaceWith(`(${s.textContent}) `));
