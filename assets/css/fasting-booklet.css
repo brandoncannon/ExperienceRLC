@@ -73,7 +73,7 @@ body.bare { background: #d9dde1; }
 /* Cover, contents, journal, back */
 .bk-cover, .bk-back, .bk-day, .bk-notes, .bk-jintro { display: flex; flex-direction: column; }
 .bk-cover { justify-content: space-between; text-align: center; background: #153c5d; color: #d6e3ec; }
-.bk-cover img { width: 1.5in; height: auto; margin: 0 auto; background: #fff; padding: 8pt 12pt; border-radius: 8pt; }
+.bk-cover img { width: 1.7in; height: auto; margin: 0 auto; filter: brightness(0) invert(1); }
 .bk-cover h1 { color: #fff; font-size: 34pt; }
 .bk-cover .bk-kicker { color: #9ecbd1; }
 .bk-tag { font-size: 12pt; color: #fff; }
