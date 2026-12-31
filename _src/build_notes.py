@@ -31,6 +31,9 @@ It reads the way a printed handout does:
     Value: We see people              (optional; every week uses "We see people")
     The weekly challenge.
 
+    ## Promise Scripture             (the closing Scripture: its own box right after the last point)
+    (Jeremiah 29:13) If you look for me wholeheartedly, [you will find me].
+
     ## Go Deeper                     (any other ## heading makes its own box)
     Link: Watch the bonus video | https://...
     Link: Read the article | https://...
@@ -353,11 +356,18 @@ def render(msg, cache, all_msgs):
             '<p class="n-muted n-streak" aria-live="polite"></p></section>'
         )
 
-    extras = "".join(
-        f'<section class="n-panel n-extra"><p class="n-label">{html.escape(x["title"])}</p>'
-        f'{render_items(x["items"], blanks, cache, None)}</section>'
-        for x in msg["extras"] if x["items"]
-    )
+    def boxes(xs):
+        return "".join(
+            f'<section class="n-panel n-extra"><p class="n-label">{html.escape(x["title"])}</p>'
+            f'{render_items(x["items"], blanks, cache, None)}</section>'
+            for x in xs if x["items"]
+        )
+
+    # "## Promise Scripture" (or any "## Closing ...") ends the message, so its box
+    # comes right after the last point, ahead of this week's challenge.
+    is_closing = lambda x: re.search(r"promise|closing", x["title"], re.I)  # noqa: E731
+    closing = boxes([x for x in msg["extras"] if is_closing(x)])
+    extras = boxes([x for x in msg["extras"] if not is_closing(x)])
 
     video = ""
     if m.get("video"):
@@ -423,7 +433,7 @@ def render(msg, cache, all_msgs):
 <div class="wrap-narrow n-body">
   {hint}
   <div class="n-intro">{intro}</div>
-  {''.join(points)}
+  {''.join(points)}{closing}
   {challenge}
   {extras}
   {questions}
