@@ -28,7 +28,9 @@ It reads the way a printed handout does:
     - A Life Group question
 
     ## This Week
-    Value: We see people              (optional; every week uses "We see people")
+    Value: We love God                (the one church value that best fits the message:
+                                       We love God, We see people, We make it better,
+                                       We choose joy or We live to give)
     The weekly challenge.
 
     ## Promise Scripture             (the closing Scripture: its own box right after the last point)
@@ -346,8 +348,9 @@ def render(msg, cache, all_msgs):
                 f'<label class="n-day"><input type="checkbox" data-day="{d.isoformat()}"><span><b>{d:%a}</b>{d.day}</span></label>'
             )
         text = render_items(msg["challenge"], blanks, cache, None)
-        # Every week's challenge is about reaching out to someone (Brandon, Nov 29):
-        # the value "We see people", shown as one line above the challenge.
+        # The challenge follows the message through the one church value that fits it
+        # best (Brandon, Dec 31), shown as one line above the challenge. With no
+        # "Value:" line it is "We see people".
         v = VALUES.get(msg.get("value", "we see people").lower().rstrip(".")) or VALUES["we see people"]
         value = f'<p class="n-value"><strong>{html.escape(v[0])}:</strong> {html.escape(v[3])}</p>'
         challenge = (
