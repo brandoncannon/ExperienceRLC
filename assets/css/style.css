@@ -1384,3 +1384,5 @@ html.lights-down .n-open-input { color: var(--ink); }
 html.lights-down .n-card { box-shadow: none; border: 1px solid rgba(255, 255, 255, .16); background: radial-gradient(circle at 92% 0%, rgba(158,203,209,.22), transparent 55%), #16304a; color: #fff; }
 @media (max-width: 480px) { .n-card { flex-wrap: wrap; gap: 12px 14px; padding: 16px; } .n-card-text { flex-basis: calc(100% - 2.9em - 14px); } .n-card-go { margin-left: calc(2.9em + 14px); } }
 @media (prefers-reduced-motion: reduce) { .n-card { transition: none; } .n-card:hover { transform: none; } }
+.n-wall { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; }
+.n-wall [hidden] { display: none; }

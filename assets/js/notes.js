@@ -246,17 +246,29 @@
       return noArt ? "" : makeImage(quote, story, true);
     }
   };
-  const showImage = (url, alt, insta) => {
+  // For a picture of a point ("card"), the dialog is a preview: look first, then Share or Save.
+  let wallFile = null, wallOpener = null;
+  const showImage = (url, alt, insta, file, opener) => {
     if (!dialog) return;
+    const card = insta === "card";
+    wallOpener = opener || null;
+    wallFile = card && file && navigator.canShare && navigator.canShare({ files: [file] }) ? file : null;
+    const shareBtn = $("[data-wall-share]", dialog), saveBtn = $("[data-wall-save]", dialog);
+    if (shareBtn) shareBtn.hidden = !wallFile;
+    saveBtn.textContent = card ? "Save picture" : "Save image";
+    saveBtn.classList.toggle("btn-dark", !wallFile);
+    saveBtn.classList.toggle("btn-outline", !!wallFile);
+    dialog.setAttribute("aria-label", card ? "Picture to share" : insta ? "Instagram image" : "Phone wallpaper");
     wallImg.src = url;
     wallImg.alt = alt;
-    $(".n-wall-tip", dialog).textContent = insta === "card"
-      ? "Press and hold the image to save it to your photos, then share it anywhere."
+    $(".n-wall-tip", dialog).textContent = card
+      ? (wallFile ? "Here\u2019s your picture. Tap Share to send or post it."
+        : "Save the picture, or press and hold it to save it to your photos. Then share it anywhere.")
       : insta
       ? "Press and hold the image to save it to your photos. Then open Instagram and add it to your story or a post."
       : "Press and hold the image to save it, then set it as your lock screen.";
     $("[data-wall-insta]", dialog).hidden = insta !== true;
-    dialog.dataset.kind = insta === "card" ? "share" : "wallpaper";
+    dialog.dataset.kind = card ? "share" : "wallpaper";
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
   };
   $$("[data-wallpaper]").forEach((btn) => btn.addEventListener("click", () => {
@@ -347,23 +359,21 @@
   };
   $$("[data-share-card]").forEach((btn) => btn.addEventListener("click", () => {
     const text = btn.dataset.shareCard;
-    // Made right away (no waiting) so the phone still counts this as a tap and allows sharing.
     const url = makeCard(text);
     if (!url) return;
-    const name = `rlc-${root.dataset.date}-share.png`;
-    const file = toFile(url, name);
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch((e) => {
-        if (!e || e.name !== "AbortError") showImage(url, `Picture to share: ${text}`, "card");
-      });
-    } else {
-      const a = document.createElement("a");
-      a.href = url; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      say("Picture saved. Share it anywhere.");
-    }
+    // Show the picture first; Share and Save are in the preview.
+    showImage(url, `Picture to share: ${text}`, "card", toFile(url, `rlc-${root.dataset.date}-share.png`), btn);
   }));
   if (dialog) {
+    const wallShare = $("[data-wall-share]", dialog);
+    if (wallShare) wallShare.addEventListener("click", () => {
+      if (!wallFile) return;
+      navigator.share({ files: [wallFile] })
+        .then(() => { if (dialog.close) dialog.close(); })
+        .catch((e) => { if (!e || e.name !== "AbortError") say("Sharing didn\u2019t work here. Use Save picture."); });
+    });
+    // Closing (button, Escape or a tap outside) puts focus back on the button that opened it.
+    dialog.addEventListener("close", () => { if (wallOpener) { wallOpener.focus(); wallOpener = null; } });
     $("[data-wall-close]", dialog).addEventListener("click", () => dialog.close ? dialog.close() : dialog.removeAttribute("open"));
     dialog.addEventListener("click", (e) => { if (e.target === dialog && dialog.close) dialog.close(); });
     $("[data-wall-save]", dialog).addEventListener("click", () => {
