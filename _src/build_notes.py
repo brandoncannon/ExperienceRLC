@@ -47,6 +47,15 @@ Buttons and labels show on the web page only; they aren't part of "Send my notes
 Notes can be for any date, not just Sundays (e.g. a Christmas Eve Eve service).
 
 [Brackets] make a fill-in-the-blank, *stars* make italics.
+[____] (brackets around underscores only) makes an open blank: people type their
+own answer. It has no right answer, so it isn't checked, counted or shown by
+"Show answers". It saves on the phone and is part of "Send my notes".
+
+The first line with a blank before the points (the series idea) and each point
+get a small Share button. It makes a picture with the series graphic on top and
+the line, answer filled in, under it (assets/js/notes.js).
+
+In a point, a Label and Links at the very end come after the "My notes" box.
 
 /notes/ shows the next message on or after today (then the newest); every file also gets its own page at
 /notes/2026-11-15/. Scripture text comes from Tyndale's NLT API and is
@@ -123,6 +132,13 @@ def inline(text, blanks):
             'aria-label="Fill in the blank" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span>'
         )
 
+    # [____] is an open blank: a line to type your own answer on, with no right answer.
+    out = re.sub(
+        r"\[_+\]",
+        '<span class="n-open"><textarea class="n-open-input" rows="1" aria-label="Your answer" '
+        'placeholder="Type your answer\u2026" autocomplete="off" enterkeyhint="done"></textarea></span>',
+        out,
+    )
     out = re.sub(r"\[([^\]]+)\]", blank, out)
     # Keep punctuation right after a blank on the same line as the blank
     # (otherwise a lone period or comma can wrap onto its own line on phones).
@@ -132,6 +148,14 @@ def inline(text, blanks):
 
 def plain(text):
     return re.sub(r"[\[\]*]", "", text)
+
+
+def share_card_button(text, what):
+    """A small Share button that makes a picture of this line with its answers filled in."""
+    return (
+        f'<button type="button" class="n-share-card" data-share-card="{html.escape(plain(text))}" data-share-what="{what}" '
+        f'aria-label="Share {what} as a picture" title="Share as a picture">{ICON["share"]}</button>'
+    )
 
 
 # "(Romans 1:16-17) For I am not ashamed..." — a reference in parentheses, then the verse as you want it shown.
@@ -237,19 +261,38 @@ def share_buttons():
     )
 
 
-def render_items(items, blanks, cache, point_id):
+def render_items(items, blanks, cache, point_id, share_idea=False):
     out, bullets = [], []
+    mynote = ""
+    if point_id:
+        mynote = (
+            f'<div class="n-mynote"><label class="n-note-label" for="note-{point_id}">{ICON["pen"]}My notes</label>'
+            f'<textarea id="note-{point_id}" class="n-note-input" data-note="{point_id}" rows="2" placeholder="Write anything that stands out to you…"></textarea></div>'
+        )
+    # A label and links that end a point (the online next steps) go below "My notes".
+    tail = len(items)
+    while tail and items[tail - 1][0] in ("label", "link"):
+        tail -= 1
+    if tail == 0:
+        tail = len(items)
 
     def flush():
         if bullets:
             out.append("<ul class=\"n-bullets\">" + "".join(f"<li data-keep>{b}</li>" for b in bullets) + "</ul>")
             bullets.clear()
 
-    for kind, text in items:
+    for idx, (kind, text) in enumerate(items):
         if kind != "bullet":
             flush()
+        if idx == tail and mynote:
+            out.append(mynote)
+            mynote = ""
         if kind == "p":
-            out.append(f"<p data-keep>{inline(text, blanks)}</p>")
+            share = ""
+            # The series idea: the first line with a blank, before the points.
+            if share_idea and re.search(r"\[[^\]]*[^\]_][^\]]*\]", text):
+                share, share_idea = share_card_button(text, "this"), False
+            out.append(f"<p data-keep>{inline(text, blanks)}{share}</p>")
         elif kind == "heading":
             out.append(f'<h3 class="n-sub" data-keep>{inline(text, blanks)}</h3>')
         elif kind == "takeaway":
@@ -299,11 +342,7 @@ def render_items(items, blanks, cache, point_id):
                 f'<div class="n-verse">{body}</div></div>'
             )
     flush()
-    if point_id:
-        out.append(
-            f'<div class="n-mynote"><label class="n-note-label" for="note-{point_id}">{ICON["pen"]}My notes</label>'
-            f'<textarea id="note-{point_id}" class="n-note-input" data-note="{point_id}" rows="2" placeholder="Write anything that stands out to you…"></textarea></div>'
-        )
+    out.append(mynote)
     return "".join(out)
 
 
@@ -314,16 +353,26 @@ def render(msg, cache, all_msgs):
     pretty = f"{when:%B} {when.day}, {when.year}"
 
     points = []
-    intro = render_items(msg["intro"], blanks, cache, "intro")
+    intro = render_items(msg["intro"], blanks, cache, "intro", share_idea=True)
+    heads = [x[1] for x in msg["intro"] if x[0] == "heading"]
+    lead = re.sub(r"\s*(…|\.\.\.)$", "", plain(heads[-1])) if heads and re.search(r"(…|\.\.\.)$", heads[-1]) else ""
     for n, p in enumerate(msg["points"], 1):
         t = p["title"]
         tag = re.match(r"\((v[\w-]+)\)\s*", t)
         chip = f'<span class="n-vtag">{html.escape(tag.group(1))}</span>' if tag else ""
         if tag:
             t = t[tag.end():]
+        # Share button for a point with a blank. A point that finishes the heading
+        # above the points ("God is with us…" + "by His [presence].") shares as one sentence.
+        share = ""
+        if "[" in t:
+            said = re.sub(r"^\(v[^)]*\)\s*", "", t)
+            if lead and said[:1].islower():
+                said = f"{lead} {said}"
+            share = share_card_button(said, f"point {n}")
         points.append(
             f'<section class="n-point" id="point-{n}" data-point="{n}"><h2><span class="n-num" aria-hidden="true">{n}</span>'
-            f'<span class="n-title">{chip}{inline(t, blanks)}</span></h2>'
+            f'<span class="n-title">{chip}{inline(t, blanks)}</span>{share}</h2>'
             f'{render_items(p["items"], blanks, cache, str(n))}</section>'
         )
 

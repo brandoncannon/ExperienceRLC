@@ -1358,3 +1358,13 @@ button.btn-outline { background: transparent; font-family: inherit; cursor: poin
 .event-card.fs-home p { color: #d6e3ec; }
 .fs-home-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 @media (min-width: 761px) { .home-event .fs-home-btns { margin: 0 0 0 auto; flex-shrink: 0; flex-direction: column; align-items: stretch; text-align: center; } .home-event .fs-home-btns .btn { justify-content: center; } }
+/* Message Notes: open blanks (type your own answer) and the Share button on a point */
+.n-open { display: block; margin-top: 6px; }
+.n-open-input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: 600; line-height: 1.4; color: var(--accent-deep); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: .15em .2em .1em; resize: none; overflow: hidden; }
+.n-open-input::placeholder { font-weight: 400; color: var(--muted); opacity: .7; }
+.n-open-input:focus { outline: none; border-bottom: 3px solid var(--accent-deep); }
+html.lights-down .n-open-input { color: var(--ink); }
+.n-share-card { display: inline-grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; padding: 0; margin: 0 0 0 6px; vertical-align: middle; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.n-share-card svg { width: 16px; height: 16px; }
+.n-share-card:hover, .n-share-card:focus-visible { color: var(--ink); border-color: var(--accent-deep); }
+.n-point h2 .n-share-card { margin: 4px 0 0 auto; }
