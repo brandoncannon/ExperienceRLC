@@ -43,7 +43,10 @@ It reads the way a printed handout does:
 Link: Button text | https://...  makes a button anywhere in the notes.
 Link: Button text | /prayer/     links to a page on this site (opens in the same tab).
 Label: Next steps                puts a small label above a group of buttons.
-Buttons and labels show on the web page only; they aren't part of "Send my notes".
+Card: Headline | One supporting line | /next-steps/check-in/
+                                 makes a large card to tap, for the one link that
+                                 matters most. A site page opens in the same tab.
+Buttons, labels and cards show on the web page only; they aren't part of "Send my notes".
 Notes can be for any date, not just Sundays (e.g. a Christmas Eve Eve service).
 
 [Brackets] make a fill-in-the-blank, *stars* make italics.
@@ -201,6 +204,9 @@ def parse(path):
             point = {"title": s[2:].strip(), "items": []}
             msg["points"].append(point)
             target = point["items"]
+        elif low.startswith("card:") and s.count("|") >= 2:
+            head, text, url = (x.strip() for x in s.split(":", 1)[1].rsplit("|", 2))
+            target.append(("card", (head, text, url)))
         elif low.startswith("label:"):
             target.append(("label", s.split(":", 1)[1].strip()))
         elif low.startswith("link:") and ("http" in s or re.search(r"\|\s*/", s)):
@@ -237,6 +243,7 @@ ICON = {
     "moon": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
     "text": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 19 8 5h2l5 14h-2.2l-1.3-3.8H6.5L5.2 19H3zm4.2-5.8h3.6L9 7.9l-1.8 5.3zM16 19l3-8h1.6l3 8H22l-.7-2h-3l-.7 2H16zm2.1-3.4h2.2l-1.1-3.1-1.1 3.1z"/></svg>',
     "eye": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m15.9 8.1-2.2 5.6-5.6 2.2 2.2-5.6z"/></svg>',
     "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>',
 }
 
@@ -308,6 +315,14 @@ def render_items(items, blanks, cache, point_id, share_idea=False):
             )
         elif kind == "bullet":
             bullets.append(inline(text, blanks))
+        elif kind == "card":
+            head, words, url = text
+            new_tab = "" if url.startswith("/") else ' target="_blank" rel="noopener"'
+            out.append(
+                f'<a class="n-card" href="{html.escape(url)}"{new_tab}><span class="n-card-icon" aria-hidden="true">{ICON["compass"]}</span>'
+                f'<span class="n-card-text"><strong>{html.escape(head)}</strong><small>{html.escape(words)}</small></span>'
+                f'<span class="n-card-go" aria-hidden="true">Start &rarr;</span></a>'
+            )
         elif kind == "label":
             out.append(f'<p class="n-label" style="margin:22px 0 -2px">{html.escape(text)}</p>')
         elif kind == "link":

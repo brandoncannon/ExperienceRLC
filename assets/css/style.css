@@ -1368,3 +1368,19 @@ html.lights-down .n-open-input { color: var(--ink); }
 .n-share-card svg { width: 16px; height: 16px; }
 .n-share-card:hover, .n-share-card:focus-visible { color: var(--ink); border-color: var(--accent-deep); }
 .n-point h2 .n-share-card { margin: 4px 0 0 auto; }
+/* Message Notes: a large card to tap ("Card: headline | line | link") */
+.n-card { display: flex; align-items: center; gap: 16px; margin: 12px 0 24px; padding: 18px 20px; border-radius: var(--radius-sm); color: #fff; text-decoration: none; background: radial-gradient(circle at 92% 0%, rgba(158,203,209,.3), transparent 55%), linear-gradient(135deg, #1d4a70, #153c5d); box-shadow: 0 10px 24px rgba(21, 60, 93, .22); transition: transform .15s, box-shadow .15s; }
+.has-theme .n-card { background: radial-gradient(circle at 92% 0%, rgba(255,255,255,.16), transparent 55%), var(--s-bg); color: var(--s-fg, #fff); }
+.n-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(21, 60, 93, .3); }
+.n-card:active { transform: translateY(0) scale(.99); box-shadow: 0 6px 14px rgba(21, 60, 93, .22); }
+.n-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.n-card-icon { flex: 0 0 auto; display: grid; place-items: center; width: 2.9em; height: 2.9em; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+.n-card-icon svg { width: 1.5em; height: 1.5em; }
+.n-card-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.n-card-text strong { font-size: 1.12em; line-height: 1.25; }
+.n-card-text small { font-size: .88em; line-height: 1.4; opacity: .85; }
+.n-card-go { flex: 0 0 auto; padding: .5em .9em; border-radius: 999px; background: #fff; color: #153c5d; font-size: .85em; font-weight: 800; white-space: nowrap; }
+.n-card:hover .n-card-go { background: var(--accent-pale); }
+html.lights-down .n-card { box-shadow: none; border: 1px solid rgba(255, 255, 255, .16); background: radial-gradient(circle at 92% 0%, rgba(158,203,209,.22), transparent 55%), #16304a; color: #fff; }
+@media (max-width: 480px) { .n-card { flex-wrap: wrap; gap: 12px 14px; padding: 16px; } .n-card-text { flex-basis: calc(100% - 2.9em - 14px); } .n-card-go { margin-left: calc(2.9em + 14px); } }
+@media (prefers-reduced-motion: reduce) { .n-card { transition: none; } .n-card:hover { transform: none; } }
