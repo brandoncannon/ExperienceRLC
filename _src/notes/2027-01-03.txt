@@ -3,6 +3,8 @@ Part: Week 1
 Title: Make a Move to Know God
 Date: 2027-01-03
 Speaker: Pastor Brandon Cannon
+Banner: 2027-vision.jpg
+Colors: #133244, #ffffff
 
 We exist to [make disciples].
 (Ephesians 1:15-18) Ever since I first heard of your strong faith in the Lord Jesus and your love for God’s people everywhere, I have not stopped thanking God for you. I pray for you constantly, asking God, the glorious Father of our Lord Jesus Christ, to give you spiritual wisdom and insight so that you might grow in your knowledge of God. I pray that your hearts will be flooded with light so that you can understand the confident hope he has given to those he called—his holy people who are his rich and glorious inheritance.
