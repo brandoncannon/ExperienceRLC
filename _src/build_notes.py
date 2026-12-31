@@ -28,14 +28,22 @@ It reads the way a printed handout does:
     - A Life Group question
 
     ## This Week
-    Value: We see people              (optional; every week uses "We see people")
+    Value: We love God                (the one church value that best fits the message:
+                                       We love God, We see people, We make it better,
+                                       We choose joy or We live to give)
     The weekly challenge.
+
+    ## Promise Scripture             (the closing Scripture: its own box right after the last point)
+    (Jeremiah 29:13) If you look for me wholeheartedly, [you will find me].
 
     ## Go Deeper                     (any other ## heading makes its own box)
     Link: Watch the bonus video | https://...
     Link: Read the article | https://...
 
 Link: Button text | https://...  makes a button anywhere in the notes.
+Link: Button text | /prayer/     links to a page on this site (opens in the same tab).
+Label: Next steps                puts a small label above a group of buttons.
+Buttons and labels show on the web page only; they aren't part of "Send my notes".
 Notes can be for any date, not just Sundays (e.g. a Christmas Eve Eve service).
 
 [Brackets] make a fill-in-the-blank, *stars* make italics.
@@ -169,7 +177,9 @@ def parse(path):
             point = {"title": s[2:].strip(), "items": []}
             msg["points"].append(point)
             target = point["items"]
-        elif low.startswith("link:") and "http" in s:
+        elif low.startswith("label:"):
+            target.append(("label", s.split(":", 1)[1].strip()))
+        elif low.startswith("link:") and ("http" in s or re.search(r"\|\s*/", s)):
             label, _, url = s.split(":", 1)[1].partition("|")
             if not url.strip():
                 label, url = "Open link", label
@@ -255,10 +265,14 @@ def render_items(items, blanks, cache, point_id):
             )
         elif kind == "bullet":
             bullets.append(inline(text, blanks))
+        elif kind == "label":
+            out.append(f'<p class="n-label" style="margin:22px 0 -2px">{html.escape(text)}</p>')
         elif kind == "link":
             label, url = text
+            # A page on this site ("/prayer/") opens in the same tab; anything else in a new one.
+            new_tab = "" if url.startswith("/") else ' target="_blank" rel="noopener"'
             out.append(
-                f'<a class="n-link" href="{html.escape(url)}" target="_blank" rel="noopener">'
+                f'<a class="n-link" href="{html.escape(url)}"{new_tab}>'
                 f'<span>{html.escape(label)}</span><span class="n-link-go" aria-hidden="true">&rarr;</span></a>'
             )
         elif kind == "quote":
@@ -334,8 +348,9 @@ def render(msg, cache, all_msgs):
                 f'<label class="n-day"><input type="checkbox" data-day="{d.isoformat()}"><span><b>{d:%a}</b>{d.day}</span></label>'
             )
         text = render_items(msg["challenge"], blanks, cache, None)
-        # Every week's challenge is about reaching out to someone (Brandon, Nov 29):
-        # the value "We see people", shown as one line above the challenge.
+        # The challenge follows the message through the one church value that fits it
+        # best (Brandon, Dec 31), shown as one line above the challenge. With no
+        # "Value:" line it is "We see people".
         v = VALUES.get(msg.get("value", "we see people").lower().rstrip(".")) or VALUES["we see people"]
         value = f'<p class="n-value"><strong>{html.escape(v[0])}:</strong> {html.escape(v[3])}</p>'
         challenge = (
@@ -344,11 +359,18 @@ def render(msg, cache, all_msgs):
             '<p class="n-muted n-streak" aria-live="polite"></p></section>'
         )
 
-    extras = "".join(
-        f'<section class="n-panel n-extra"><p class="n-label">{html.escape(x["title"])}</p>'
-        f'{render_items(x["items"], blanks, cache, None)}</section>'
-        for x in msg["extras"] if x["items"]
-    )
+    def boxes(xs):
+        return "".join(
+            f'<section class="n-panel n-extra"><p class="n-label">{html.escape(x["title"])}</p>'
+            f'{render_items(x["items"], blanks, cache, None)}</section>'
+            for x in xs if x["items"]
+        )
+
+    # "## Promise Scripture" (or any "## Closing ...") ends the message, so its box
+    # comes right after the last point, ahead of this week's challenge.
+    is_closing = lambda x: re.search(r"promise|closing", x["title"], re.I)  # noqa: E731
+    closing = boxes([x for x in msg["extras"] if is_closing(x)])
+    extras = boxes([x for x in msg["extras"] if not is_closing(x)])
 
     video = ""
     if m.get("video"):
@@ -414,7 +436,7 @@ def render(msg, cache, all_msgs):
 <div class="wrap-narrow n-body">
   {hint}
   <div class="n-intro">{intro}</div>
-  {''.join(points)}
+  {''.join(points)}{closing}
   {challenge}
   {extras}
   {questions}
